@@ -33,7 +33,7 @@ The registered scope is `source.strdl`, with file types `strdl` and `strudel`. O
 
 ## Coverage and limits
 
-Covers the evidenced Strudel JavaScript subset: declarations and assignments, calls and method chains, member access, arrow and named functions, arrays and objects, arithmetic and comparison expressions, template literals, imports and exports, blocks, and comments.
+Covers the evidenced Strudel JavaScript subset: declarations and assignments, calls and method chains, member access, arrow and named functions, arrays and objects, arithmetic and comparison expressions, template literals, imports and exports, blocks, and comments. Comments may use JavaScript `//` and `/* ... */` forms or Tidal-style `--` line comments.
 
 This is not a complete ECMAScript parser. Mini-notation is not parsed, and current gaps include object shorthand, object destructuring, rest and spread arguments, default imports, logical operators, and nullish coalescing. See the [syntax coverage matrix](docs/syntax-coverage-matrix.md) for exact status.
 

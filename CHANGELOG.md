@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.0.3] - 2026-11-28
+
+### Added
+
+- Tidal-style `--` line comments are now recognized as `comment` nodes alongside JavaScript `//` and `/* ... */` comments requested by editor users. This is an additive parser extension; Strudel runtime syntax remains JavaScript-style comments.
+
+### Fixed
+
+- Comment markers inside quoted strings and template text no longer steal literal content. String- and template-character tokens now have higher lexical precedence than comment tokens, while `${...}` substitutions still parse inside templates.
+- Malformed text after a `--` comment no longer produces cascading errors or breaks subsequent highlighting.
+
 ## [2.0.2] - 2026-11-26
 
 ### Fixed

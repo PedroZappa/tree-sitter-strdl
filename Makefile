@@ -17,7 +17,7 @@ endif
 # Project metadata
 LANGUAGE_NAME := tree-sitter-strudel
 HOMEPAGE_URL := https://github.com/pedrozappa/tree-sitter-strdl
-VERSION := 2.0.2
+VERSION := 2.0.3
 DESCRIPTION := Parser for Strudel, a Tidal Cycles based live coding tool
 
 # Directories
@@ -54,7 +54,7 @@ PARSER := $(SRC_DIR)/parser.c
 EXTRAS := $(filter-out $(PARSER),$(wildcard $(SRC_DIR)/*.c))
 OBJS := $(patsubst %.c,%.o,$(PARSER) $(EXTRAS))
 QUERIES := $(wildcard $(QUERY_DIR)/*.scm)
-FIXTURES := test/fixtures/test.strdl test/fixtures/test-local.strdl
+FIXTURES := test/fixtures/test.strdl test/fixtures/test-local.strdl test/fixtures/comments.strdl
 QUERY_DETERMINISM_FIXTURES := test/query/determinism.strdl
 QUERY_EXECUTION_FIXTURES := $(FIXTURES) $(QUERY_DETERMINISM_FIXTURES)
 REGRESSION_INVENTORY := test/fixtures/regression_inventory.json
@@ -133,7 +133,7 @@ D = $(shell tput sgr0 2>/dev/null)
 _SUCCESS = [$(GRN)SUCCESS$(D)]
 _INFO    = [$(BLU)INFO$(D)]
 
-.PHONY: all build generate test test-recovery test-incremental test-query-compile test-query-execution test-query-registration test-query test-node test-node-clean-build test-generated-runtime test-c test-python test-rust test-swift test-package test-tarball-install test-regressions benchmark-fixtures check-benchmark-fixtures bench-fresh bench-incremental bench-memory build-benchmark-baseline check-benchmark-baseline reproduce-benchmark-baseline compare-benchmark-baseline build-benchmark-budgets check-benchmark-budgets performance-report format check-format check-static parse playground wasm \
+.PHONY: all build generate test test-comments test-recovery test-incremental test-query-compile test-query-execution test-query-registration test-query test-node test-node-clean-build test-generated-runtime test-c test-python test-rust test-swift test-package test-tarball-install test-regressions benchmark-fixtures check-benchmark-fixtures bench-fresh bench-incremental bench-memory build-benchmark-baseline check-benchmark-baseline reproduce-benchmark-baseline compare-benchmark-baseline build-benchmark-budgets check-benchmark-budgets performance-report format check-format check-static parse playground wasm \
 	local-install install-dev install uninstall clean check-generated check-version verify verify-all ci \
 	docs docs-open help
 
@@ -178,6 +178,11 @@ test:	## Run corpus tests (FILTER=regex restricts case names)
 	@echo "$(YEL)Running corpus tests...$(D)"
 	@$(TS) test $(if $(FILTER),-i "$(FILTER)",)
 	@echo "$(YEL)* $(_SUCCESS) Corpus tests completed$(D)"
+
+test-comments:	## Run comment lexing and recovery corpus cases
+	@echo "$(YEL)Running comment corpus tests...$(D)"
+	@$(TS) test --file-name "comments.txt"
+	@echo "$(YEL)* $(_SUCCESS) Comment corpus tests completed$(D)"
 
 test-recovery:	## Run error-recovery corpus cases
 	@echo "$(YEL)Running recovery corpus tests...$(D)"

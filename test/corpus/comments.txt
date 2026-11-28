@@ -1,0 +1,115 @@
+==================
+tidal-style line comments
+==================
+
+-- Test Strudel file
+-- Type sound(" or . to trigger completion
+
+sound("bd hh sd")
+
+note("c4 e4 g4").s("piano Trigger")
+
+-- completion after the dot:
+sound("bd").s
+---
+
+(source_file
+  (comment)
+  (comment)
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (string))))
+  (expression_statement
+    (call_expression
+      (member_expression
+        (call_expression
+          (identifier)
+          (arguments
+            (string)))
+        (identifier))
+      (arguments
+        (string))))
+  (comment)
+  (expression_statement
+    (member_expression
+      (call_expression
+        (identifier)
+        (arguments
+          (string)))
+      (identifier))))
+
+==================
+javascript line and block comments
+==================
+
+// line
+/* block */
+sound("bd") // trailing
+---
+
+(source_file
+  (comment)
+  (comment)
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (string))))
+  (comment))
+
+==================
+comment markers inside strings
+==================
+
+s("-- not a comment")
+s("// also not a comment")
+s("/* not a comment */")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (string))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (string))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (string)))))
+
+==================
+comment markers inside template text
+==================
+
+`bd -- sd // hh /* cp */ ${note("c3")}`
+---
+
+(source_file
+  (expression_statement
+    (template_string
+      (template_substitution
+        (call_expression
+          (identifier)
+          (arguments
+            (string)))))))
+
+==================
+spaced unary minus is not a comment
+==================
+
+- -x
+---
+
+(source_file
+  (expression_statement
+    (unary_expression
+      (unary_expression
+        (identifier)))))

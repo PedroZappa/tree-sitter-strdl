@@ -363,24 +363,29 @@ module.exports = grammar({
 
     string: () =>
       choice(
-        seq('"', repeat(choice(/[^"\\\n]/, /\\./)), '"'),
-        seq("'", repeat(choice(/[^'\\\n]/, /\\./)), "'"),
+        seq('"', repeat(token(prec(1, choice(/[^"\\\n]/, /\\./)))), '"'),
+        seq("'", repeat(token(prec(1, choice(/[^'\\\n]/, /\\./)))), "'"),
       ),
 
     template_string: ($) =>
       seq("`", repeat(choice($._template_chars, $.template_substitution)), "`"),
 
     template_substitution: ($) =>
-      seq("${", field("expression", $._expression), "}"),
+      seq(token(prec(2, "${")), field("expression", $._expression), "}"),
 
-    _template_chars: () => token(choice(/[^`\\$]+/, /\\./, "$")),
+    _template_chars: () => token(prec(1, choice(/[^`\\$]+/, /\\./, "$"))),
 
     number: () => token(choice(/0[xX][0-9a-fA-F]+/, /\d*\.\d+/, /\d+/)),
 
     identifier: () => /[A-Za-z_$][\w$]*/,
 
     comment: () =>
-      token(choice(seq("//", /(.*)?/), /\/\*([^*]|\*+[^*/])*\*+\//)),
+      token(
+        choice(
+          seq(choice("//", "--"), /[^\r\n]*/),
+          /\/\*([^*]|\*+[^*/])*\*+\//,
+        ),
+      ),
   },
 });
 

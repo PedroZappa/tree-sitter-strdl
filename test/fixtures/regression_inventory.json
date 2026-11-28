@@ -45,7 +45,7 @@
         {
           "kind": "contains",
           "path": "Makefile",
-          "text": "FIXTURES := test/fixtures/test.strdl test/fixtures/test-local.strdl"
+          "text": "FIXTURES := test/fixtures/test.strdl test/fixtures/test-local.strdl test/fixtures/comments.strdl"
         }
       ]
     },
@@ -419,6 +419,44 @@
         {
           "kind": "path",
           "path": "test/query/call_identifiers.scm"
+        }
+      ]
+    },
+    {
+      "id": "BUG-015",
+      "summary": "Double-dash Strudel comments were parsed as unary minus expressions, letting malformed comment text break later highlights.",
+      "category": "parser",
+      "evidence": "user-provided test/fixtures/comment.strdl reproduction and tree-sitter parse output",
+      "fixed_in": "uncommitted working tree",
+      "regressions": [
+        {
+          "kind": "corpus_case",
+          "path": "test/corpus/comments.txt",
+          "name": "tidal-style line comments"
+        },
+        {
+          "kind": "corpus_case",
+          "path": "test/corpus/comments.txt",
+          "name": "comment markers inside strings"
+        },
+        {
+          "kind": "corpus_case",
+          "path": "test/corpus/comments.txt",
+          "name": "comment markers inside template text"
+        },
+        {
+          "kind": "path",
+          "path": "test/fixtures/comments.strdl"
+        },
+        {
+          "kind": "contains",
+          "path": "Makefile",
+          "text": "test/fixtures/comments.strdl"
+        },
+        {
+          "kind": "contains",
+          "path": "grammar.js",
+          "text": "seq(choice(\"//\", \"--\"), /[^\\r\\n]*/)"
         }
       ]
     }

@@ -133,6 +133,14 @@ This pass adds evidence from community-maintained sources separate from `uzu/str
 
 C06 and C07 use only the GSB v1 example. The page labels v2–v5 experimental, so those variants are not treated as established syntax.
 
+## Editor-reported compatibility evidence
+
+This is not official Strudel runtime syntax. It is recorded separately because it is an explicit editor use case and is now guarded by permanent parser tests.
+
+| ID  | Construct                     | Example (verbatim excerpt)                                             | Source                                                                                     | Compatibility decision                                                                                                                                                              |
+| --- | ----------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| U01 | Tidal-style `--` line comment | `-- Test Strudel file`<br>`-- Type sound(" or . to trigger completion` | User-provided reproduction, preserved as [comments.strdl](../test/fixtures/comments.strdl) | Accepted additively as a `comment` node. Official Strudel documentation and runtime still use `//` and `/* ... */`; this grammar does not infer runtime meaning from the extension. |
+
 ## Strudel-specific syntax shape
 
 These forms are written in the REPL but have a JavaScript-compatible surface shape. The grammar should parse the shape and leave meaning to downstream tools:
