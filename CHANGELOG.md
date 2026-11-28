@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Comment markers inside quoted strings and template text no longer steal literal content. String- and template-character tokens now have higher lexical precedence than comment tokens, while `${...}` substitutions still parse inside templates.
 - Malformed text after a `--` comment no longer produces cascading errors or breaks subsequent highlighting.
+- CI/publish `test-tarball-install`: allow npm to fetch uncached dependencies in clean consumers so tag-triggered publication is not blocked by an empty npm cache.
 
 ## [2.0.2] - 2026-11-26
 

@@ -130,7 +130,7 @@ def run(
 
 def npm_env() -> dict[str, str]:
     env = os.environ.copy()
-    env["npm_config_offline"] = "true"
+    # Clean CI consumers may not have node-addon-api or tree-sitter cached.
     env["npm_config_audit"] = "false"
     env["npm_config_fund"] = "false"
     return env
@@ -305,7 +305,6 @@ def main(argv: list[str]) -> int:
                 [
                     npm,
                     "install",
-                    "--offline",
                     "--no-audit",
                     "--no-fund",
                     str(tarball),
@@ -343,7 +342,6 @@ def main(argv: list[str]) -> int:
                 [
                     npm,
                     "install",
-                    "--offline",
                     "--no-audit",
                     "--no-fund",
                     "--save-exact",
@@ -381,7 +379,7 @@ def main(argv: list[str]) -> int:
     filename = entry.get("filename")
     relative = artifact.relative_to(installed)
     print(
-        f"tarball install: {filename} installed offline into a clean consumer; "
+        f"tarball install: {filename} installed into a clean consumer; "
         f"{len(paths)} packed files verified; {len(values)} generated artifacts unchanged; "
         f"{relative} compiled; tree-sitter {version} installed separately; "
         f"{parse_result.stdout.strip()}"

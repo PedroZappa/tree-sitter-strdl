@@ -48,7 +48,7 @@ python3 -m venv .venv
 
 `make install-dev` performs both dependency installs. `npm ci` installs the exact lockfile graph, builds the Node.js native addon, and provides the pinned CLI, runtime, and Prettier binaries. The virtual environment isolates Ruff, setuptools, wheel, and the incremental Python harness; do not install these tools into the global Python environment. Override the Makefile's `PYTHON` variable when a different interpreter is intentional.
 
-Clean-copy gates such as `make test-node-clean-build` and `make test-tarball-install` install from the existing npm cache, so run `npm ci` once before using them offline.
+`make test-node-clean-build` requires a warm npm cache because it uses `npm ci --offline`; run `npm ci` once before using it. `make test-tarball-install` may fetch uncached packages from the npm registry when running in a clean consumer.
 
 ## Verify the setup
 

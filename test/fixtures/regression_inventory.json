@@ -459,6 +459,29 @@
           "text": "seq(choice(\"//\", \"--\"), /[^\\r\\n]*/)"
         }
       ]
+    },
+    {
+      "id": "BUG-016",
+      "summary": "The npm tarball-install release gate forced offline installs and blocked publication in clean CI consumers with an uncached node-addon-api.",
+      "category": "CI/publish",
+      "evidence": "GitHub Actions run 46177410901, Verify package contents / Verify installed npm tarball failed with npm error code ENOTCACHED for node-addon-api",
+      "fixed_in": "uncommitted working tree",
+      "regressions": [
+        {
+          "kind": "path",
+          "path": "scripts/check_tarball_install.py"
+        },
+        {
+          "kind": "contains",
+          "path": "scripts/check_tarball_install.py",
+          "text": "# Clean CI consumers may not have node-addon-api or tree-sitter cached."
+        },
+        {
+          "kind": "contains",
+          "path": "docs/ci.md",
+          "text": "installs the tarball in a clean consumer"
+        }
+      ]
     }
   ],
   "exclusions": [
