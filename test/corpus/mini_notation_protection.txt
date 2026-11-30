@@ -1,0 +1,73 @@
+==================
+single quoted strings remain ordinary
+==================
+
+const a = 'bd sd'
+s('bd ~ [hh hh]')
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (string)))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string)))))
+==================
+tagged templates remain ordinary
+==================
+
+const a = tag`bd ${voice} [hh hh]`
+s(tag`bd sd`)
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (tagged_template_expression
+        tag: (identifier)
+        template: (template_string
+          (template_substitution
+            expression: (identifier))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (tagged_template_expression
+          tag: (identifier)
+          template: (template_string))))))
+==================
+object keys remain ordinary strings
+==================
+
+const o = { "bd sd": 1, 'bd sd': 2 }
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
+        (pair
+          key: (string)
+          value: (number))
+        (pair
+          key: (string)
+          value: (number))))))
+==================
+module specifiers remain ordinary strings
+==================
+
+import { x } from "bd sd"
+---
+
+(source_file
+  (import_declaration
+    specifiers: (named_imports
+      (import_specifier
+        name: (identifier)))
+    source: (string)))

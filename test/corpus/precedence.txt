@@ -9,14 +9,13 @@ setCps(1 + 2 * 3)
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (binary_expression
-          (number)
-          (binary_expression
-            (number)
-            (number)))))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (binary_expression
+          left: (number)
+          right: (binary_expression
+            left: (number)
+            right: (number)))))))
 ==================
 addition is left associative
 ==================
@@ -28,14 +27,13 @@ setCps(1 + 2 + 3)
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (binary_expression
-          (binary_expression
-            (number)
-            (number))
-          (number))))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (binary_expression
+          left: (binary_expression
+            left: (number)
+            right: (number))
+          right: (number))))))
 ==================
 multiplication and division are left associative
 ==================
@@ -47,14 +45,13 @@ setCps(1 * 2 / 3)
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (binary_expression
-          (binary_expression
-            (number)
-            (number))
-          (number))))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (binary_expression
+          left: (binary_expression
+            left: (number)
+            right: (number))
+          right: (number))))))
 ==================
 parenthesized expression
 ==================
@@ -66,15 +63,14 @@ setCps((1 + 2) * 3)
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (binary_expression
-          (parenthesized_expression
-            (binary_expression
-              (number)
-              (number)))
-          (number))))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (binary_expression
+          left: (parenthesized_expression
+            expression: (binary_expression
+              left: (number)
+              right: (number)))
+          right: (number))))))
 ==================
 parenthesized chain as binary operand
 ==================
@@ -86,21 +82,23 @@ setCps((s("bd").gain(1)) + 2)
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (binary_expression
-          (parenthesized_expression
-            (call_expression
-              (member_expression
-                (call_expression
-                  (identifier)
-                  (arguments
-                    (string)))
-                (identifier))
-              (arguments
-                (number))))
-          (number))))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (binary_expression
+          left: (parenthesized_expression
+            expression: (call_expression
+              function: (member_expression
+                object: (call_expression
+                  function: (identifier)
+                  arguments: (arguments
+                    argument: (string
+                      pattern: (mini_pattern
+                        body: (mini_sequence
+                          element: (mini_step))))))
+                property: (identifier))
+              arguments: (arguments
+                argument: (number))))
+          right: (number))))))
 ==================
 arrow function body precedence
 ==================

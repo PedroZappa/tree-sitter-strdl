@@ -9,6 +9,6 @@ setcpm(30)
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (number)))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (number)))))

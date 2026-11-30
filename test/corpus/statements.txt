@@ -6,19 +6,18 @@ try { a() } catch(e) { b(e) }
 
 (source_file
   (try_statement
-    (block
+    body: (block
       (expression_statement
         (call_expression
-          (identifier)
-          (arguments))))
-    (identifier)
-    (block
+          function: (identifier)
+          arguments: (arguments))))
+    parameter: (identifier)
+    handler: (block
       (expression_statement
         (call_expression
-          (identifier)
-          (arguments
-            (identifier)))))))
-
+          function: (identifier)
+          arguments: (arguments
+            argument: (identifier)))))))
 ==================
 line and block comments
 ==================
@@ -29,7 +28,6 @@ line and block comments
 (source_file
   (comment)
   (comment))
-
 ==================
 hexadecimal number
 ==================
@@ -38,6 +36,6 @@ let id = 0x43;
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))

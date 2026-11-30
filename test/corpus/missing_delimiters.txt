@@ -7,10 +7,9 @@ missing array closing bracket
 (source_file
   (expression_statement
     (array
-      (number)
-      (number)
+      element: (number)
+      element: (number)
       (MISSING "]"))))
-
 ==================
 missing parenthesized expression closing parenthesis
 ==================
@@ -20,11 +19,10 @@ missing parenthesized expression closing parenthesis
 (source_file
   (expression_statement
     (parenthesized_expression
-      (binary_expression
-        (number)
-        (number))
+      expression: (binary_expression
+        left: (number)
+        right: (number))
       (MISSING ")"))))
-
 ==================
 missing computed member closing bracket
 ==================
@@ -34,10 +32,9 @@ a[0
 (source_file
   (expression_statement
     (subscript_expression
-      (identifier)
-      (number)
+      object: (identifier)
+      index: (number)
       (MISSING "]"))))
-
 ==================
 missing object closing brace in declaration
 ==================
@@ -46,14 +43,13 @@ const x = {a: 1
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
         (pair
-          (identifier)
-          (number))
+          key: (identifier)
+          value: (number))
         (MISSING "}")))))
-
 ==================
 missing block closing brace
 ==================
@@ -62,9 +58,9 @@ function f() { return 1
 
 (source_file
   (function_declaration
-    (identifier)
-    (formal_parameters)
-    (block
+    name: (identifier)
+    parameters: (formal_parameters)
+    body: (block
       (return_statement
-        (number))
+        value: (number))
       (MISSING "}"))))

@@ -221,15 +221,15 @@ The parser must not automatically interpret all JavaScript strings as mini-notat
 Examples:
 
 ```javascript
-const message = "hello world"
+const message = "hello world";
 
-console.log("hello world")
+console.log("hello world");
 
-s("bd sd")
+s("bd sd");
 
-note("c3 e3 g3")
+note("c3 e3 g3");
 
-sound("sawtooth")
+sound("sawtooth");
 ```
 
 The grammar should recognize supported pattern contexts while preserving ordinary strings as ordinary strings.
@@ -241,10 +241,10 @@ Investigate and document the functions and APIs that accept mini-notation.
 Initial examples include:
 
 ```javascript
-s("bd sd")
-sound("bd sd")
-note("c3 e3 g3")
-n("0 1 2 3")
+s("bd sd");
+sound("bd sd");
+note("c3 e3 g3");
+n("0 1 2 3");
 ```
 
 This list must be verified against the actual Strudel API.
@@ -262,9 +262,9 @@ However, the architecture must acknowledge that Tree-sitter cannot perform arbit
 For example:
 
 ```javascript
-const pattern = s
+const pattern = s;
 
-pattern("bd sd")
+pattern("bd sd");
 ```
 
 A grammar cannot reliably determine that `pattern` refers to `s`.
@@ -603,7 +603,7 @@ Investigate and support escaped characters correctly.
 Examples:
 
 ```javascript
-s("bd \\~ sd")
+s("bd \\~ sd");
 ```
 
 ```javascript
@@ -631,13 +631,13 @@ Investigate how Strudel handles template literals in pattern-taking contexts.
 Example:
 
 ```javascript
-s(`bd sd`)
+s(`bd sd`);
 ```
 
 Also investigate interpolation:
 
 ```javascript
-s(`bd ${pattern} sd`)
+s(`bd ${pattern} sd`);
 ```
 
 Do not assume interpolated template literals have the same semantics as ordinary static mini-notation strings.
@@ -659,19 +659,19 @@ The grammar must tolerate incomplete source.
 Examples:
 
 ```javascript
-s("[bd sd")
+s("[bd sd");
 ```
 
 ```javascript
-s("<bd sd")
+s("<bd sd");
 ```
 
 ```javascript
-s("bd*")
+s("bd*");
 ```
 
 ```javascript
-s("[bd [hh")
+s("[bd [hh");
 ```
 
 The parser must not crash.
@@ -695,11 +695,11 @@ Mini-notation errors must not unnecessarily corrupt the syntax tree for unrelate
 Example:
 
 ```javascript
-const valid = s("bd sd")
+const valid = s("bd sd");
 
-const invalid = s("[bd sd")
+const invalid = s("[bd sd");
 
-note("c3 e3 g3")
+note("c3 e3 g3");
 ```
 
 The third expression should remain structurally recognizable.
@@ -862,13 +862,13 @@ Explicitly verify that arbitrary JavaScript strings are not incorrectly classifi
 Examples:
 
 ```javascript
-const message = "hello world"
+const message = "hello world";
 
-console.log("bd sd")
+console.log("bd sd");
 
-const url = "https://example.com"
+const url = "https://example.com";
 
-const expression = "a [b c] d"
+const expression = "a [b c] d";
 ```
 
 These must remain ordinary JavaScript string expressions unless their syntactic context is explicitly recognized as mini-notation.
@@ -1205,23 +1205,23 @@ Deliver:
 
 The implementation is complete only when:
 
-| Category | Requirement |
-|---|---|
-| Architecture | Integrated mini-notation grammar subsystem |
-| Recognition | Supported pattern-taking contexts |
-| Syntax | Complete verified syntax inventory |
-| Nesting | Arbitrary valid nested structures |
-| Source positions | Accurate ranges and offsets |
-| JavaScript | Ordinary strings remain protected |
-| Escaping | Correct string and pattern handling |
-| Templates | Documented supported behaviour |
-| Recovery | Handles malformed and incomplete patterns |
-| Highlighting | Dedicated query support |
-| Testing | Comprehensive positive and negative corpus |
-| Incremental parsing | Correct Tree-sitter edit behaviour |
-| Performance | Percentile-based benchmarks |
-| Compatibility | Verified against upstream Strudel |
-| Documentation | Complete syntax and node reference |
+| Category            | Requirement                                |
+| ------------------- | ------------------------------------------ |
+| Architecture        | Integrated mini-notation grammar subsystem |
+| Recognition         | Supported pattern-taking contexts          |
+| Syntax              | Complete verified syntax inventory         |
+| Nesting             | Arbitrary valid nested structures          |
+| Source positions    | Accurate ranges and offsets                |
+| JavaScript          | Ordinary strings remain protected          |
+| Escaping            | Correct string and pattern handling        |
+| Templates           | Documented supported behaviour             |
+| Recovery            | Handles malformed and incomplete patterns  |
+| Highlighting        | Dedicated query support                    |
+| Testing             | Comprehensive positive and negative corpus |
+| Incremental parsing | Correct Tree-sitter edit behaviour         |
+| Performance         | Percentile-based benchmarks                |
+| Compatibility       | Verified against upstream Strudel          |
+| Documentation       | Complete syntax and node reference         |
 
 ---
 

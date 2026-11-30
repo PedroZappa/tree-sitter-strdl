@@ -7,6 +7,9 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
+const miniNotation = require("./grammar/mini_notation.js");
+const patternContexts = require("./grammar/pattern_contexts.js");
+
 module.exports = grammar({
   name: "strudel",
 
@@ -124,7 +127,7 @@ module.exports = grammar({
         "import",
         field("specifiers", $.named_imports),
         "from",
-        field("source", $.string),
+        field("source", $._protected_string),
         optional(";"),
       ),
 
@@ -325,9 +328,9 @@ module.exports = grammar({
     _primary_expression: ($) =>
       choice(
         $.identifier,
-        $.string,
+        $._string,
         $.number,
-        $.template_string,
+        $._template_string,
         $.object,
         $.array,
         $.parenthesized_expression,
@@ -339,7 +342,10 @@ module.exports = grammar({
     tagged_template_expression: ($) =>
       prec(
         "call",
-        seq(field("tag", $._expression), field("template", $.template_string)),
+        seq(
+          field("tag", $._expression),
+          field("template", $._protected_template_string),
+        ),
       ),
 
     /* Values and containers */
@@ -351,7 +357,12 @@ module.exports = grammar({
       seq(field("key", $._property_name), ":", field("value", $._expression)),
 
     _property_name: ($) =>
-      choice($.identifier, $.string, $.number, $.computed_property_name),
+      choice(
+        $.identifier,
+        $._protected_string,
+        $.number,
+        $.computed_property_name,
+      ),
 
     computed_property_name: ($) =>
       seq("[", field("expression", $._expression), "]"),
@@ -360,15 +371,6 @@ module.exports = grammar({
 
     array: ($) =>
       seq("[", commaSepTrailing(field("element", $._expression)), "]"),
-
-    string: () =>
-      choice(
-        seq('"', repeat(token(prec(1, choice(/[^"\\\n]/, /\\./)))), '"'),
-        seq("'", repeat(token(prec(1, choice(/[^'\\\n]/, /\\./)))), "'"),
-      ),
-
-    template_string: ($) =>
-      seq("`", repeat(choice($._template_chars, $.template_substitution)), "`"),
 
     template_substitution: ($) =>
       seq(token(prec(2, "${")), field("expression", $._expression), "}"),
@@ -386,6 +388,9 @@ module.exports = grammar({
           /\/\*([^*]|\*+[^*/])*\*+\//,
         ),
       ),
+
+    ...miniNotation,
+    ...patternContexts,
   },
 });
 

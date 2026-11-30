@@ -7,9 +7,8 @@ a > b
 (source_file
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier))))
-
+      left: (identifier)
+      right: (identifier))))
 ==================
 unary expressions
 ==================
@@ -20,11 +19,10 @@ unary expressions
 (source_file
   (expression_statement
     (unary_expression
-      (identifier)))
+      argument: (identifier)))
   (expression_statement
     (unary_expression
-      (identifier))))
-
+      argument: (identifier))))
 ==================
 conditional expression
 ==================
@@ -34,10 +32,9 @@ a ? b : c
 (source_file
   (expression_statement
     (conditional_expression
-      (identifier)
-      (identifier)
-      (identifier))))
-
+      condition: (identifier)
+      consequence: (identifier)
+      alternative: (identifier))))
 ==================
 comparison condition in ternary
 ==================
@@ -47,11 +44,11 @@ const label = a > b ? c : d
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (conditional_expression
-        (binary_expression
-          (identifier)
-          (identifier))
-        (identifier)
-        (identifier)))))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (conditional_expression
+        condition: (binary_expression
+          left: (identifier)
+          right: (identifier))
+        consequence: (identifier)
+        alternative: (identifier)))))

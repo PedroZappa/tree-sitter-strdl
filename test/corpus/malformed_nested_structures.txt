@@ -7,14 +7,16 @@ s("bd", [1, 2)
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (array
-          (number)
-          (number)
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (array
+          element: (number)
+          element: (number)
           (MISSING "]"))))))
-
 ==================
 missing array bracket inside object
 ==================
@@ -23,17 +25,16 @@ const x = {a: [1, 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
         (pair
-          (identifier)
-          (array
-            (number)
-            (number)
+          key: (identifier)
+          value: (array
+            element: (number)
+            element: (number)
             (MISSING "]")))
         (MISSING "}")))))
-
 ==================
 incomplete arrow body inside call
 ==================
@@ -43,16 +44,18 @@ s("bd", x => x +
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (arrow_function
-          (identifier)
-          (binary_expression
-            (identifier)
-            (MISSING number)))
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (arrow_function
+          parameters: (identifier)
+          body: (binary_expression
+            left: (identifier)
+            right: (MISSING number)))
         (MISSING ")")))))
-
 ==================
 nested call with missing parentheses
 ==================
@@ -63,16 +66,21 @@ s("bd", note("c3"
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (call_expression
-          (identifier)
-          (arguments
-            (string)
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))
             (MISSING ")")))
         (MISSING ")")))))
-
 ==================
 missing call and object delimiters
 ==================
@@ -81,18 +89,20 @@ const x = {a: s("bd",
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
         (pair
-          (identifier)
-          (call_expression
-            (identifier)
-            (arguments
-              (string)
+          key: (identifier)
+          value: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step))))
               (MISSING ")"))))
         (MISSING "}")))))
-
 ==================
 doubled comma inside nested array
 ==================
@@ -102,14 +112,17 @@ s("bd", [1,, 2])
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (array
-          (number)
-          (ERROR)
-          (number))))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (array
+          element: (number)
+          (ERROR
+            (mini_step)
+            (mini_step)))))))
 ==================
 doubled comma inside nested object
 ==================
@@ -118,13 +131,12 @@ const x = {a: 1,, b: 2}
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
-        (pair
-          (identifier)
-          (number))
-        (ERROR)
-        (pair
-          (identifier)
-          (number))))))
+    declarator: (variable_declarator
+      name: (identifier)))
+  (ERROR
+    (pair
+      key: (identifier)
+      value: (number))
+    (mini_step)
+    (mini_step)
+    (mini_step)))

@@ -13,28 +13,27 @@ const options = {
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
         (pair
-          (string)
-          (number))
+          key: (string)
+          value: (number))
         (pair
-          (string)
-          (number))
+          key: (string)
+          value: (number))
         (pair
-          (computed_property_name
-            (member_expression
-              (identifier)
-              (identifier)))
-          (number))
+          key: (computed_property_name
+            expression: (member_expression
+              object: (identifier)
+              property: (identifier)))
+          value: (number))
         (pair
-          (identifier)
-          (object
+          key: (identifier)
+          value: (object
             (pair
-              (identifier)
-              (number))))))))
-
+              key: (identifier)
+              value: (number))))))))
 ==================
 nested arrays as call arguments
 ==================
@@ -46,29 +45,28 @@ timeCat([3, c3], [1, stack(eb3, g3, seq(c4, d4).slow(2))])
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (array
-          (number)
-          (identifier))
-        (array
-          (number)
-          (call_expression
-            (identifier)
-            (arguments
-              (identifier)
-              (identifier)
-              (call_expression
-                (member_expression
-                  (call_expression
-                    (identifier)
-                    (arguments
-                      (identifier)
-                      (identifier)))
-                  (identifier))
-                (arguments
-                  (number))))))))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (array
+          element: (number)
+          element: (identifier))
+        argument: (array
+          element: (number)
+          element: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (identifier)
+              argument: (identifier)
+              argument: (call_expression
+                function: (member_expression
+                  object: (call_expression
+                    function: (identifier)
+                    arguments: (arguments
+                      argument: (identifier)
+                      argument: (identifier)))
+                  property: (identifier))
+                arguments: (arguments
+                  argument: (number))))))))))
 ==================
 optional subscript chaining
 ==================
@@ -80,20 +78,19 @@ const second = a?.[0]
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (subscript_expression
-        (member_expression
-          (identifier)
-          (identifier))
-        (number))))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (subscript_expression
+        object: (member_expression
+          object: (identifier)
+          property: (identifier))
+        index: (number))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (subscript_expression
-        (identifier)
-        (number)))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (subscript_expression
+        object: (identifier)
+        index: (number)))))
 ==================
 ternary in template interpolation
 ==================
@@ -104,17 +101,24 @@ const drumPat = `${Math.random() > 0.5 ? "b" : "s"}d`
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (template_string
-        (template_substitution
-          (conditional_expression
-            (binary_expression
-              (call_expression
-                (member_expression
-                  (identifier)
-                  (identifier))
-                (arguments))
-              (number))
-            (string)
-            (string)))))))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (template_string
+        substitution: (template_substitution
+          expression: (conditional_expression
+            condition: (binary_expression
+              left: (call_expression
+                function: (member_expression
+                  object: (identifier)
+                  property: (identifier))
+                arguments: (arguments))
+              right: (number))
+            consequence: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))
+            alternative: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))))
+        element: (mini_step)))))

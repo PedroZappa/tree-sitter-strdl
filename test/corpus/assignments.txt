@@ -7,9 +7,8 @@ bpm=60
 (source_file
   (expression_statement
     (assignment_expression
-      (identifier)
-      (number))))
-
+      left: (identifier)
+      right: (number))))
 ==================
 expression statement semicolon
 ==================
@@ -19,10 +18,12 @@ s("bd");
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
 ==================
 plain member expression
 ==================
@@ -32,9 +33,8 @@ mouse.x
 (source_file
   (expression_statement
     (member_expression
-      (identifier)
-      (identifier))))
-
+      object: (identifier)
+      property: (identifier))))
 ==================
 computed member expression
 ==================
@@ -44,11 +44,10 @@ a.fft[0]
 (source_file
   (expression_statement
     (subscript_expression
-      (member_expression
-        (identifier)
-        (identifier))
-      (number))))
-
+      object: (member_expression
+        object: (identifier)
+        property: (identifier))
+      index: (number))))
 ==================
 optional chaining
 ==================
@@ -58,5 +57,5 @@ a?.b
 (source_file
   (expression_statement
     (member_expression
-      (identifier)
-      (identifier))))
+      object: (identifier)
+      property: (identifier))))

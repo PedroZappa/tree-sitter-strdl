@@ -8,19 +8,24 @@ try { s("bd") } catch { note("c3") }
 
 (source_file
   (try_statement
-    (block
+    body: (block
       (expression_statement
         (call_expression
-          (identifier)
-          (arguments
-            (string)))))
-    (block
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))))))
+    handler: (block
       (expression_statement
         (call_expression
-          (identifier)
-          (arguments
-            (string)))))))
-
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))))))))
 ==================
 return without value
 ==================
@@ -31,11 +36,10 @@ function f() { return; }
 
 (source_file
   (function_declaration
-    (identifier)
-    (formal_parameters)
-    (block
+    name: (identifier)
+    parameters: (formal_parameters)
+    body: (block
       (return_statement))))
-
 ==================
 array destructuring declaration
 ==================
@@ -46,12 +50,11 @@ const [a, b] = voices
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (array_pattern
-        (identifier)
-        (identifier))
-      (identifier))))
-
+    declarator: (variable_declarator
+      name: (array_pattern
+        element: (identifier)
+        element: (identifier))
+      value: (identifier))))
 ==================
 nested array pattern with trailing comma
 ==================
@@ -62,14 +65,13 @@ const [a, [b, c],] = voices
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (array_pattern
-        (identifier)
-        (array_pattern
-          (identifier)
-          (identifier)))
-      (identifier))))
-
+    declarator: (variable_declarator
+      name: (array_pattern
+        element: (identifier)
+        element: (array_pattern
+          element: (identifier)
+          element: (identifier)))
+      value: (identifier))))
 ==================
 function declaration with multiple parameters and trailing comma
 ==================
@@ -80,18 +82,17 @@ function play(a, b = 2,) { return a + b }
 
 (source_file
   (function_declaration
-    (identifier)
-    (formal_parameters
-      (identifier)
-      (assignment_pattern
-        (identifier)
-        (number)))
-    (block
+    name: (identifier)
+    parameters: (formal_parameters
+      parameter: (identifier)
+      parameter: (assignment_pattern
+        left: (identifier)
+        right: (number)))
+    body: (block
       (return_statement
-        (binary_expression
-          (identifier)
-          (identifier))))))
-
+        value: (binary_expression
+          left: (identifier)
+          right: (identifier))))))
 ==================
 assignment pattern with array binding
 ==================
@@ -102,17 +103,16 @@ function f([a, b] = notes) { return a }
 
 (source_file
   (function_declaration
-    (identifier)
-    (formal_parameters
-      (assignment_pattern
-        (array_pattern
-          (identifier)
-          (identifier))
-        (identifier)))
-    (block
+    name: (identifier)
+    parameters: (formal_parameters
+      parameter: (assignment_pattern
+        left: (array_pattern
+          element: (identifier)
+          element: (identifier))
+        right: (identifier)))
+    body: (block
       (return_statement
-        (identifier)))))
-
+        value: (identifier)))))
 ==================
 bare array-pattern arrow
 ==================
@@ -124,19 +124,18 @@ bare array-pattern arrow
 (source_file
   (expression_statement
     (arrow_function
-      (array_pattern
-        (identifier)
-        (identifier))
-      (call_expression
-        (member_expression
-          (call_expression
-            (identifier)
-            (arguments
-              (identifier)))
-          (identifier))
-        (arguments
-          (identifier))))))
-
+      parameters: (array_pattern
+        element: (identifier)
+        element: (identifier))
+      body: (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (identifier)))
+          property: (identifier))
+        arguments: (arguments
+          argument: (identifier))))))
 ==================
 named imports with aliases and trailing comma
 ==================
@@ -147,14 +146,13 @@ import { a, b as c, } from 'x';
 
 (source_file
   (import_declaration
-    (named_imports
+    specifiers: (named_imports
       (import_specifier
-        (identifier))
+        name: (identifier))
       (import_specifier
-        (identifier)
-        (identifier)))
-    (string)))
-
+        name: (identifier)
+        alias: (identifier)))
+    source: (string)))
 ==================
 export function declaration
 ==================
@@ -165,13 +163,12 @@ export function f() { return 1 }
 
 (source_file
   (export_declaration
-    (function_declaration
-      (identifier)
-      (formal_parameters)
-      (block
+    declaration: (function_declaration
+      name: (identifier)
+      parameters: (formal_parameters)
+      body: (block
         (return_statement
-          (number))))))
-
+          value: (number))))))
 ==================
 member and subscript assignment targets
 ==================
@@ -184,17 +181,16 @@ arr[0] = 2
 (source_file
   (expression_statement
     (assignment_expression
-      (member_expression
-        (identifier)
-        (identifier))
-      (number)))
+      left: (member_expression
+        object: (identifier)
+        property: (identifier))
+      right: (number)))
   (expression_statement
     (assignment_expression
-      (subscript_expression
-        (identifier)
-        (number))
-      (number))))
-
+      left: (subscript_expression
+        object: (identifier)
+        index: (number))
+      right: (number))))
 ==================
 all comparison operators
 ==================
@@ -213,37 +209,36 @@ a >= b
 (source_file
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier)))
+      left: (identifier)
+      right: (identifier)))
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier)))
+      left: (identifier)
+      right: (identifier)))
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier)))
+      left: (identifier)
+      right: (identifier)))
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier)))
+      left: (identifier)
+      right: (identifier)))
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier)))
+      left: (identifier)
+      right: (identifier)))
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier)))
+      left: (identifier)
+      right: (identifier)))
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier)))
+      left: (identifier)
+      right: (identifier)))
   (expression_statement
     (binary_expression
-      (identifier)
-      (identifier))))
-
+      left: (identifier)
+      right: (identifier))))
 ==================
 nested conditional expression
 ==================
@@ -254,16 +249,15 @@ const x = a ? b : c ? d : e
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (conditional_expression
-        (identifier)
-        (identifier)
-        (conditional_expression
-          (identifier)
-          (identifier)
-          (identifier))))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (conditional_expression
+        condition: (identifier)
+        consequence: (identifier)
+        alternative: (conditional_expression
+          condition: (identifier)
+          consequence: (identifier)
+          alternative: (identifier))))))
 ==================
 new expressions with member and subscript constructors
 ==================
@@ -275,21 +269,20 @@ const y = new a.B[0]()
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (new_expression
-        (identifier))))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (new_expression
+        constructor: (identifier))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (new_expression
-        (subscript_expression
-          (member_expression
-            (identifier)
-            (identifier))
-          (number))
-        (arguments)))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (new_expression
+        constructor: (subscript_expression
+          object: (member_expression
+            object: (identifier)
+            property: (identifier))
+          index: (number))
+        arguments: (arguments)))))
 ==================
 empty and numeric-keyed objects
 ==================
@@ -301,17 +294,19 @@ const y = {1: "a"}
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object)))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
         (pair
-          (number)
-          (string))))))
-
+          key: (number)
+          value: (string
+            pattern: (mini_pattern
+              body: (mini_sequence
+                element: (mini_step)))))))))
 ==================
 empty array
 ==================
@@ -322,10 +317,9 @@ const x = []
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (array))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (array))))
 ==================
 escaped quotes in strings
 ==================
@@ -337,14 +331,16 @@ const b = 'x\'y'
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (string)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (string
+        pattern: (mini_pattern
+          body: (mini_sequence
+            element: (mini_step))))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (string))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (string))))
 ==================
 escaped dollar in template literal
 ==================
@@ -355,6 +351,7 @@ const c = `x\${y}`
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (template_string))))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (template_string
+        element: (mini_step)))))

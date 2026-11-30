@@ -1,0 +1,59 @@
+/**
+ * Centralized recognition rules for pattern-bearing JavaScript expressions.
+ *
+ * Recognition follows the current Strudel transpiler: double-quoted literals
+ * and untagged template literals are patterns; single-quoted strings and tagged
+ * templates are ordinary JavaScript. Object keys and module specifiers use the
+ * protected string form so they remain ordinary JavaScript strings.
+ */
+
+const DOUBLE_QUOTED_CONTENTS = /[^"\\\n]/;
+const SINGLE_QUOTED_CONTENTS = /[^'\\\n]/;
+const ESCAPED_CHARACTER = /\\./;
+
+module.exports = {
+  // Public aliases keep the established JavaScript node names while exposing
+  // mini structure as fields and children on recognized literals.
+  _string: ($) =>
+    choice(
+      alias($._pattern_string, $.string),
+      alias($._single_quoted_string, $.string),
+    ),
+
+  _pattern_string: ($) =>
+    seq('"', optional(field("pattern", $.mini_pattern)), '"'),
+
+  _single_quoted_string: () =>
+    seq("'", repeat(token(prec(1, choice(SINGLE_QUOTED_CONTENTS, ESCAPED_CHARACTER)))), "'"),
+
+  _plain_string: ($) =>
+    choice(
+      seq('"', repeat(token(prec(1, choice(DOUBLE_QUOTED_CONTENTS, ESCAPED_CHARACTER)))), '"'),
+      $._single_quoted_string,
+    ),
+
+  _protected_string: ($) => alias($._plain_string, $.string),
+
+  _template_string: ($) => alias($._pattern_template_string, $.template_string),
+
+  _pattern_template_string: ($) =>
+    seq(
+      "`",
+      repeat(
+        choice(
+          field("element", $.mini_step),
+          field("element", $.mini_rest),
+          field("element", $.mini_subsequence),
+          field("text", token(prec(3, ESCAPED_CHARACTER))),
+          field("substitution", $.template_substitution),
+        ),
+      ),
+      "`",
+    ),
+
+  _plain_template_string: ($) =>
+    seq("`", repeat(choice($._template_chars, $.template_substitution)), "`"),
+
+  _protected_template_string: ($) =>
+    alias($._plain_template_string, $.template_string),
+};

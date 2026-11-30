@@ -7,9 +7,8 @@ x =>
 (source_file
   (expression_statement
     (arrow_function
-      (identifier)
-      (MISSING number))))
-
+      parameters: (identifier)
+      body: (MISSING number))))
 ==================
 missing body after parenthesized parameter
 ==================
@@ -19,10 +18,9 @@ missing body after parenthesized parameter
 (source_file
   (expression_statement
     (arrow_function
-      (formal_parameters
-        (identifier))
-      (MISSING number))))
-
+      parameters: (formal_parameters
+        parameter: (identifier))
+      body: (MISSING number))))
 ==================
 missing body after empty parameter list
 ==================
@@ -32,9 +30,8 @@ missing body after empty parameter list
 (source_file
   (expression_statement
     (arrow_function
-      (formal_parameters)
-      (MISSING number))))
-
+      parameters: (formal_parameters)
+      body: (MISSING number))))
 ==================
 missing body after destructured parameter
 ==================
@@ -44,12 +41,11 @@ missing body after destructured parameter
 (source_file
   (expression_statement
     (arrow_function
-      (formal_parameters
-        (array_pattern
-          (identifier)
-          (identifier)))
-      (MISSING number))))
-
+      parameters: (formal_parameters
+        parameter: (array_pattern
+          element: (identifier)
+          element: (identifier)))
+      body: (MISSING number))))
 ==================
 incomplete expression body
 ==================
@@ -59,11 +55,10 @@ x => x +
 (source_file
   (expression_statement
     (arrow_function
-      (identifier)
-      (binary_expression
-        (identifier)
-        (MISSING number)))))
-
+      parameters: (identifier)
+      body: (binary_expression
+        left: (identifier)
+        right: (MISSING number)))))
 ==================
 missing block closing brace
 ==================
@@ -73,8 +68,8 @@ x => { return 1
 (source_file
   (expression_statement
     (arrow_function
-      (identifier)
-      (block
+      parameters: (identifier)
+      body: (block
         (return_statement
-          (number))
+          value: (number))
         (MISSING "}")))))

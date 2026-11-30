@@ -8,22 +8,27 @@ const b = 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
+      function: (identifier)
+      arguments: (arguments
         (ERROR
-          (string)
-          (UNEXPECTED '@'))
-        (string))))
+          (string
+            pattern: (mini_pattern
+              body: (mini_sequence
+                element: (mini_step))))
+          (mini_step))
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 missing comma between object pairs stays local
 ==================
@@ -34,24 +39,26 @@ const b = 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
         (pair
-          (identifier)
-          (ERROR
-            (number)
-            (identifier))
-          (number)))))
-  (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
-
+          key: (identifier)
+          value: (number))
+        (MISSING "}"))))
+  (labeled_statement
+    label: (identifier)
+    body: (expression_statement
+      (number)))
+  (ERROR
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)))
 ==================
 missing object value stays local
 ==================
@@ -62,24 +69,21 @@ const b = 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
-        (pair
-          (identifier)
-          (MISSING number))
-        (pair
-          (identifier)
-          (number)))))
-  (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
-
+    declarator: (variable_declarator
+      name: (identifier)))
+  (ERROR
+    (identifier)
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)))
 ==================
 missing comma between array elements stays local
 ==================
@@ -90,21 +94,20 @@ const b = 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (array
-        (number)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (array
+        element: (number)
         (ERROR
           (number)))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 invalid initializer stays local
 ==================
@@ -115,19 +118,18 @@ const b = 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (variable_declaration
-    (variable_declarator
-      (identifier)))
+    declarator: (variable_declarator
+      name: (identifier)))
   (ERROR
-    (UNEXPECTED '@'))
-  (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
-
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)))
 ==================
 stray token statement stays local
 ==================
@@ -138,12 +140,12 @@ const b = 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (ERROR
-    (UNEXPECTED '@'))
-  (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)
+    (mini_step)))

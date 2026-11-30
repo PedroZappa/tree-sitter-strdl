@@ -19,7 +19,7 @@ This is the active roadmap for integrating mini-notation into the main Tree-sitt
 - [x] The authoritative specification, `docs/spec-mini-notation.md`, was read in full.
 - [x] The original Phases 1–8 roadmap and verification evidence were archived without deletion.
 - [x] All eight Phase 0 decision gates were answered on 2026-11-30.
-- [ ] Implementation has been approved.
+- [x] Implementation was explicitly approved on 2026-11-30 under the eight answered decision gates.
 
 No grammar, generated parser, query, test, benchmark, binding, or package file was changed for Phase 0 research. The only current documentation changes are this roadmap and the archived roadmap.
 
@@ -45,16 +45,16 @@ All upstream URLs are rooted at:
 
 These are answered one at a time. An answer here records a review decision; it does not authorize implementation by itself.
 
-| # | Decision | Recommendation | Status | Answer |
-|---|---|---|---|---|
-| 1 | Recognition policy | Upstream-faithful delimiter-based recognition: double-quoted strings and untagged templates become patterns; single-quoted strings and tagged templates remain ordinary JavaScript. Do not hardcode `s`, `sound`, `note`, or `n`. | Answered 2026-11-30 | Upstream-faithful delimiter-based recognition. |
-| 2 | Node naming | Use `mini_slow_sequence` for `<...>` and `mini_choice` for `\|`; do not overload one generic “alternation” node. | Answered 2026-11-30 | Separate syntax nodes: `mini_slow_sequence` and `mini_choice`. |
-| 3 | Experimental syntax | Defer the experimental Haskellish parser, `cat`, `setcps`, `setbpm`, `hush`, `tidal`, and mondo notation from the initial release. | Answered 2026-11-30 | Defer all experimental and separate embedded syntax from the initial release. |
-| 4 | Number taxonomy | Use `mini_number` only in operator operand positions; represent numeric atoms as `mini_step` initially. | Answered 2026-11-30 | Use `mini_number` only for operator operands; numeric atoms are `mini_step` initially. |
-| 5 | Escape handling | Preserve raw JS escapes as opaque syntax; do not decode, normalize, or rewrite source content. | Answered 2026-11-30 | Preserve raw JS escapes as opaque pattern syntax. |
-| 6 | Templates | Fully parse substitution-free templates; treat templates containing `${...}` conservatively and do not invent mini structure across substitution boundaries. | Answered 2026-11-30 | Conservative chunks: full parsing without interpolation; separate static chunks and JS substitutions otherwise. |
-| 7 | Injection query | Do not add `injections.scm` initially; direct grammar integration is required. | Answered 2026-11-30 | No injection query initially; direct grammar integration only. |
-| 8 | Provenance wording | Document that syntax was derived from upstream sources but no upstream parser code was copied; do not change the local license. | Answered 2026-11-30 | Cite upstream syntax sources; keep local AGPL-3.0-only. |
+| #   | Decision            | Recommendation                                                                                                                                                                                                                    | Status              | Answer                                                                                                          |
+| --- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 1   | Recognition policy  | Upstream-faithful delimiter-based recognition: double-quoted strings and untagged templates become patterns; single-quoted strings and tagged templates remain ordinary JavaScript. Do not hardcode `s`, `sound`, `note`, or `n`. | Answered 2026-11-30 | Upstream-faithful delimiter-based recognition.                                                                  |
+| 2   | Node naming         | Use `mini_slow_sequence` for `<...>` and `mini_choice` for `\|`; do not overload one generic “alternation” node.                                                                                                                  | Answered 2026-11-30 | Separate syntax nodes: `mini_slow_sequence` and `mini_choice`.                                                  |
+| 3   | Experimental syntax | Defer the experimental Haskellish parser, `cat`, `setcps`, `setbpm`, `hush`, `tidal`, and mondo notation from the initial release.                                                                                                | Answered 2026-11-30 | Defer all experimental and separate embedded syntax from the initial release.                                   |
+| 4   | Number taxonomy     | Use `mini_number` only in operator operand positions; represent numeric atoms as `mini_step` initially.                                                                                                                           | Answered 2026-11-30 | Use `mini_number` only for operator operands; numeric atoms are `mini_step` initially.                          |
+| 5   | Escape handling     | Preserve raw JS escapes as opaque syntax; do not decode, normalize, or rewrite source content.                                                                                                                                    | Answered 2026-11-30 | Preserve raw JS escapes as opaque pattern syntax.                                                               |
+| 6   | Templates           | Fully parse substitution-free templates; treat templates containing `${...}` conservatively and do not invent mini structure across substitution boundaries.                                                                      | Answered 2026-11-30 | Conservative chunks: full parsing without interpolation; separate static chunks and JS substitutions otherwise. |
+| 7   | Injection query     | Do not add `injections.scm` initially; direct grammar integration is required.                                                                                                                                                    | Answered 2026-11-30 | No injection query initially; direct grammar integration only.                                                  |
+| 8   | Provenance wording  | Document that syntax was derived from upstream sources but no upstream parser code was copied; do not change the local license.                                                                                                   | Answered 2026-11-30 | Cite upstream syntax sources; keep local AGPL-3.0-only.                                                         |
 
 ## Phase 0 — Upstream research
 
@@ -94,23 +94,23 @@ These are answered one at a time. An answer here records a review decision; it d
 **Deliverable:** a stable integrated grammar foundation.
 
 - [x] Resolve decision gates 1, 2, and 7.
-- [ ] Obtain explicit implementation approval.
-- [ ] Add `grammar/mini_notation.js` for mini pattern rules only.
-- [ ] Add `grammar/pattern_contexts.js` for centralized recognition rules.
-- [ ] Keep `grammar.js` as the authoritative aggregator.
-- [ ] Implement recognized containers, sequence, steps, rests, and subsequences.
-- [ ] Protect ordinary single-quoted strings, tagged templates, object keys, and module specifiers.
-- [ ] Run `make generate`, `make test`, and `make check-generated`.
-- [ ] Review every `node-types.json` change as a public syntax-tree API change.
-- [ ] Add initial positive, negative, and JavaScript-protection corpus tests.
+- [x] Obtain explicit implementation approval.
+- [x] Add `grammar/mini_notation.js` for mini pattern rules only.
+- [x] Add `grammar/pattern_contexts.js` for centralized recognition rules.
+- [x] Keep `grammar.js` as the authoritative aggregator.
+- [x] Implement recognized containers, sequence, steps, rests, and subsequences.
+- [x] Protect ordinary single-quoted strings, tagged templates, object keys, and module specifiers.
+- [x] Run `make generate`, `make test`, and `make check-generated`.
+- [x] Review every `node-types.json` change as a public syntax-tree API change.
+- [x] Add initial positive, negative, and JavaScript-protection corpus tests.
 
 ### Phase 1 acceptance criteria
 
-- [ ] Main parser generates successfully.
-- [ ] Basic mini notation has explicit structural nodes.
-- [ ] Existing JavaScript parsing remains intact.
-- [ ] Generated artifacts are synchronized.
-- [ ] Initial corpus tests pass.
+- [x] Main parser generates successfully.
+- [x] Basic mini notation has explicit structural nodes.
+- [x] Existing JavaScript parsing remains intact.
+- [x] Generated artifacts are synchronized.
+- [x] Initial corpus tests pass.
 
 ## Phase 2 — Core mini notation
 
@@ -269,7 +269,7 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-11-30 — Phase 0 — upstream research: read `docs/spec-mini-notation.md` in full; pinned `uzu/strudel` `main` to commit `98b71bcb4d55fce58e562a4940494c23678cfa7a`; inspected authoritative mini grammar, evaluator, tests, official docs, transpiler recognition, and core string-parser hook; delivered the review report without implementation.
 - 2026-11-30 — Roadmap — archived prior completed work: copied the previous roadmap to [roadmap-archive-2026-11-30.md](roadmap-archive-2026-11-30.md) with a historical notice and replaced the active roadmap with the mini-notation plan. No tests, benchmarks, generation, builds, dependency installs, or Git-mutating commands were run for this documentation update.
 - 2026-11-30 — Phase 0 — decision gates: all eight decisions were answered in review: upstream-faithful recognition; separate `mini_slow_sequence` and `mini_choice` nodes; defer all experimental/separate embedded syntax; `mini_number` only for operator operands; raw escapes preserved; conservative template chunks; no initial injection query; cite upstream syntax sources and keep local `AGPL-3.0-only`. Implementation remains unapproved and unchanged.
-
+- 2026-11-30 — Phase 1 — grammar architecture: added `grammar/mini_notation.js` and `grammar/pattern_contexts.js`; integrated both into `grammar.js`; implemented recognized mini steps, rests, sequences, subsequences, and empty recognized containers; protected single-quoted strings, tagged templates, object keys, and module specifiers. `make generate` succeeded; `make test` passed with 171/171 corpus cases; `make check-generated` was run and reports only uncommitted generated-artifact differences. `src/node-types.json` now exposes `mini_pattern`, `mini_sequence`, `mini_subsequence`, `mini_step`, `mini_rest`, and `pattern`/`body`/`element`/`substitution` fields on `string` and `template_string`. Added initial positive, negative, and protection corpus files `mini_notation_recognition.txt` and `mini_notation_protection.txt`.
 ## Historical anchor compatibility
 
 ### Phase 7 — Packaging and compatibility

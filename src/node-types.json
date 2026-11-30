@@ -1688,6 +1688,62 @@
     }
   },
   {
+    "type": "mini_pattern",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_sequence",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_sequence",
+    "named": true,
+    "fields": {
+      "element": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_subsequence",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_pattern",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "named_imports",
     "named": true,
     "fields": {},
@@ -2168,7 +2224,18 @@
   {
     "type": "string",
     "named": true,
-    "fields": {}
+    "fields": {
+      "pattern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "mini_pattern",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "subscript_expression",
@@ -2429,7 +2496,36 @@
   {
     "type": "template_string",
     "named": true,
-    "fields": {},
+    "fields": {
+      "element": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
+            "named": true
+          }
+        ]
+      },
+      "substitution": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "template_substitution",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": false,
@@ -2939,6 +3035,14 @@
   {
     "type": "let",
     "named": false
+  },
+  {
+    "type": "mini_rest",
+    "named": true
+  },
+  {
+    "type": "mini_step",
+    "named": true
   },
   {
     "type": "new",

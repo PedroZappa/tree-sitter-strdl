@@ -7,9 +7,8 @@ incomplete binary right operand
 (source_file
   (expression_statement
     (binary_expression
-      (number)
-      (MISSING number))))
-
+      left: (number)
+      right: (MISSING number))))
 ==================
 incomplete comparison right operand
 ==================
@@ -19,9 +18,8 @@ a ==
 (source_file
   (expression_statement
     (binary_expression
-      (identifier)
-      (MISSING number))))
-
+      left: (identifier)
+      right: (MISSING number))))
 ==================
 incomplete ternary alternative
 ==================
@@ -31,10 +29,9 @@ a ? b :
 (source_file
   (expression_statement
     (conditional_expression
-      (identifier)
-      (identifier)
-      (MISSING number))))
-
+      condition: (identifier)
+      consequence: (identifier)
+      alternative: (MISSING number))))
 ==================
 incomplete nested operator operand
 ==================
@@ -44,11 +41,10 @@ a + b *
 (source_file
   (expression_statement
     (binary_expression
-      (identifier)
-      (binary_expression
-        (identifier)
-        (MISSING number)))))
-
+      left: (identifier)
+      right: (binary_expression
+        left: (identifier)
+        right: (MISSING number)))))
 ==================
 incomplete member property
 ==================
@@ -58,5 +54,5 @@ a.
 (source_file
   (expression_statement
     (member_expression
-      (identifier)
-      (MISSING identifier))))
+      object: (identifier)
+      property: (MISSING identifier))))

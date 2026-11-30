@@ -14,7 +14,11 @@ setCpm(.5)
     (call_expression
       function: (identifier)
       arguments: (arguments
-        argument: (string))))
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)))))))
   (expression_statement
     (call_expression
       function: (identifier)
@@ -24,7 +28,8 @@ setCpm(.5)
     (call_expression
       function: (identifier)
       arguments: (arguments
-        argument: (template_string)
+        argument: (template_string
+          element: (mini_step))
         argument: (number)
         argument: (number)
         argument: (array

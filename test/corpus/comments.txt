@@ -18,28 +18,44 @@ sound("bd").s
   (comment)
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step)))))))
   (expression_statement
     (call_expression
-      (member_expression
-        (call_expression
-          (identifier)
-          (arguments
-            (string)))
-        (identifier))
-      (arguments
-        (string))))
+      function: (member_expression
+        object: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step)
+                  element: (mini_step))))))
+        property: (identifier))
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)))))))
   (comment)
   (expression_statement
     (member_expression
-      (call_expression
-        (identifier)
-        (arguments
-          (string)))
-      (identifier))))
-
+      object: (call_expression
+        function: (identifier)
+        arguments: (arguments
+          argument: (string
+            pattern: (mini_pattern
+              body: (mini_sequence
+                element: (mini_step))))))
+      property: (identifier))))
 ==================
 javascript line and block comments
 ==================
@@ -54,11 +70,13 @@ sound("bd") // trailing
   (comment)
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
   (comment))
-
 ==================
 comment markers inside strings
 ==================
@@ -71,20 +89,40 @@ s("/* not a comment */")
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_rest)
+              element: (mini_rest)
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step)))))))
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step)))))))
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step))))))))
 ==================
 comment markers inside template text
 ==================
@@ -95,12 +133,23 @@ comment markers inside template text
 (source_file
   (expression_statement
     (template_string
-      (template_substitution
-        (call_expression
-          (identifier)
-          (arguments
-            (string)))))))
-
+      element: (mini_step)
+      element: (mini_rest)
+      element: (mini_rest)
+      element: (mini_step)
+      element: (mini_step)
+      element: (mini_step)
+      element: (mini_step)
+      element: (mini_step)
+      element: (mini_step)
+      substitution: (template_substitution
+        expression: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))))))))
 ==================
 spaced unary minus is not a comment
 ==================
@@ -111,5 +160,5 @@ spaced unary minus is not a comment
 (source_file
   (expression_statement
     (unary_expression
-      (unary_expression
-        (identifier)))))
+      argument: (unary_expression
+        argument: (identifier)))))

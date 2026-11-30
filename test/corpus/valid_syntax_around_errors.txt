@@ -8,24 +8,23 @@ const c = 3
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
         (pair
-          (identifier)
-          (number)))))
+          key: (identifier)
+          value: (number)))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (array
-        (number)
-        (number)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (array
+        element: (number)
+        element: (number)
         (MISSING "]"))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 valid declarations around missing object brace
 ==================
@@ -36,22 +35,21 @@ const c = 3
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (object
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
         (pair
-          (identifier)
-          (number))
+          key: (identifier)
+          value: (number))
         (MISSING "}"))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 valid calls around nested missing array bracket
 ==================
@@ -63,24 +61,32 @@ note("e3")
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (array
-          (number)
-          (number)
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (array
+          element: (number)
+          element: (number)
           (MISSING "]")))))
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
 ==================
 valid declarations around localized call error
 ==================
@@ -91,21 +97,27 @@ const b = 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (ERROR)
-        (string))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        (ERROR
+          (mini_step))
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
-
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 valid declarations around incomplete function body
 ==================
@@ -116,13 +128,13 @@ const b = 2
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
   (ERROR
     (identifier)
     (formal_parameters))
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number))))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))

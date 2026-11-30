@@ -6,11 +6,10 @@ import { x } from 'y'
 
 (source_file
   (import_declaration
-    (named_imports
+    specifiers: (named_imports
       (import_specifier
-        (identifier)))
-    (string)))
-
+        name: (identifier)))
+    source: (string)))
 ==================
 export const declaration
 ==================
@@ -19,11 +18,10 @@ export const x = 1
 
 (source_file
   (export_declaration
-    (variable_declaration
-      (variable_declarator
-        (identifier)
-        (number)))))
-
+    declaration: (variable_declaration
+      declarator: (variable_declarator
+        name: (identifier)
+        value: (number)))))
 ==================
 export default expression
 ==================
@@ -32,8 +30,8 @@ export default `x`
 
 (source_file
   (export_declaration
-    (template_string)))
-
+    value: (template_string
+      element: (mini_step))))
 ==================
 top-level await
 ==================
@@ -43,10 +41,9 @@ await initHydra()
 (source_file
   (expression_statement
     (await_expression
-      (call_expression
-        (identifier)
-        (arguments)))))
-
+      argument: (call_expression
+        function: (identifier)
+        arguments: (arguments)))))
 ==================
 new expression
 ==================
@@ -56,5 +53,5 @@ new Foo()
 (source_file
   (expression_statement
     (new_expression
-      (identifier)
-      (arguments))))
+      constructor: (identifier)
+      arguments: (arguments))))

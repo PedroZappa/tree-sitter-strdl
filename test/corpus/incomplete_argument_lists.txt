@@ -7,11 +7,13 @@ s("bd",
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
         (MISSING ")")))))
-
 ==================
 trailing comma after multiple arguments
 ==================
@@ -21,12 +23,14 @@ s("bd", 1,
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (number)
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (number)
         (MISSING ")")))))
-
 ==================
 nested call with incomplete argument list
 ==================
@@ -36,16 +40,21 @@ s("bd", note("c3",
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (call_expression
-          (identifier)
-          (arguments
-            (string)
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))
             (MISSING ")")))
         (MISSING ")")))))
-
 ==================
 leading comma in argument list
 ==================
@@ -55,11 +64,14 @@ s(, "bd")
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (ERROR)
-        (string)))))
-
+      function: (identifier)
+      arguments: (arguments
+        (ERROR
+          (mini_step))
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
 ==================
 doubled comma in argument list
 ==================
@@ -69,12 +81,18 @@ s("bd",, "hh")
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (ERROR)
-        (string)))))
-
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        (ERROR
+          (mini_step))
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
 ==================
 missing comma between arguments
 ==================
@@ -84,8 +102,14 @@ s("bd" "hh")
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
+      function: (identifier)
+      arguments: (arguments
         (ERROR
-          (string))
-        (string)))))
+          (string
+            pattern: (mini_pattern
+              body: (mini_sequence
+                element: (mini_step)))))
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))

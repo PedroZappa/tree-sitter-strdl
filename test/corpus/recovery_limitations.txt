@@ -6,7 +6,6 @@ known limitation: bare unary operator
 
 (source_file
   (ERROR))
-
 ==================
 known limitation: function without body
 ==================
@@ -17,7 +16,6 @@ function f()
   (ERROR
     (identifier)
     (formal_parameters)))
-
 ==================
 known limitation: import without source
 ==================
@@ -28,8 +26,7 @@ import { x } from
   (ERROR
     (named_imports
       (import_specifier
-        (identifier)))))
-
+        name: (identifier)))))
 ==================
 known limitation: unterminated double-quoted string
 ==================
@@ -37,8 +34,12 @@ known limitation: unterminated double-quoted string
 ---
 
 (source_file
-  (ERROR))
-
+  (expression_statement
+    (string
+      pattern: (mini_pattern
+        body: (mini_sequence
+          element: (mini_step)))
+      (MISSING """))))
 ==================
 known limitation: unterminated single-quoted string
 ==================
@@ -47,7 +48,6 @@ known limitation: unterminated single-quoted string
 
 (source_file
   (ERROR))
-
 ==================
 known limitation: unterminated string in call
 ==================
@@ -57,8 +57,8 @@ s("bd
 (source_file
   (expression_statement
     (identifier))
-  (ERROR))
-
+  (ERROR
+    element: (mini_step)))
 ==================
 known limitation: untagged template at EOF
 ==================
@@ -66,8 +66,10 @@ known limitation: untagged template at EOF
 ---
 
 (source_file
-  (ERROR))
-
+  (expression_statement
+    (template_string
+      element: (mini_step)
+      (MISSING "`"))))
 ==================
 known limitation: unfinished template substitution
 ==================
@@ -76,8 +78,8 @@ known limitation: unfinished template substitution
 
 (source_file
   (ERROR
+    element: (mini_step)
     (identifier)))
-
 ==================
 known limitation: object and call delimiters missing
 ==================
@@ -89,9 +91,8 @@ f({a: 1
     (identifier))
   (ERROR
     (pair
-      (identifier)
-      (number))))
-
+      key: (identifier)
+      value: (number))))
 ==================
 known limitation: nested object delimiters missing
 ==================
@@ -101,12 +102,11 @@ known limitation: nested object delimiters missing
 (ERROR
   (object
     (pair
-      (identifier)
-      (number)))
+      key: (identifier)
+      value: (number)))
   (pair
-    (identifier)
-    (number)))
-
+    key: (identifier)
+    value: (number)))
 ==================
 known limitation: nested call delimiters missing at EOF
 ==================
@@ -115,10 +115,15 @@ s("bd", note("c3"
 
 (ERROR
   (identifier)
-  (string)
+  (string
+    pattern: (mini_pattern
+      body: (mini_sequence
+        element: (mini_step))))
   (identifier)
-  (string))
-
+  (string
+    pattern: (mini_pattern
+      body: (mini_sequence
+        element: (mini_step)))))
 ==================
 known limitation: unfinished call consumes next declaration keyword
 ==================
@@ -129,16 +134,18 @@ const b = 2
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
-        (identifier)
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (identifier)
         (MISSING ")"))))
   (expression_statement
     (assignment_expression
-      (identifier)
-      (number))))
-
+      left: (identifier)
+      right: (number))))
 ==================
 known limitation: missing initializer consumes next declaration keyword
 ==================
@@ -148,14 +155,13 @@ const c = 3
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (identifier)))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (identifier)))
   (expression_statement
     (assignment_expression
-      (identifier)
-      (number))))
-
+      left: (identifier)
+      right: (number))))
 ==================
 known limitation: incomplete arrow consumes next declaration keyword
 ==================
@@ -166,13 +172,12 @@ let y = 2
 (source_file
   (expression_statement
     (arrow_function
-      (identifier)
-      (identifier)))
+      parameters: (identifier)
+      body: (identifier)))
   (expression_statement
     (assignment_expression
-      (identifier)
-      (number))))
-
+      left: (identifier)
+      right: (number))))
 ==================
 known limitation: unclosed string consumes rest of file
 ==================
@@ -181,11 +186,16 @@ s("bd)
 const b = 2
 ---
 
-(source_file
+(ERROR
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (number)))
-  (expression_statement
-    (identifier))
-  (ERROR))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
+  (identifier)
+  (mini_pattern
+    body: (mini_sequence
+      element: (mini_step)
+      element: (mini_step)
+      element: (mini_step)
+      element: (mini_step)
+      element: (mini_step))))

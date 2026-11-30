@@ -8,8 +8,8 @@ unfinished template literal with trailing newline
 (source_file
   (expression_statement
     (template_string
+      element: (mini_step)
       (MISSING "`"))))
-
 ==================
 unfinished template after completed substitution
 ==================
@@ -19,10 +19,10 @@ unfinished template after completed substitution
 (source_file
   (expression_statement
     (template_string
-      (template_substitution
-        (identifier))
+      element: (mini_step)
+      substitution: (template_substitution
+        expression: (identifier))
       (MISSING "`"))))
-
 ==================
 unfinished tagged template
 ==================
@@ -32,6 +32,6 @@ s`bd
 (source_file
   (expression_statement
     (tagged_template_expression
-      (identifier)
-      (template_string
+      tag: (identifier)
+      template: (template_string
         (MISSING "`")))))

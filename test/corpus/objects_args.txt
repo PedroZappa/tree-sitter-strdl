@@ -9,31 +9,45 @@ $: note("<[D@3 A@2 ~ D@2]>".add("12,24"))
 
 (source_file
   (labeled_statement
-    (identifier)
-    (expression_statement
+    label: (identifier)
+    body: (expression_statement
       (call_expression
-        (member_expression
-          (call_expression
-            (identifier)
-            (arguments
-              (call_expression
-                (member_expression
-                  (string)
-                  (identifier))
-                (arguments
-                  (string)))))
-          (identifier))
-        (arguments
-          (object
+        function: (member_expression
+          object: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (call_expression
+                function: (member_expression
+                  object: (string
+                    pattern: (mini_pattern
+                      body: (mini_sequence
+                        element: (mini_step)
+                        element: (mini_subsequence
+                          body: (mini_pattern
+                            body: (mini_sequence
+                              element: (mini_step)
+                              element: (mini_step)
+                              element: (mini_rest)
+                              element: (mini_step))))
+                        element: (mini_step))))
+                  property: (identifier))
+                arguments: (arguments
+                  argument: (string
+                    pattern: (mini_pattern
+                      body: (mini_sequence
+                        element: (mini_step))))))))
+          property: (identifier))
+        arguments: (arguments
+          argument: (object
             (pair
-              (identifier)
-              (number))
+              key: (identifier)
+              value: (number))
             (pair
-              (identifier)
-              (number))
+              key: (identifier)
+              value: (number))
             (pair
-              (identifier)
-              (number))
+              key: (identifier)
+              value: (number))
             (pair
-              (identifier)
-              (number))))))))
+              key: (identifier)
+              value: (number))))))))

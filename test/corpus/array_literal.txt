@@ -10,15 +10,15 @@ $:arrange(
 
 (source_file
   (labeled_statement
-    (identifier)
-    (expression_statement
+    label: (identifier)
+    body: (expression_statement
       (call_expression
-        (identifier)
-        (arguments
-          (array
-            (number)
-            (call_expression
-              (identifier)
-              (arguments
-                (identifier)
-                (identifier)))))))))
+        function: (identifier)
+        arguments: (arguments
+          argument: (array
+            element: (number)
+            element: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                argument: (identifier)
+                argument: (identifier)))))))))

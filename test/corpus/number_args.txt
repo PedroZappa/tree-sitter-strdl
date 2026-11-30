@@ -12,13 +12,13 @@ setCps(100/60)
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (number))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (number))))
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (binary_expression
-          (number)
-          (number))))))
+      function: (identifier)
+      arguments: (arguments
+        argument: (binary_expression
+          left: (number)
+          right: (number))))))

@@ -13,44 +13,69 @@ let m2 =
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (call_expression
-        (member_expression
-          (call_expression
-            (member_expression
-              (call_expression
-                (identifier)
-                (arguments
-                  (string)))
-              (identifier))
-            (arguments
-              (arrow_function
-                (identifier)
-                (call_expression
-                  (member_expression
-                    (call_expression
-                      (member_expression
-                        (identifier)
-                        (identifier))
-                      (arguments
-                        (string)))
-                    (identifier))
-                  (arguments
-                    (number))))
-              (arrow_function
-                (identifier)
-                (call_expression
-                  (member_expression
-                    (call_expression
-                      (member_expression
-                        (identifier)
-                        (identifier))
-                      (arguments
-                        (string)))
-                    (identifier))
-                  (arguments
-                    (number))))))
-          (identifier))
-        (arguments
-          (number))))))
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (member_expression
+              object: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  argument: (string
+                    pattern: (mini_pattern
+                      body: (mini_sequence
+                        element: (mini_step)
+                        element: (mini_subsequence
+                          body: (mini_pattern
+                            body: (mini_sequence
+                              element: (mini_step)
+                              element: (mini_step)
+                              element: (mini_rest)
+                              element: (mini_step))))
+                        element: (mini_subsequence
+                          body: (mini_pattern
+                            body: (mini_sequence
+                              element: (mini_step)
+                              element: (mini_rest)
+                              element: (mini_step)
+                              element: (mini_rest)
+                              element: (mini_step))))
+                        element: (mini_step))))))
+              property: (identifier))
+            arguments: (arguments
+              argument: (arrow_function
+                parameters: (identifier)
+                body: (call_expression
+                  function: (member_expression
+                    object: (call_expression
+                      function: (member_expression
+                        object: (identifier)
+                        property: (identifier))
+                      arguments: (arguments
+                        argument: (string
+                          pattern: (mini_pattern
+                            body: (mini_sequence
+                              element: (mini_step))))))
+                    property: (identifier))
+                  arguments: (arguments
+                    argument: (number))))
+              argument: (arrow_function
+                parameters: (identifier)
+                body: (call_expression
+                  function: (member_expression
+                    object: (call_expression
+                      function: (member_expression
+                        object: (identifier)
+                        property: (identifier))
+                      arguments: (arguments
+                        argument: (string
+                          pattern: (mini_pattern
+                            body: (mini_sequence
+                              element: (mini_step))))))
+                    property: (identifier))
+                  arguments: (arguments
+                    argument: (number))))))
+          property: (identifier))
+        arguments: (arguments
+          argument: (number))))))

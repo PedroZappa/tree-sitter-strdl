@@ -7,9 +7,8 @@ zero-parameter arrow
 (source_file
   (expression_statement
     (arrow_function
-      (formal_parameters)
-      (number))))
-
+      parameters: (formal_parameters)
+      body: (number))))
 ==================
 multiple-parameter arrow
 ==================
@@ -19,16 +18,15 @@ multiple-parameter arrow
 (source_file
   (expression_statement
     (arrow_function
-      (formal_parameters
-        (identifier)
-        (identifier))
-      (call_expression
-        (member_expression
-          (identifier)
-          (identifier))
-        (arguments
-          (identifier))))))
-
+      parameters: (formal_parameters
+        parameter: (identifier)
+        parameter: (identifier))
+      body: (call_expression
+        function: (member_expression
+          object: (identifier)
+          property: (identifier))
+        arguments: (arguments
+          argument: (identifier))))))
 ==================
 destructured arrow parameter
 ==================
@@ -38,16 +36,15 @@ destructured arrow parameter
 (source_file
   (expression_statement
     (arrow_function
-      (formal_parameters
-        (array_pattern
-          (identifier)
-          (identifier)))
-      (call_expression
-        (identifier)
-        (arguments
-          (identifier)
-          (identifier))))))
-
+      parameters: (formal_parameters
+        parameter: (array_pattern
+          element: (identifier)
+          element: (identifier)))
+      body: (call_expression
+        function: (identifier)
+        arguments: (arguments
+          argument: (identifier)
+          argument: (identifier))))))
 ==================
 block-bodied arrow
 ==================
@@ -57,11 +54,10 @@ block-bodied arrow
 (source_file
   (expression_statement
     (arrow_function
-      (formal_parameters)
-      (block
+      parameters: (formal_parameters)
+      body: (block
         (return_statement
-          (number))))))
-
+          value: (number))))))
 ==================
 function declaration with default parameter
 ==================
@@ -70,11 +66,11 @@ function f(a=1) { return a }
 
 (source_file
   (function_declaration
-    (identifier)
-    (formal_parameters
-      (assignment_pattern
-        (identifier)
-        (number)))
-    (block
+    name: (identifier)
+    parameters: (formal_parameters
+      parameter: (assignment_pattern
+        left: (identifier)
+        right: (number)))
+    body: (block
       (return_statement
-        (identifier)))))
+        value: (identifier)))))

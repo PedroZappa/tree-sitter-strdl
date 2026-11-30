@@ -7,10 +7,9 @@ s(
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
+      function: (identifier)
+      arguments: (arguments
         (MISSING ")")))))
-
 ==================
 unfinished call with completed string argument
 ==================
@@ -20,11 +19,13 @@ s("bd"
 (source_file
   (expression_statement
     (call_expression
-      (identifier)
-      (arguments
-        (string)
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
         (MISSING ")")))))
-
 ==================
 unfinished chained call
 ==================
@@ -34,15 +35,17 @@ s("bd").gain(
 (source_file
   (expression_statement
     (call_expression
-      (member_expression
-        (call_expression
-          (identifier)
-          (arguments
-            (string)))
-        (identifier))
-      (arguments
+      function: (member_expression
+        object: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))))
+        property: (identifier))
+      arguments: (arguments
         (MISSING ")")))))
-
 ==================
 unfinished chained call argument
 ==================
@@ -52,16 +55,18 @@ s("bd").gain(0.5
 (source_file
   (expression_statement
     (call_expression
-      (member_expression
-        (call_expression
-          (identifier)
-          (arguments
-            (string)))
-        (identifier))
-      (arguments
-        (number)
+      function: (member_expression
+        object: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step))))))
+        property: (identifier))
+      arguments: (arguments
+        argument: (number)
         (MISSING ")")))))
-
 ==================
 unfinished call as declaration value
 ==================
@@ -70,9 +75,9 @@ const x = s(
 
 (source_file
   (variable_declaration
-    (variable_declarator
-      (identifier)
-      (call_expression
-        (identifier)
-        (arguments
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (call_expression
+        function: (identifier)
+        arguments: (arguments
           (MISSING ")"))))))
