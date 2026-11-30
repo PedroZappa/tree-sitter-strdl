@@ -66,8 +66,7 @@ s(, "bd")
     (call_expression
       function: (identifier)
       arguments: (arguments
-        (ERROR
-          (mini_step))
+        (ERROR)
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
@@ -87,8 +86,7 @@ s("bd",, "hh")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_step))))
-        (ERROR
-          (mini_step))
+        (ERROR)
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence

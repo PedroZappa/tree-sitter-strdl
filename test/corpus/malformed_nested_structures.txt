@@ -120,9 +120,8 @@ s("bd", [1,, 2])
               element: (mini_step))))
         argument: (array
           element: (number)
-          (ERROR
-            (mini_step)
-            (mini_step)))))))
+          (ERROR)
+          element: (number))))))
 ==================
 doubled comma inside nested object
 ==================
@@ -132,11 +131,12 @@ const x = {a: 1,, b: 2}
 (source_file
   (variable_declaration
     declarator: (variable_declarator
-      name: (identifier)))
-  (ERROR
-    (pair
-      key: (identifier)
-      value: (number))
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+      name: (identifier)
+      value: (object
+        (pair
+          key: (identifier)
+          value: (number))
+        (ERROR)
+        (pair
+          key: (identifier)
+          value: (number))))))

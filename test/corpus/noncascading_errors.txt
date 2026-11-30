@@ -74,16 +74,18 @@ const b = 2
       value: (number)))
   (variable_declaration
     declarator: (variable_declarator
-      name: (identifier)))
-  (ERROR
-    (identifier)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+      name: (identifier)
+      value: (object
+        (pair
+          key: (identifier)
+          value: (MISSING number))
+        (pair
+          key: (identifier)
+          value: (number)))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 missing comma between array elements stays local
 ==================

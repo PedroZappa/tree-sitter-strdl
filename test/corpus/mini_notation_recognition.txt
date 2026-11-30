@@ -87,6 +87,52 @@ s(``)
       arguments: (arguments
         argument: (template_string)))))
 ==================
+polymeter with steps
+==================
+
+s("{1 2, 3 4 5}%2")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_polymeter
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)))
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)
+                    element: (mini_step)))
+                steps: (mini_step)))))))))
+==================
+slow sequence
+==================
+
+s("<bd sd>")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_slow_sequence
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)))))))))))
+==================
 escaped delimiter and substitution remain literal
 ==================
 
@@ -111,5 +157,51 @@ s(`bd \${voice} sd`)
       arguments: (arguments
         argument: (template_string
           element: (mini_step)
-          element: (mini_step)
+          element: (mini_polymeter
+            body: (mini_pattern
+              body: (mini_sequence
+                element: (mini_step))))
           element: (mini_step))))))
+
+==================
+polymeter with optional steps
+==================
+
+s("{bd sd, hh*2}")
+s("{bd, sd, hh}%4")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_polymeter
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)))
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step))))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_polymeter
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)))
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)))
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)))
+                steps: (mini_step)))))))))

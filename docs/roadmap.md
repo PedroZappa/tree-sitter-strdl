@@ -116,9 +116,9 @@ These are answered one at a time. An answer here records a review decision; it d
 
 **Deliverable:** documented and tested core syntax.
 
-- [ ] Implement sequences, steps, rests, and nested groups.
-- [ ] Implement `<...>` slow sequences.
-- [ ] Implement `{}` polymeter with optional `%steps`.
+- [x] Implement sequences, steps, rests, and nested groups.
+- [x] Implement `<...>` slow sequences.
+- [x] Implement `{}` polymeter with optional `%steps`.
 - [ ] Implement `,` parallel/stack, `|` choice, and `.` feet.
 - [ ] Implement `*`, `/`, `@`/`_`, `!`, and `?`.
 - [ ] Implement `(p,s,r?)` Euclidean syntax.
@@ -270,6 +270,8 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-11-30 — Roadmap — archived prior completed work: copied the previous roadmap to [roadmap-archive-2026-11-30.md](roadmap-archive-2026-11-30.md) with a historical notice and replaced the active roadmap with the mini-notation plan. No tests, benchmarks, generation, builds, dependency installs, or Git-mutating commands were run for this documentation update.
 - 2026-11-30 — Phase 0 — decision gates: all eight decisions were answered in review: upstream-faithful recognition; separate `mini_slow_sequence` and `mini_choice` nodes; defer all experimental/separate embedded syntax; `mini_number` only for operator operands; raw escapes preserved; conservative template chunks; no initial injection query; cite upstream syntax sources and keep local `AGPL-3.0-only`. Implementation remains unapproved and unchanged.
 - 2026-11-30 — Phase 1 — grammar architecture: added `grammar/mini_notation.js` and `grammar/pattern_contexts.js`; integrated both into `grammar.js`; implemented recognized mini steps, rests, sequences, subsequences, and empty recognized containers; protected single-quoted strings, tagged templates, object keys, and module specifiers. `make generate` succeeded; `make test` passed with 171/171 corpus cases; `make check-generated` was run and reports only uncommitted generated-artifact differences. `src/node-types.json` now exposes `mini_pattern`, `mini_sequence`, `mini_subsequence`, `mini_step`, `mini_rest`, and `pattern`/`body`/`element`/`substitution` fields on `string` and `template_string`. Added initial positive, negative, and protection corpus files `mini_notation_recognition.txt` and `mini_notation_protection.txt`.
+- 2026-11-30 — Phase 2 — core mini notation: implemented `<...>` as `mini_slow_sequence`, excluding angle brackets from opaque step characters; updated pattern templates and regenerated artifacts. `make generate` succeeded; `make test` passed with 172/172 corpus cases. Added slow-sequence recognition corpus case.
+- 2026-11-30 — Phase 2 — core mini notation: implemented `{...}` as `mini_polymeter` with comma-separated pattern bodies and optional `%steps`; excluded comma, percent, and braces from opaque step characters. `make generate` succeeded; `make test` passed with 173/173 corpus cases. Added polymeter recognition corpus case.
 ## Historical anchor compatibility
 
 ### Phase 7 — Packaging and compatibility

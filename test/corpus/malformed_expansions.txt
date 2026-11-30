@@ -81,16 +81,17 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number)))
-  (ERROR
-    (identifier)
-    (identifier)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+  (function_declaration
+    name: (identifier)
+    parameters: (formal_parameters
+      parameter: (identifier)
+      (ERROR)
+      parameter: (identifier))
+    body: (block))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 doubled comma in arrow parameters
 ==================
@@ -108,17 +109,17 @@ const b = 2
       value: (number)))
   (variable_declaration
     declarator: (variable_declarator
-      name: (identifier)))
-  (ERROR
-    (identifier)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+      name: (identifier)
+      value: (arrow_function
+        parameters: (formal_parameters
+          parameter: (identifier)
+          (ERROR)
+          parameter: (identifier))
+        body: (identifier))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 doubled comma in array literal
 ==================
@@ -139,9 +140,8 @@ const b = 2
       name: (identifier)
       value: (array
         element: (number)
-        (ERROR
-          (mini_step)
-          (mini_step)))))
+        (ERROR)
+        element: (number))))
   (variable_declaration
     declarator: (variable_declarator
       name: (identifier)
@@ -162,22 +162,25 @@ const b = 2
       name: (identifier)
       value: (number)))
   (expression_statement
-    (identifier))
-  (ERROR
-    (string
-      pattern: (mini_pattern
-        body: (mini_sequence
-          element: (mini_step))))
-    (pair
-      key: (identifier)
-      value: (number))
-    (identifier)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (object
+          (pair
+            key: (identifier)
+            value: (number))
+          (ERROR
+            (identifier)
+            (mini_step)
+            (mini_step))))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 missing object value inside call
 ==================
@@ -194,20 +197,24 @@ const b = 2
       name: (identifier)
       value: (number)))
   (expression_statement
-    (identifier))
-  (ERROR
-    (string
-      pattern: (mini_pattern
-        body: (mini_sequence
-          element: (mini_step))))
-    (identifier)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        argument: (object
+          (pair
+            key: (identifier)
+            value: (MISSING number))
+          (pair
+            key: (identifier)
+            value: (number))))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 missing ternary consequence inside call
 ==================

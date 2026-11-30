@@ -1899,6 +1899,22 @@
               "type": "SYMBOL",
               "name": "mini_subsequence"
             }
+          },
+          {
+            "type": "FIELD",
+            "name": "element",
+            "content": {
+              "type": "SYMBOL",
+              "name": "mini_slow_sequence"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "element",
+            "content": {
+              "type": "SYMBOL",
+              "name": "mini_polymeter"
+            }
           }
         ]
       }
@@ -1921,7 +1937,7 @@
                 },
                 {
                   "type": "PATTERN",
-                  "value": "[^\\s\\[\\]\"`$\\\\]",
+                  "value": "[^\\s\\[\\]\"`$<>%,{}\\\\]",
                   "flags": "u"
                 }
               ]
@@ -1938,7 +1954,7 @@
                   },
                   {
                     "type": "PATTERN",
-                    "value": "[^\\s\\[\\]\"`$\\\\]",
+                    "value": "[^\\s\\[\\]\"`$<>%,{}\\\\]",
                     "flags": "u"
                   }
                 ]
@@ -1986,6 +2002,94 @@
         {
           "type": "STRING",
           "value": "]"
+        }
+      ]
+    },
+    "mini_slow_sequence": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "<"
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "mini_pattern"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ">"
+        }
+      ]
+    },
+    "mini_polymeter": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "mini_pattern"
+              },
+              {
+                "type": "REPEAT",
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": ","
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "mini_pattern"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "%"
+                },
+                {
+                  "type": "FIELD",
+                  "name": "steps",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "mini_step"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2174,6 +2278,22 @@
                 "content": {
                   "type": "SYMBOL",
                   "name": "mini_subsequence"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "element",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "mini_slow_sequence"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "element",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "mini_polymeter"
                 }
               },
               {

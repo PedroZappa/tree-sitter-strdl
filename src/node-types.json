@@ -1704,6 +1704,36 @@
     }
   },
   {
+    "type": "mini_polymeter",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "mini_pattern",
+            "named": true
+          }
+        ]
+      },
+      "steps": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "mini_step",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "mini_sequence",
     "named": true,
     "fields": {
@@ -1712,7 +1742,15 @@
         "required": true,
         "types": [
           {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
             "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
             "named": true
           },
           {
@@ -1721,6 +1759,22 @@
           },
           {
             "type": "mini_subsequence",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_slow_sequence",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_pattern",
             "named": true
           }
         ]
@@ -2502,7 +2556,15 @@
         "required": false,
         "types": [
           {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
             "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
             "named": true
           },
           {
@@ -2885,6 +2947,10 @@
   },
   {
     "type": "${",
+    "named": false
+  },
+  {
+    "type": "%",
     "named": false
   },
   {

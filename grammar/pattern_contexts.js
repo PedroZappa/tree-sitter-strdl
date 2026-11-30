@@ -44,6 +44,8 @@ module.exports = {
           field("element", $.mini_step),
           field("element", $.mini_rest),
           field("element", $.mini_subsequence),
+          field("element", $.mini_slow_sequence),
+          field("element", $.mini_polymeter),
           field("text", token(prec(3, ESCAPED_CHARACTER))),
           field("substitution", $.template_substitution),
         ),
