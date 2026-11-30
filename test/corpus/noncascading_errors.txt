@@ -20,7 +20,7 @@ const b = 2
             pattern: (mini_pattern
               body: (mini_sequence
                 element: (mini_step))))
-          (mini_step))
+          (UNEXPECTED '@'))
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
@@ -48,17 +48,14 @@ const b = 2
       value: (object
         (pair
           key: (identifier)
-          value: (number))
-        (MISSING "}"))))
-  (labeled_statement
-    label: (identifier)
-    body: (expression_statement
-      (number)))
-  (ERROR
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+          (ERROR
+            (number)
+            (identifier))
+          value: (number)))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 missing object value stays local
 ==================
@@ -127,11 +124,11 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)))
   (ERROR
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+    (UNEXPECTED '@'))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 stray token statement stays local
 ==================
@@ -146,8 +143,8 @@ const b = 2
       name: (identifier)
       value: (number)))
   (ERROR
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+    (UNEXPECTED '@'))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))

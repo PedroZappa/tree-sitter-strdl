@@ -71,3 +71,16 @@ import { x } from "bd sd"
       (import_specifier
         name: (identifier)))
     source: (string)))
+==================
+single quoted separators remain ordinary
+==================
+
+s('bd, sd | hh . cp')
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string)))))

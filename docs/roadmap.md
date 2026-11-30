@@ -119,7 +119,7 @@ These are answered one at a time. An answer here records a review decision; it d
 - [x] Implement sequences, steps, rests, and nested groups.
 - [x] Implement `<...>` slow sequences.
 - [x] Implement `{}` polymeter with optional `%steps`.
-- [ ] Implement `,` parallel/stack, `|` choice, and `.` feet.
+- [x] Implement `,` parallel/stack, `|` choice, and `.` feet.
 - [ ] Implement `*`, `/`, `@`/`_`, `!`, and `?`.
 - [ ] Implement `(p,s,r?)` Euclidean syntax.
 - [ ] Implement `:` tail/list, `..` range, and `^` step markers.
@@ -272,6 +272,8 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-11-30 — Phase 1 — grammar architecture: added `grammar/mini_notation.js` and `grammar/pattern_contexts.js`; integrated both into `grammar.js`; implemented recognized mini steps, rests, sequences, subsequences, and empty recognized containers; protected single-quoted strings, tagged templates, object keys, and module specifiers. `make generate` succeeded; `make test` passed with 171/171 corpus cases; `make check-generated` was run and reports only uncommitted generated-artifact differences. `src/node-types.json` now exposes `mini_pattern`, `mini_sequence`, `mini_subsequence`, `mini_step`, `mini_rest`, and `pattern`/`body`/`element`/`substitution` fields on `string` and `template_string`. Added initial positive, negative, and protection corpus files `mini_notation_recognition.txt` and `mini_notation_protection.txt`.
 - 2026-11-30 — Phase 2 — core mini notation: implemented `<...>` as `mini_slow_sequence`, excluding angle brackets from opaque step characters; updated pattern templates and regenerated artifacts. `make generate` succeeded; `make test` passed with 172/172 corpus cases. Added slow-sequence recognition corpus case.
 - 2026-11-30 — Phase 2 — core mini notation: implemented `{...}` as `mini_polymeter` with comma-separated pattern bodies and optional `%steps`; excluded comma, percent, and braces from opaque step characters. `make generate` succeeded; `make test` passed with 173/173 corpus cases. Added polymeter recognition corpus case.
+- 2026-11-30 — Phase 2 — core mini notation: added `mini_stack` for `,`, `mini_choice` for `|`, and `mini_feet` for `.`, each with repeated `element` fields containing `mini_sequence` nodes. Refactored `mini_slow_sequence` and `mini_polymeter` bodies to repeated `mini_sequence` fields so commas inside `<...>` and `{...}` remain outer body separators. Added group nodes to the flat template element list, resolved the shared `mini_sequence` prefix with a documented GLR conflict, and kept periods valid inside steps while excluding period-only tokens from `mini_step`. Added positive, nested, template, integrated, protection, and invalid corpus cases. Accept/reject behavior for the new positive and negative cases was cross-checked against the pinned upstream `krill-parser.js`. `make generate` succeeded; `make test` passed with 190/190 corpus cases; incremental equivalence, query, regression, formatting, and static checks passed. Template chunking remains the flat transitional shape; separators that cross `${...}` substitution boundaries are deferred to Phase 4.
+
 ## Historical anchor compatibility
 
 ### Phase 7 — Packaging and compatibility

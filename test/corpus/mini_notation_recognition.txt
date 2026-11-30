@@ -102,15 +102,13 @@ s("{1 2, 3 4 5}%2")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_polymeter
-                body: (mini_pattern
-                  body: (mini_sequence
-                    element: (mini_step)
-                    element: (mini_step)))
-                body: (mini_pattern
-                  body: (mini_sequence
-                    element: (mini_step)
-                    element: (mini_step)
-                    element: (mini_step)))
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step)
+                  element: (mini_step))
                 steps: (mini_step)))))))))
 ==================
 slow sequence
@@ -128,10 +126,9 @@ s("<bd sd>")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_slow_sequence
-                body: (mini_pattern
-                  body: (mini_sequence
-                    element: (mini_step)
-                    element: (mini_step)))))))))))
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))))))))))
 ==================
 escaped delimiter and substitution remain literal
 ==================
@@ -158,11 +155,9 @@ s(`bd \${voice} sd`)
         argument: (template_string
           element: (mini_step)
           element: (mini_polymeter
-            body: (mini_pattern
-              body: (mini_sequence
-                element: (mini_step))))
+            body: (mini_sequence
+              element: (mini_step)))
           element: (mini_step))))))
-
 ==================
 polymeter with optional steps
 ==================
@@ -180,13 +175,11 @@ s("{bd, sd, hh}%4")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_polymeter
-                body: (mini_pattern
-                  body: (mini_sequence
-                    element: (mini_step)
-                    element: (mini_step)))
-                body: (mini_pattern
-                  body: (mini_sequence
-                    element: (mini_step))))))))))
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))
+                body: (mini_sequence
+                  element: (mini_step)))))))))
   (expression_statement
     (call_expression
       function: (identifier)
@@ -195,13 +188,263 @@ s("{bd, sd, hh}%4")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_polymeter
-                body: (mini_pattern
-                  body: (mini_sequence
-                    element: (mini_step)))
-                body: (mini_pattern
-                  body: (mini_sequence
-                    element: (mini_step)))
-                body: (mini_pattern
-                  body: (mini_sequence
-                    element: (mini_step)))
+                body: (mini_sequence
+                  element: (mini_step))
+                body: (mini_sequence
+                  element: (mini_step))
+                body: (mini_sequence
+                  element: (mini_step))
                 steps: (mini_step)))))))))
+==================
+comma stack
+==================
+
+s("bd sd, hh hh, cp")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_stack
+              element: (mini_sequence
+                element: (mini_step)
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)))))))))
+==================
+pipe choice
+==================
+
+s("bd | sd | cp")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_choice
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)))))))))
+==================
+dot feet
+==================
+
+s("bd sd . hh hh hh . cp")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_feet
+              element: (mini_sequence
+                element: (mini_step)
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)
+                element: (mini_step)
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)))))))))
+==================
+separators in nested groups
+==================
+
+s("[bd,sd] [hh|cp] [mt . ht]")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_stack
+                    element: (mini_sequence
+                      element: (mini_step))
+                    element: (mini_sequence
+                      element: (mini_step)))))
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_choice
+                    element: (mini_sequence
+                      element: (mini_step))
+                    element: (mini_sequence
+                      element: (mini_step)))))
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_feet
+                    element: (mini_sequence
+                      element: (mini_step))
+                    element: (mini_sequence
+                      element: (mini_step))))))))))))
+==================
+separators inside slow sequences and polymeters
+==================
+
+s("<a b, [c,d] e>")
+s("{a b, [c,d] e}%3")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_slow_sequence
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))
+                body: (mini_sequence
+                  element: (mini_subsequence
+                    body: (mini_pattern
+                      body: (mini_stack
+                        element: (mini_sequence
+                          element: (mini_step))
+                        element: (mini_sequence
+                          element: (mini_step)))))
+                  element: (mini_step)))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_polymeter
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))
+                body: (mini_sequence
+                  element: (mini_subsequence
+                    body: (mini_pattern
+                      body: (mini_stack
+                        element: (mini_sequence
+                          element: (mini_step))
+                        element: (mini_sequence
+                          element: (mini_step)))))
+                  element: (mini_step))
+                steps: (mini_step)))))))))
+==================
+separators in templates
+==================
+
+s(`bd sd, hh hh`)
+s(`bd | sd`)
+s(`bd . sd`)
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          element: (mini_stack
+            element: (mini_sequence
+              element: (mini_step)
+              element: (mini_step))
+            element: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          element: (mini_choice
+            element: (mini_sequence
+              element: (mini_step))
+            element: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          element: (mini_feet
+            element: (mini_sequence
+              element: (mini_step))
+            element: (mini_sequence
+              element: (mini_step))))))))
+==================
+periods within steps remain steps
+==================
+
+s("bd. sd")
+s("bd. . sd")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_feet
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)))))))))
+==================
+integrated stack pattern
+==================
+
+$: s("bd sd, hh hh").gain(0.8)
+---
+
+(source_file
+  (labeled_statement
+    label: (identifier)
+    body: (expression_statement
+      (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_stack
+                    element: (mini_sequence
+                      element: (mini_step)
+                      element: (mini_step))
+                    element: (mini_sequence
+                      element: (mini_step)
+                      element: (mini_step)))))))
+          property: (identifier))
+        arguments: (arguments
+          argument: (number))))))

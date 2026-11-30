@@ -40,6 +40,10 @@ module.exports = grammar({
     [$._new_constructor, $._primary_expression],
     [$._expression, $._new_constructor],
     [$.array_pattern, $.array],
+    // Template patterns keep their flat element list while also allowing a
+    // contiguous static chunk to become a separator-delimited mini group.
+    // GLR resolves the shared mini_sequence prefix by the following separator.
+    [$.mini_sequence, $._pattern_template_string],
   ],
 
   rules: {

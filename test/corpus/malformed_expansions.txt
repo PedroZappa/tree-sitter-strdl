@@ -175,8 +175,7 @@ const b = 2
             value: (number))
           (ERROR
             (identifier)
-            (mini_step)
-            (mini_step))))))
+            (number))))))
   (variable_declaration
     declarator: (variable_declarator
       name: (identifier)
@@ -231,15 +230,17 @@ const b = 2
       name: (identifier)
       value: (number)))
   (expression_statement
-    (identifier))
-  (ERROR
-    (identifier)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)
-    (mini_step)))
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (conditional_expression
+          condition: (identifier)
+          consequence: (MISSING identifier)
+          alternative: (identifier)))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
 ==================
 missing ternary colon inside call
 ==================

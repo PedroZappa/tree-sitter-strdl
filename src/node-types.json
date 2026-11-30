@@ -1688,6 +1688,38 @@
     }
   },
   {
+    "type": "mini_choice",
+    "named": true,
+    "fields": {
+      "element": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_sequence",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_feet",
+    "named": true,
+    "fields": {
+      "element": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_sequence",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "mini_pattern",
     "named": true,
     "fields": {
@@ -1696,7 +1728,19 @@
         "required": true,
         "types": [
           {
+            "type": "mini_choice",
+            "named": true
+          },
+          {
+            "type": "mini_feet",
+            "named": true
+          },
+          {
             "type": "mini_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_stack",
             "named": true
           }
         ]
@@ -1712,11 +1756,7 @@
         "required": true,
         "types": [
           {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "mini_pattern",
+            "type": "mini_sequence",
             "named": true
           }
         ]
@@ -1770,11 +1810,27 @@
     "named": true,
     "fields": {
       "body": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
-            "type": "mini_pattern",
+            "type": "mini_sequence",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_stack",
+    "named": true,
+    "fields": {
+      "element": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_sequence",
             "named": true
           }
         ]
@@ -2556,6 +2612,14 @@
         "required": false,
         "types": [
           {
+            "type": "mini_choice",
+            "named": true
+          },
+          {
+            "type": "mini_feet",
+            "named": true
+          },
+          {
             "type": "mini_polymeter",
             "named": true
           },
@@ -2565,6 +2629,10 @@
           },
           {
             "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_stack",
             "named": true
           },
           {
@@ -3132,6 +3200,10 @@
   },
   {
     "type": "{",
+    "named": false
+  },
+  {
+    "type": "|",
     "named": false
   },
   {

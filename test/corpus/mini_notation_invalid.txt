@@ -1,0 +1,129 @@
+==================
+mixed comma and pipe separators
+==================
+
+s("bd, sd | hh")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_stack
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step))))
+          (ERROR
+            (UNEXPECTED 'h')))))))
+==================
+mixed pipe and dot separators
+==================
+
+s("bd | sd . hh")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_choice
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step))))
+          (ERROR
+            (UNEXPECTED 'h')))))))
+==================
+mixed dot and comma separators
+==================
+
+s("bd . sd, hh")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_feet
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step))))
+          (ERROR
+            (UNEXPECTED 'h')))))))
+==================
+trailing comma
+==================
+
+s("bd,")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+trailing pipe
+==================
+
+s("bd |")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+dangling feet separator
+==================
+
+s("bd sd .")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)))
+          (ERROR))))))
+==================
+bare feet separator
+==================
+
+s(".")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          (ERROR))))))

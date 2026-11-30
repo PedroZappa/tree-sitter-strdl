@@ -22,25 +22,23 @@ $: note("<[D@3 A@2 ~ D@2]>".add("12,24"))
                     pattern: (mini_pattern
                       body: (mini_sequence
                         element: (mini_slow_sequence
-                          body: (mini_pattern
-                            body: (mini_sequence
-                              element: (mini_subsequence
-                                body: (mini_pattern
-                                  body: (mini_sequence
-                                    element: (mini_step)
-                                    element: (mini_step)
-                                    element: (mini_rest)
-                                    element: (mini_step))))))))))
+                          body: (mini_sequence
+                            element: (mini_subsequence
+                              body: (mini_pattern
+                                body: (mini_sequence
+                                  element: (mini_step)
+                                  element: (mini_step)
+                                  element: (mini_rest)
+                                  element: (mini_step)))))))))
                   property: (identifier))
                 arguments: (arguments
                   argument: (string
-                    (ERROR
-                      (mini_pattern
-                        body: (mini_sequence
-                          element: (mini_step))))
                     pattern: (mini_pattern
-                      body: (mini_sequence
-                        element: (mini_step))))))))
+                      body: (mini_stack
+                        element: (mini_sequence
+                          element: (mini_step))
+                        element: (mini_sequence
+                          element: (mini_step)))))))))
           property: (identifier))
         arguments: (arguments
           argument: (object

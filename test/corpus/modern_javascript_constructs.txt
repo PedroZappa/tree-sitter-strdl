@@ -356,6 +356,5 @@ const c = `x\${y}`
       value: (template_string
         element: (mini_step)
         element: (mini_polymeter
-          body: (mini_pattern
-            body: (mini_sequence
-              element: (mini_step))))))))
+          body: (mini_sequence
+            element: (mini_step)))))))

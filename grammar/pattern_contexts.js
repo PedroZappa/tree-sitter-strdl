@@ -24,11 +24,21 @@ module.exports = {
     seq('"', optional(field("pattern", $.mini_pattern)), '"'),
 
   _single_quoted_string: () =>
-    seq("'", repeat(token(prec(1, choice(SINGLE_QUOTED_CONTENTS, ESCAPED_CHARACTER)))), "'"),
+    seq(
+      "'",
+      repeat(token(prec(1, choice(SINGLE_QUOTED_CONTENTS, ESCAPED_CHARACTER)))),
+      "'",
+    ),
 
   _plain_string: ($) =>
     choice(
-      seq('"', repeat(token(prec(1, choice(DOUBLE_QUOTED_CONTENTS, ESCAPED_CHARACTER)))), '"'),
+      seq(
+        '"',
+        repeat(
+          token(prec(1, choice(DOUBLE_QUOTED_CONTENTS, ESCAPED_CHARACTER))),
+        ),
+        '"',
+      ),
       $._single_quoted_string,
     ),
 
@@ -46,6 +56,9 @@ module.exports = {
           field("element", $.mini_subsequence),
           field("element", $.mini_slow_sequence),
           field("element", $.mini_polymeter),
+          field("element", $.mini_stack),
+          field("element", $.mini_choice),
+          field("element", $.mini_feet),
           field("text", token(prec(3, ESCAPED_CHARACTER))),
           field("substitution", $.template_substitution),
         ),
