@@ -140,7 +140,7 @@ These are answered one at a time. An answer here records a review decision; it d
 - [x] Implement patterned operands and negative Euclidean parameters.
 - [x] Implement repeated `!`, bare weight operators, and documented numeric operand forms.
 - [x] Resolve the `0 .. 4` versus `0..4` tokenization rule with upstream-aligned tests.
-- [ ] Decide and document the status of every experimental or undocumented row in the research inventory.
+- [x] Decide and document the status of every experimental or undocumented row in the research inventory.
 - [ ] Add the research-inventory traceability table to `docs/mini-notation.md`.
 - [ ] Add permanent regression tests for every edge case discovered.
 
@@ -283,6 +283,7 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-12-01 — Phase 3 — advanced and edge syntax: implemented patterned operands and negative Euclidean parameters by allowing operated slices and negative `mini_number` values in operator and Euclidean parameter positions. Updated operator corpus expectations and `docs/mini-notation.md`. `make generate` succeeded; `make test` passed with 230/230 corpus cases; incremental equivalence, query, formatting, and static checks passed.
 - 2026-12-01 — Phase 3 — advanced and edge syntax: implemented repeated `!`, bare `@`/`_` weight operators, and exponent-capable numeric operands. Weight and replicate amounts are now optional, repeated replication nests as successive operators, and `mini_number` accepts exponential notation. Updated operator corpus expectations. `make generate` succeeded; `make test` passed with 230/230 corpus cases.
 - 2026-12-01 — Phase 3 — advanced and edge syntax: resolved `0 .. 4` versus `0..4` tokenization by representing range as two feet separators, allowing dotted steps such as `..b` and `a..` while preserving upstream acceptance. Updated corpus expectations. `make generate` succeeded; `make test` passed with 222/222 corpus cases.
+- 2026-12-01 — Phase 3 — advanced and edge syntax: documented experimental and undocumented mini-notation rows as deferred, including the Haskellish parser, `cat[...]`, `setcps`, `setbpm`, `hush`, tagged `tidal` templates, mondo notation, and alias recognition. Statuses are recorded in the roadmap and `docs/mini-notation.md`.
 
 ## Historical anchor compatibility
 
