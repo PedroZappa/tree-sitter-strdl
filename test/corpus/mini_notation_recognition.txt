@@ -21,6 +21,7 @@ s("bd ~ [hh hh] sd")
                     element: (mini_step)
                     element: (mini_step))))
               element: (mini_step))))))))
+
 ==================
 nested subsequences
 ==================
@@ -46,6 +47,7 @@ s("[bd [hh sn] ~]")
                           element: (mini_step)
                           element: (mini_step))))
                     element: (mini_rest)))))))))))
+
 ==================
 untagged template with substitution
 ==================
@@ -67,6 +69,7 @@ s(`bd ${voice} [hh hh]`)
               body: (mini_sequence
                 element: (mini_step)
                 element: (mini_step)))))))))
+
 ==================
 empty recognized containers
 ==================
@@ -86,6 +89,7 @@ s(``)
       function: (identifier)
       arguments: (arguments
         argument: (template_string)))))
+
 ==================
 polymeter with steps
 ==================
@@ -110,6 +114,7 @@ s("{1 2, 3 4 5}%2")
                   element: (mini_step)
                   element: (mini_step))
                 steps: (mini_step)))))))))
+
 ==================
 slow sequence
 ==================
@@ -129,6 +134,7 @@ s("<bd sd>")
                 body: (mini_sequence
                   element: (mini_step)
                   element: (mini_step))))))))))
+
 ==================
 escaped delimiter and substitution remain literal
 ==================
@@ -158,6 +164,7 @@ s(`bd \${voice} sd`)
             body: (mini_sequence
               element: (mini_step)))
           element: (mini_step))))))
+
 ==================
 polymeter with optional steps
 ==================
@@ -197,6 +204,7 @@ s("{bd, sd, hh}%4")
                 body: (mini_sequence
                   element: (mini_step))
                 steps: (mini_step)))))))))
+
 ==================
 comma stack
 ==================
@@ -220,6 +228,7 @@ s("bd sd, hh hh, cp")
                 element: (mini_step))
               element: (mini_sequence
                 element: (mini_step)))))))))
+
 ==================
 pipe choice
 ==================
@@ -241,6 +250,7 @@ s("bd | sd | cp")
                 element: (mini_step))
               element: (mini_sequence
                 element: (mini_step)))))))))
+
 ==================
 dot feet
 ==================
@@ -265,6 +275,7 @@ s("bd sd . hh hh hh . cp")
                 element: (mini_step))
               element: (mini_sequence
                 element: (mini_step)))))))))
+
 ==================
 separators in nested groups
 ==================
@@ -301,6 +312,7 @@ s("[bd,sd] [hh|cp] [mt . ht]")
                       element: (mini_step))
                     element: (mini_sequence
                       element: (mini_step))))))))))))
+
 ==================
 separators inside slow sequences and polymeters
 ==================
@@ -351,6 +363,7 @@ s("{a b, [c,d] e}%3")
                           element: (mini_step)))))
                   element: (mini_step))
                 steps: (mini_step)))))))))
+
 ==================
 separators in templates
 ==================
@@ -393,6 +406,7 @@ s(`bd . sd`)
               element: (mini_step))
             element: (mini_sequence
               element: (mini_step))))))))
+
 ==================
 periods within steps remain steps
 ==================
@@ -422,6 +436,7 @@ s("bd. . sd")
                 element: (mini_step))
               element: (mini_sequence
                 element: (mini_step)))))))))
+
 ==================
 integrated stack pattern
 ==================

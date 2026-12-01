@@ -34,6 +34,7 @@ const options = {
             (pair
               key: (identifier)
               value: (number))))))))
+
 ==================
 nested arrays as call arguments
 ==================
@@ -67,6 +68,7 @@ timeCat([3, c3], [1, stack(eb3, g3, seq(c4, d4).slow(2))])
                   property: (identifier))
                 arguments: (arguments
                   argument: (number))))))))))
+
 ==================
 optional subscript chaining
 ==================
@@ -91,6 +93,7 @@ const second = a?.[0]
       value: (subscript_expression
         object: (identifier)
         index: (number)))))
+
 ==================
 ternary in template interpolation
 ==================

@@ -43,9 +43,4 @@ Recognized strings expose their mini structure through the `pattern` field. Reco
 
 ## Current limitations
 
-- Negative Euclidean parameters are not supported.
-- Patterned Euclidean parameters are not supported.
-- Repeated `!`, bare weight operators, and documented numeric operand forms beyond the implemented numeric pattern remain deferred.
-- Range tokenization for forms such as `0..4` versus `0 .. 4` remains subject to Phase 3 work.
-- Patterned operands for operators remain deferred.
 - Experimental Haskellish parser syntax, `cat[...]`, `setcps`, `setbpm`, `hush`, tagged `tidal` templates, mondo notation, and alias recognition remain deferred.

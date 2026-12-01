@@ -20,6 +20,7 @@ s("bd").gain[0
         property: (identifier))
       index: (number)
       (MISSING "]"))))
+
 ==================
 missing closing bracket in optional subscript
 ==================
@@ -40,6 +41,7 @@ s("bd")?.[0
                 element: (mini_step))))))
       index: (number)
       (MISSING "]"))))
+
 ==================
 missing formal parameter closing parenthesis
 ==================
@@ -66,6 +68,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 doubled comma in formal parameters
 ==================
@@ -92,6 +95,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 doubled comma in arrow parameters
 ==================
@@ -120,6 +124,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 doubled comma in array literal
 ==================
@@ -146,6 +151,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 missing comma between object pairs inside call
 ==================
@@ -175,11 +181,12 @@ const b = 2
             value: (number))
           (ERROR
             (identifier)
-            (mini_number))))))
+            (number))))))
   (variable_declaration
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 missing object value inside call
 ==================
@@ -214,6 +221,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 missing ternary consequence inside call
 ==================
@@ -241,6 +249,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 missing ternary colon inside call
 ==================
@@ -267,6 +276,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 missing parenthesized-expression closing parenthesis in declaration
 ==================
@@ -294,6 +304,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 missing comma in array binding pattern
 ==================

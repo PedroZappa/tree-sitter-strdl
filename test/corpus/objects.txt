@@ -10,6 +10,7 @@ object spread
       expression: (object
         (spread_element
           value: (identifier))))))
+
 ==================
 new expression in method chain
 ==================

@@ -9,6 +9,7 @@ bpm=60
     (assignment_expression
       left: (identifier)
       right: (number))))
+
 ==================
 expression statement semicolon
 ==================
@@ -24,6 +25,7 @@ s("bd");
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_step))))))))
+
 ==================
 plain member expression
 ==================
@@ -35,6 +37,7 @@ mouse.x
     (member_expression
       object: (identifier)
       property: (identifier))))
+
 ==================
 computed member expression
 ==================
@@ -48,6 +51,7 @@ a.fft[0]
         object: (identifier)
         property: (identifier))
       index: (number))))
+
 ==================
 optional chaining
 ==================

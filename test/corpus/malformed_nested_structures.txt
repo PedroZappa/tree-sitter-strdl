@@ -17,6 +17,7 @@ s("bd", [1, 2)
           element: (number)
           element: (number)
           (MISSING "]"))))))
+
 ==================
 missing array bracket inside object
 ==================
@@ -35,6 +36,7 @@ const x = {a: [1, 2
             element: (number)
             (MISSING "]")))
         (MISSING "}")))))
+
 ==================
 incomplete arrow body inside call
 ==================
@@ -56,6 +58,7 @@ s("bd", x => x +
             left: (identifier)
             right: (MISSING number)))
         (MISSING ")")))))
+
 ==================
 nested call with missing parentheses
 ==================
@@ -81,6 +84,7 @@ s("bd", note("c3"
                   element: (mini_step))))
             (MISSING ")")))
         (MISSING ")")))))
+
 ==================
 missing call and object delimiters
 ==================
@@ -103,6 +107,7 @@ const x = {a: s("bd",
                     element: (mini_step))))
               (MISSING ")"))))
         (MISSING "}")))))
+
 ==================
 doubled comma inside nested array
 ==================
@@ -122,6 +127,7 @@ s("bd", [1,, 2])
           element: (number)
           (ERROR)
           element: (number))))))
+
 ==================
 doubled comma inside nested object
 ==================

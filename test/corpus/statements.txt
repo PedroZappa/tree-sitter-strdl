@@ -18,6 +18,7 @@ try { a() } catch(e) { b(e) }
           function: (identifier)
           arguments: (arguments
             argument: (identifier)))))))
+
 ==================
 line and block comments
 ==================
@@ -28,6 +29,7 @@ line and block comments
 (source_file
   (comment)
   (comment))
+
 ==================
 hexadecimal number
 ==================

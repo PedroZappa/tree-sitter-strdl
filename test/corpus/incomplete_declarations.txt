@@ -9,6 +9,7 @@ const x =
     declarator: (variable_declarator
       name: (identifier)))
   (ERROR))
+
 ==================
 missing let initializer
 ==================
@@ -20,6 +21,7 @@ let x =
     declarator: (variable_declarator
       name: (identifier)))
   (ERROR))
+
 ==================
 missing var initializer
 ==================
@@ -31,6 +33,7 @@ var x =
     declarator: (variable_declarator
       name: (identifier)))
   (ERROR))
+
 ==================
 missing initializer after destructured binding
 ==================
@@ -44,6 +47,7 @@ const [a, b] =
         element: (identifier)
         element: (identifier))))
   (ERROR))
+
 ==================
 incomplete second declarator initializer
 ==================
@@ -58,6 +62,7 @@ const x = 1, y =
     declarator: (variable_declarator
       name: (identifier)))
   (ERROR))
+
 ==================
 trailing comma in declaration
 ==================
@@ -70,6 +75,7 @@ const x = 1,
       name: (identifier)
       value: (number)))
   (ERROR))
+
 ==================
 missing export default value
 ==================

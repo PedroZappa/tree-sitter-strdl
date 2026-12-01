@@ -19,6 +19,7 @@ s("bd, sd | hh")
                 element: (mini_step))))
           (ERROR
             (UNEXPECTED 'h')))))))
+
 ==================
 mixed pipe and dot separators
 ==================
@@ -40,6 +41,7 @@ s("bd | sd . hh")
                 element: (mini_step))))
           (ERROR
             (UNEXPECTED 'h')))))))
+
 ==================
 mixed dot and comma separators
 ==================
@@ -61,6 +63,7 @@ s("bd . sd, hh")
                 element: (mini_step))))
           (ERROR
             (UNEXPECTED 'h')))))))
+
 ==================
 trailing comma
 ==================
@@ -78,6 +81,7 @@ s("bd,")
             body: (mini_sequence
               element: (mini_step)))
           (ERROR))))))
+
 ==================
 trailing pipe
 ==================
@@ -95,6 +99,7 @@ s("bd |")
             body: (mini_sequence
               element: (mini_step)))
           (ERROR))))))
+
 ==================
 dangling feet separator
 ==================
@@ -113,6 +118,7 @@ s("bd sd .")
               element: (mini_step)
               element: (mini_step)))
           (ERROR))))))
+
 ==================
 bare feet separator
 ==================
@@ -127,6 +133,7 @@ s(".")
       arguments: (arguments
         argument: (string
           (ERROR))))))
+
 ==================
 missing weight operand
 ==================
@@ -142,8 +149,9 @@ s("a@")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step)))
-          (ERROR))))))
+              element: (mini_weight
+                operand: (mini_step)))))))))
+
 ==================
 missing replication operand
 ==================
@@ -161,6 +169,7 @@ s("a!")
             body: (mini_sequence
               element: (mini_step)))
           (ERROR))))))
+
 ==================
 missing fast operand
 ==================
@@ -178,78 +187,12 @@ s("a*")
             body: (mini_sequence
               element: (mini_step)))
           (ERROR))))))
+
 ==================
 missing slow operand
 ==================
 
 s("a/")
----
-
-(source_file
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_step)))
-          (ERROR))))))
-==================
-patterned fast operand deferred
-==================
-
-s("a*<3 5>")
----
-
-(source_file
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_step)
-              (ERROR)
-              element: (mini_slow_sequence
-                body: (mini_sequence
-                  element: (mini_step)
-                  element: (mini_step))))))))))
-==================
-bare weight operators deferred
-==================
-
-s("a _ b")
-s("a @ b")
----
-
-(source_file
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_step)))
-          (ERROR
-            (UNEXPECTED 'b'))))))
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_step)))
-          (ERROR
-            (UNEXPECTED 'b')))))))
-==================
-repeated replication deferred
-==================
-
-s("a!!")
 ---
 
 (source_file

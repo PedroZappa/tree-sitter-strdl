@@ -10,6 +10,7 @@ s(
       function: (identifier)
       arguments: (arguments
         (MISSING ")")))))
+
 ==================
 unfinished call with completed string argument
 ==================
@@ -26,6 +27,7 @@ s("bd"
             body: (mini_sequence
               element: (mini_step))))
         (MISSING ")")))))
+
 ==================
 unfinished chained call
 ==================
@@ -46,6 +48,7 @@ s("bd").gain(
         property: (identifier))
       arguments: (arguments
         (MISSING ")")))))
+
 ==================
 unfinished chained call argument
 ==================
@@ -67,6 +70,7 @@ s("bd").gain(0.5
       arguments: (arguments
         argument: (number)
         (MISSING ")")))))
+
 ==================
 unfinished call as declaration value
 ==================

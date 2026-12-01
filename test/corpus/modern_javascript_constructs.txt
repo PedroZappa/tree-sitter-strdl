@@ -26,6 +26,7 @@ try { s("bd") } catch { note("c3") }
               pattern: (mini_pattern
                 body: (mini_sequence
                   element: (mini_step))))))))))
+
 ==================
 return without value
 ==================
@@ -40,6 +41,7 @@ function f() { return; }
     parameters: (formal_parameters)
     body: (block
       (return_statement))))
+
 ==================
 array destructuring declaration
 ==================
@@ -55,6 +57,7 @@ const [a, b] = voices
         element: (identifier)
         element: (identifier))
       value: (identifier))))
+
 ==================
 nested array pattern with trailing comma
 ==================
@@ -72,6 +75,7 @@ const [a, [b, c],] = voices
           element: (identifier)
           element: (identifier)))
       value: (identifier))))
+
 ==================
 function declaration with multiple parameters and trailing comma
 ==================
@@ -93,6 +97,7 @@ function play(a, b = 2,) { return a + b }
         value: (binary_expression
           left: (identifier)
           right: (identifier))))))
+
 ==================
 assignment pattern with array binding
 ==================
@@ -113,6 +118,7 @@ function f([a, b] = notes) { return a }
     body: (block
       (return_statement
         value: (identifier)))))
+
 ==================
 bare array-pattern arrow
 ==================
@@ -136,6 +142,7 @@ bare array-pattern arrow
           property: (identifier))
         arguments: (arguments
           argument: (identifier))))))
+
 ==================
 named imports with aliases and trailing comma
 ==================
@@ -153,6 +160,7 @@ import { a, b as c, } from 'x';
         name: (identifier)
         alias: (identifier)))
     source: (string)))
+
 ==================
 export function declaration
 ==================
@@ -169,6 +177,7 @@ export function f() { return 1 }
       body: (block
         (return_statement
           value: (number))))))
+
 ==================
 member and subscript assignment targets
 ==================
@@ -191,6 +200,7 @@ arr[0] = 2
         object: (identifier)
         index: (number))
       right: (number))))
+
 ==================
 all comparison operators
 ==================
@@ -239,6 +249,7 @@ a >= b
     (binary_expression
       left: (identifier)
       right: (identifier))))
+
 ==================
 nested conditional expression
 ==================
@@ -258,6 +269,7 @@ const x = a ? b : c ? d : e
           condition: (identifier)
           consequence: (identifier)
           alternative: (identifier))))))
+
 ==================
 new expressions with member and subscript constructors
 ==================
@@ -283,6 +295,7 @@ const y = new a.B[0]()
             property: (identifier))
           index: (number))
         arguments: (arguments)))))
+
 ==================
 empty and numeric-keyed objects
 ==================
@@ -307,6 +320,7 @@ const y = {1: "a"}
             pattern: (mini_pattern
               body: (mini_sequence
                 element: (mini_step)))))))))
+
 ==================
 empty array
 ==================
@@ -320,6 +334,7 @@ const x = []
     declarator: (variable_declarator
       name: (identifier)
       value: (array))))
+
 ==================
 escaped quotes in strings
 ==================
@@ -341,6 +356,7 @@ const b = 'x\'y'
     declarator: (variable_declarator
       name: (identifier)
       value: (string))))
+
 ==================
 escaped dollar in template literal
 ==================

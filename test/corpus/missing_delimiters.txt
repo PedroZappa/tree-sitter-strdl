@@ -10,6 +10,7 @@ missing array closing bracket
       element: (number)
       element: (number)
       (MISSING "]"))))
+
 ==================
 missing parenthesized expression closing parenthesis
 ==================
@@ -23,6 +24,7 @@ missing parenthesized expression closing parenthesis
         left: (number)
         right: (number))
       (MISSING ")"))))
+
 ==================
 missing computed member closing bracket
 ==================
@@ -35,6 +37,7 @@ a[0
       object: (identifier)
       index: (number)
       (MISSING "]"))))
+
 ==================
 missing object closing brace in declaration
 ==================
@@ -50,6 +53,7 @@ const x = {a: 1
           key: (identifier)
           value: (number))
         (MISSING "}")))))
+
 ==================
 missing block closing brace
 ==================

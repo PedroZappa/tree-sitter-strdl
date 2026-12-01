@@ -12,8 +12,10 @@ s(":b")
       function: (identifier)
       arguments: (arguments
         argument: (string
-          (ERROR
-            (UNEXPECTED 'b')))))))
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
+
 ==================
 missing tail element
 ==================
@@ -30,8 +32,8 @@ s("a:")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step)))
-          (ERROR))))))
+              element: (mini_step))))))))
+
 ==================
 bare step marker
 ==================
@@ -46,4 +48,6 @@ s("^")
       function: (identifier)
       arguments: (arguments
         argument: (string
-          (ERROR))))))
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))

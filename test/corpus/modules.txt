@@ -10,6 +10,7 @@ import { x } from 'y'
       (import_specifier
         name: (identifier)))
     source: (string)))
+
 ==================
 export const declaration
 ==================
@@ -22,6 +23,7 @@ export const x = 1
       declarator: (variable_declarator
         name: (identifier)
         value: (number)))))
+
 ==================
 export default expression
 ==================
@@ -32,6 +34,7 @@ export default `x`
   (export_declaration
     value: (template_string
       element: (mini_step))))
+
 ==================
 top-level await
 ==================
@@ -44,6 +47,7 @@ await initHydra()
       argument: (call_expression
         function: (identifier)
         arguments: (arguments)))))
+
 ==================
 new expression
 ==================

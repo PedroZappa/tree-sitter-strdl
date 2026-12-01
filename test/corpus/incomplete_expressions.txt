@@ -9,6 +9,7 @@ incomplete binary right operand
     (binary_expression
       left: (number)
       right: (MISSING number))))
+
 ==================
 incomplete comparison right operand
 ==================
@@ -20,6 +21,7 @@ a ==
     (binary_expression
       left: (identifier)
       right: (MISSING number))))
+
 ==================
 incomplete ternary alternative
 ==================
@@ -32,6 +34,7 @@ a ? b :
       condition: (identifier)
       consequence: (identifier)
       alternative: (MISSING number))))
+
 ==================
 incomplete nested operator operand
 ==================
@@ -45,6 +48,7 @@ a + b *
       right: (binary_expression
         left: (identifier)
         right: (MISSING number)))))
+
 ==================
 incomplete member property
 ==================

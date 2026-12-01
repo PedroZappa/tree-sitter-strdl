@@ -45,6 +45,13 @@ module.exports = grammar({
     // postfix-modified slice. GLR resolves the shared slice prefix once the
     // following separator or operator token distinguishes the interpretations.
     [$._mini_slice, $._pattern_template_string],
+    [$._mini_operated_slice, $._pattern_template_string],
+    [$._mini_operated_slice, $.mini_degrade],
+    [$._mini_operated_slice, $.mini_replicate],
+    [$._mini_operated_slice, $.mini_weight],
+    [$._mini_operated_slice, $.mini_euclidean],
+    [$._mini_operated_slice, $.mini_tail],
+    [$._mini_operated_slice, $.mini_range],
   ],
 
   rules: {

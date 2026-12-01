@@ -25,6 +25,7 @@ const c = 3
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 valid declarations around missing object brace
 ==================
@@ -50,6 +51,7 @@ const c = 3
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 valid calls around nested missing array bracket
 ==================
@@ -87,6 +89,7 @@ note("e3")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_step))))))))
+
 ==================
 valid declarations around localized call error
 ==================
@@ -117,6 +120,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 valid declarations around incomplete function body
 ==================

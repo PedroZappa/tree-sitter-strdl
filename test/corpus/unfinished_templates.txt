@@ -10,6 +10,7 @@ unfinished template literal with trailing newline
     (template_string
       element: (mini_step)
       (MISSING "`"))))
+
 ==================
 unfinished template after completed substitution
 ==================
@@ -23,6 +24,7 @@ unfinished template after completed substitution
       substitution: (template_substitution
         expression: (identifier))
       (MISSING "`"))))
+
 ==================
 unfinished tagged template
 ==================

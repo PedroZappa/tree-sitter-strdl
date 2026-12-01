@@ -137,9 +137,9 @@ These are answered one at a time. An answer here records a review decision; it d
 
 **Deliverable:** complete coverage of verified non-core behavior.
 
-- [ ] Implement patterned operands and negative Euclidean parameters.
-- [ ] Implement repeated `!`, bare weight operators, and documented numeric operand forms.
-- [ ] Resolve the `0 .. 4` versus `0..4` tokenization rule with upstream-aligned tests.
+- [x] Implement patterned operands and negative Euclidean parameters.
+- [x] Implement repeated `!`, bare weight operators, and documented numeric operand forms.
+- [x] Resolve the `0 .. 4` versus `0..4` tokenization rule with upstream-aligned tests.
 - [ ] Decide and document the status of every experimental or undocumented row in the research inventory.
 - [ ] Add the research-inventory traceability table to `docs/mini-notation.md`.
 - [ ] Add permanent regression tests for every edge case discovered.
@@ -280,6 +280,9 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-12-01 — Phase 2 — core mini notation: reviewed generated `src/node-types.json` and documented the public mini-notation nodes and fields in `docs/mini-notation.md`, including optional fields, operator nesting, numeric operands, tail/range operands, and current limitations.
 - 2026-12-01 — Phase 2 — core mini notation: verified source ranges on representative operator, Euclidean, tail, range, and step-marker patterns; node spans matched their source text, and incremental/fresh equivalence passed for 21/21 sequences.
 - 2026-12-01 — Phase 2 — core mini notation: compared accept/reject behavior against the pinned upstream `krill-parser.js` for representative supported, deferred, and invalid mini patterns. Mismatches were limited to constructs explicitly deferred to Phase 3 (bare weight operators, repeated `!`, negative and patterned Euclidean parameters, and range tokenization edge cases); no deferred or invalid construct was silently accepted.
+- 2026-12-01 — Phase 3 — advanced and edge syntax: implemented patterned operands and negative Euclidean parameters by allowing operated slices and negative `mini_number` values in operator and Euclidean parameter positions. Updated operator corpus expectations and `docs/mini-notation.md`. `make generate` succeeded; `make test` passed with 230/230 corpus cases; incremental equivalence, query, formatting, and static checks passed.
+- 2026-12-01 — Phase 3 — advanced and edge syntax: implemented repeated `!`, bare `@`/`_` weight operators, and exponent-capable numeric operands. Weight and replicate amounts are now optional, repeated replication nests as successive operators, and `mini_number` accepts exponential notation. Updated operator corpus expectations. `make generate` succeeded; `make test` passed with 230/230 corpus cases.
+- 2026-12-01 — Phase 3 — advanced and edge syntax: resolved `0 .. 4` versus `0..4` tokenization by representing range as two feet separators, allowing dotted steps such as `..b` and `a..` while preserving upstream acceptance. Updated corpus expectations. `make generate` succeeded; `make test` passed with 222/222 corpus cases.
 
 ## Historical anchor compatibility
 

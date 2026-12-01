@@ -5,6 +5,8 @@ fast and slow numeric operands
 s("bd*4")
 s("[bd sd]/2")
 s("bd*2.75")
+s("bd*[2 3]")
+s("bd*2e3")
 
 ----
 
@@ -42,7 +44,32 @@ s("bd*2.75")
             body: (mini_sequence
               element: (mini_fast
                 operand: (mini_step)
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_step)
+                amount: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_step)
+                      element: (mini_step)))))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_step)
                 amount: (mini_number)))))))))
+
 ==================
 weight and underscore operands
 ==================
@@ -52,6 +79,8 @@ s("cp_2")
 s("bd _2")
 s("_2")
 s("_foo")
+s("bd @")
+s("bd _")
 
 ----
 
@@ -100,13 +129,34 @@ s("_foo")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step))))))))
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_weight
+                operand: (mini_step))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_weight
+                operand: (mini_step)))))))))
+
 ==================
 replicate and degrade
 ==================
 
 s("bd!2")
 s("bd? sd?0.1")
+s("bd!")
+s("bd!2!")
 
 ----
 
@@ -132,7 +182,28 @@ s("bd? sd?0.1")
                 operand: (mini_step))
               element: (mini_degrade
                 operand: (mini_step)
-                amount: (mini_number)))))))))
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR)))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_replicate
+                operand: (mini_step)
+                amount: (mini_number))))
+          (ERROR))))))
+
 ==================
 chained operators preserve source order
 ==================
@@ -167,6 +238,7 @@ s("bd/2!2")
                   operand: (mini_step)
                   amount: (mini_number))
                 amount: (mini_number)))))))))
+
 ==================
 operators on nested containers
 ==================
@@ -226,6 +298,7 @@ s("{bd*2, sd/2}%4")
                     operand: (mini_step)
                     amount: (mini_number)))
                 steps: (mini_step)))))))))
+
 ==================
 operators in templates
 ==================
@@ -250,6 +323,7 @@ s(`bd*2 [sd hh]/2`)
                   element: (mini_step)
                   element: (mini_step))))
             amount: (mini_number)))))))
+
 ==================
 integrated strudel pattern
 ==================

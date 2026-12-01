@@ -9,6 +9,7 @@ a > b
     (binary_expression
       left: (identifier)
       right: (identifier))))
+
 ==================
 unary expressions
 ==================
@@ -23,6 +24,7 @@ unary expressions
   (expression_statement
     (unary_expression
       argument: (identifier))))
+
 ==================
 conditional expression
 ==================
@@ -35,6 +37,7 @@ a ? b : c
       condition: (identifier)
       consequence: (identifier)
       alternative: (identifier))))
+
 ==================
 comparison condition in ternary
 ==================

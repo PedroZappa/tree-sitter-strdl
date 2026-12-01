@@ -14,6 +14,7 @@ s("bd",
             body: (mini_sequence
               element: (mini_step))))
         (MISSING ")")))))
+
 ==================
 trailing comma after multiple arguments
 ==================
@@ -31,6 +32,7 @@ s("bd", 1,
               element: (mini_step))))
         argument: (number)
         (MISSING ")")))))
+
 ==================
 nested call with incomplete argument list
 ==================
@@ -55,6 +57,7 @@ s("bd", note("c3",
                   element: (mini_step))))
             (MISSING ")")))
         (MISSING ")")))))
+
 ==================
 leading comma in argument list
 ==================
@@ -71,6 +74,7 @@ s(, "bd")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_step))))))))
+
 ==================
 doubled comma in argument list
 ==================
@@ -91,6 +95,7 @@ s("bd",, "hh")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_step))))))))
+
 ==================
 missing comma between arguments
 ==================

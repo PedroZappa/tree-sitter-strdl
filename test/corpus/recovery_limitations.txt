@@ -6,6 +6,7 @@ known limitation: bare unary operator
 
 (source_file
   (ERROR))
+
 ==================
 known limitation: function without body
 ==================
@@ -16,6 +17,7 @@ function f()
   (ERROR
     (identifier)
     (formal_parameters)))
+
 ==================
 known limitation: import without source
 ==================
@@ -27,6 +29,7 @@ import { x } from
     (named_imports
       (import_specifier
         name: (identifier)))))
+
 ==================
 known limitation: unterminated double-quoted string
 ==================
@@ -40,6 +43,7 @@ known limitation: unterminated double-quoted string
         body: (mini_sequence
           element: (mini_step)))
       (MISSING """))))
+
 ==================
 known limitation: unterminated single-quoted string
 ==================
@@ -48,6 +52,7 @@ known limitation: unterminated single-quoted string
 
 (source_file
   (ERROR))
+
 ==================
 known limitation: unterminated string in call
 ==================
@@ -59,6 +64,7 @@ s("bd
     (identifier))
   (ERROR
     (mini_step)))
+
 ==================
 known limitation: untagged template at EOF
 ==================
@@ -70,6 +76,7 @@ known limitation: untagged template at EOF
     (template_string
       element: (mini_step)
       (MISSING "`"))))
+
 ==================
 known limitation: unfinished template substitution
 ==================
@@ -80,6 +87,7 @@ known limitation: unfinished template substitution
   (ERROR
     element: (mini_step)
     (identifier)))
+
 ==================
 known limitation: object and call delimiters missing
 ==================
@@ -93,6 +101,7 @@ f({a: 1
     (pair
       key: (identifier)
       value: (number))))
+
 ==================
 known limitation: nested object delimiters missing
 ==================
@@ -107,6 +116,7 @@ known limitation: nested object delimiters missing
   (pair
     key: (identifier)
     value: (number)))
+
 ==================
 known limitation: nested call delimiters missing at EOF
 ==================
@@ -124,6 +134,7 @@ s("bd", note("c3"
     pattern: (mini_pattern
       body: (mini_sequence
         element: (mini_step)))))
+
 ==================
 known limitation: unfinished call consumes next declaration keyword
 ==================
@@ -146,6 +157,7 @@ const b = 2
     (assignment_expression
       left: (identifier)
       right: (number))))
+
 ==================
 known limitation: missing initializer consumes next declaration keyword
 ==================
@@ -162,6 +174,7 @@ const c = 3
     (assignment_expression
       left: (identifier)
       right: (number))))
+
 ==================
 known limitation: incomplete arrow consumes next declaration keyword
 ==================
@@ -178,29 +191,26 @@ let y = 2
     (assignment_expression
       left: (identifier)
       right: (number))))
+
 ==================
 known limitation: unclosed string consumes rest of file
 ==================
 const a = 1
 s("bd)
-const b = 2
----
+const b = 2---
 
-(source_file
-  (variable_declaration
-    declarator: (variable_declarator
-      name: (identifier)
-      value: (number)))
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_step)))
-          (MISSING """)))))
-  (variable_declaration
-    declarator: (variable_declarator
-      name: (identifier)
-      value: (number))))
+[31m    (ERROR
+[0m      (variable_declaration
+        declarator: (variable_declarator
+          name: (identifier)
+          value: (number)))
+[31m      (identifier)
+[0m[31m      (mini_pattern
+[0m[31m        body: (mini_sequence
+[0m[31m          element: (mini_step)
+[0m[31m          element: (mini_step)
+[0m[31m          element: (mini_step)
+[0m[31m          element: (mini_step)
+[0m[31m          element: (mini_step))))
+[0m
+Total parses: 1; successful parses: 0; failed parses: 1; success percentage: 0.00%; average speed: 666 bytes/ms

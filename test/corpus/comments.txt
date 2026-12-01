@@ -56,6 +56,7 @@ sound("bd").s
               body: (mini_sequence
                 element: (mini_step))))))
       property: (identifier))))
+
 ==================
 javascript line and block comments
 ==================
@@ -77,6 +78,7 @@ sound("bd") // trailing
             body: (mini_sequence
               element: (mini_step)))))))
   (comment))
+
 ==================
 comment markers inside strings
 ==================
@@ -123,6 +125,7 @@ s("/* not a comment */")
               element: (mini_step)
               element: (mini_step)
               element: (mini_step))))))))
+
 ==================
 comment markers inside template text
 ==================
@@ -150,6 +153,7 @@ comment markers inside template text
               pattern: (mini_pattern
                 body: (mini_sequence
                   element: (mini_step))))))))))
+
 ==================
 spaced unary minus is not a comment
 ==================

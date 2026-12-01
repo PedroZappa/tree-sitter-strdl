@@ -13,6 +13,7 @@ var a = 1, b;
       value: (number))
     declarator: (variable_declarator
       name: (identifier))))
+
 ==================
 let declaration
 ==================
@@ -26,6 +27,7 @@ let c = 2;
     declarator: (variable_declarator
       name: (identifier)
       value: (number))))
+
 ==================
 const declaration with multiple declarators
 ==================

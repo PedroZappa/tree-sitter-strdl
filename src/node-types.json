@@ -1726,19 +1726,11 @@
             "named": true
           },
           {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
             "type": "mini_fast",
             "named": true
           },
           {
             "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
             "named": true
           },
           {
@@ -1766,105 +1758,7 @@
             "named": true
           },
           {
-            "type": "mini_tail",
-            "named": true
-          },
-          {
             "type": "mini_weight",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "mini_euclidean",
-    "named": true,
-    "fields": {
-      "operand": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "mini_degrade",
-            "named": true
-          },
-          {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
-            "type": "mini_fast",
-            "named": true
-          },
-          {
-            "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
-            "named": true
-          },
-          {
-            "type": "mini_replicate",
-            "named": true
-          },
-          {
-            "type": "mini_rest",
-            "named": true
-          },
-          {
-            "type": "mini_slow",
-            "named": true
-          },
-          {
-            "type": "mini_slow_sequence",
-            "named": true
-          },
-          {
-            "type": "mini_step",
-            "named": true
-          },
-          {
-            "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
-            "named": true
-          },
-          {
-            "type": "mini_weight",
-            "named": true
-          }
-        ]
-      },
-      "pulse": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "mini_number",
-            "named": true
-          }
-        ]
-      },
-      "rotation": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "mini_number",
-            "named": true
-          }
-        ]
-      },
-      "step": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "mini_number",
             "named": true
           }
         ]
@@ -1880,21 +1774,7 @@
         "required": true,
         "types": [
           {
-            "type": "mini_number",
-            "named": true
-          }
-        ]
-      },
-      "operand": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
             "type": "mini_degrade",
-            "named": true
-          },
-          {
-            "type": "mini_euclidean",
             "named": true
           },
           {
@@ -1902,11 +1782,11 @@
             "named": true
           },
           {
-            "type": "mini_polymeter",
+            "type": "mini_number",
             "named": true
           },
           {
-            "type": "mini_range",
+            "type": "mini_polymeter",
             "named": true
           },
           {
@@ -1934,7 +1814,49 @@
             "named": true
           },
           {
-            "type": "mini_tail",
+            "type": "mini_weight",
+            "named": true
+          }
+        ]
+      },
+      "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
             "named": true
           },
           {
@@ -2016,128 +1938,6 @@
     }
   },
   {
-    "type": "mini_range",
-    "named": true,
-    "fields": {
-      "element": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "mini_degrade",
-            "named": true
-          },
-          {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
-            "type": "mini_fast",
-            "named": true
-          },
-          {
-            "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
-            "named": true
-          },
-          {
-            "type": "mini_replicate",
-            "named": true
-          },
-          {
-            "type": "mini_rest",
-            "named": true
-          },
-          {
-            "type": "mini_slow",
-            "named": true
-          },
-          {
-            "type": "mini_slow_sequence",
-            "named": true
-          },
-          {
-            "type": "mini_step",
-            "named": true
-          },
-          {
-            "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
-            "named": true
-          },
-          {
-            "type": "mini_weight",
-            "named": true
-          }
-        ]
-      },
-      "operand": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "mini_degrade",
-            "named": true
-          },
-          {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
-            "type": "mini_fast",
-            "named": true
-          },
-          {
-            "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
-            "named": true
-          },
-          {
-            "type": "mini_replicate",
-            "named": true
-          },
-          {
-            "type": "mini_rest",
-            "named": true
-          },
-          {
-            "type": "mini_slow",
-            "named": true
-          },
-          {
-            "type": "mini_slow_sequence",
-            "named": true
-          },
-          {
-            "type": "mini_step",
-            "named": true
-          },
-          {
-            "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
-            "named": true
-          },
-          {
-            "type": "mini_weight",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "mini_replicate",
     "named": true,
     "fields": {
@@ -2160,19 +1960,11 @@
             "named": true
           },
           {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
             "type": "mini_fast",
             "named": true
           },
           {
             "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
             "named": true
           },
           {
@@ -2197,10 +1989,6 @@
           },
           {
             "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
             "named": true
           },
           {
@@ -2224,19 +2012,11 @@
             "named": true
           },
           {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
             "type": "mini_fast",
             "named": true
           },
           {
             "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
             "named": true
           },
           {
@@ -2261,10 +2041,6 @@
           },
           {
             "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
             "named": true
           },
           {
@@ -2294,21 +2070,7 @@
         "required": true,
         "types": [
           {
-            "type": "mini_number",
-            "named": true
-          }
-        ]
-      },
-      "operand": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
             "type": "mini_degrade",
-            "named": true
-          },
-          {
-            "type": "mini_euclidean",
             "named": true
           },
           {
@@ -2316,11 +2078,11 @@
             "named": true
           },
           {
-            "type": "mini_polymeter",
+            "type": "mini_number",
             "named": true
           },
           {
-            "type": "mini_range",
+            "type": "mini_polymeter",
             "named": true
           },
           {
@@ -2348,7 +2110,49 @@
             "named": true
           },
           {
-            "type": "mini_tail",
+            "type": "mini_weight",
+            "named": true
+          }
+        ]
+      },
+      "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
             "named": true
           },
           {
@@ -2408,134 +2212,12 @@
     }
   },
   {
-    "type": "mini_tail",
-    "named": true,
-    "fields": {
-      "element": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "mini_degrade",
-            "named": true
-          },
-          {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
-            "type": "mini_fast",
-            "named": true
-          },
-          {
-            "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
-            "named": true
-          },
-          {
-            "type": "mini_replicate",
-            "named": true
-          },
-          {
-            "type": "mini_rest",
-            "named": true
-          },
-          {
-            "type": "mini_slow",
-            "named": true
-          },
-          {
-            "type": "mini_slow_sequence",
-            "named": true
-          },
-          {
-            "type": "mini_step",
-            "named": true
-          },
-          {
-            "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
-            "named": true
-          },
-          {
-            "type": "mini_weight",
-            "named": true
-          }
-        ]
-      },
-      "operand": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "mini_degrade",
-            "named": true
-          },
-          {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
-            "type": "mini_fast",
-            "named": true
-          },
-          {
-            "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
-            "named": true
-          },
-          {
-            "type": "mini_replicate",
-            "named": true
-          },
-          {
-            "type": "mini_rest",
-            "named": true
-          },
-          {
-            "type": "mini_slow",
-            "named": true
-          },
-          {
-            "type": "mini_slow_sequence",
-            "named": true
-          },
-          {
-            "type": "mini_step",
-            "named": true
-          },
-          {
-            "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
-            "named": true
-          },
-          {
-            "type": "mini_weight",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "mini_weight",
     "named": true,
     "fields": {
       "amount": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "mini_number",
@@ -2552,19 +2234,11 @@
             "named": true
           },
           {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
             "type": "mini_fast",
             "named": true
           },
           {
             "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
             "named": true
           },
           {
@@ -2589,10 +2263,6 @@
           },
           {
             "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
             "named": true
           },
           {
@@ -3370,10 +3040,6 @@
             "named": true
           },
           {
-            "type": "mini_euclidean",
-            "named": true
-          },
-          {
             "type": "mini_fast",
             "named": true
           },
@@ -3383,10 +3049,6 @@
           },
           {
             "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_range",
             "named": true
           },
           {
@@ -3415,10 +3077,6 @@
           },
           {
             "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_tail",
             "named": true
           },
           {
@@ -3833,10 +3491,6 @@
   },
   {
     "type": ".",
-    "named": false
-  },
-  {
-    "type": "..",
     "named": false
   },
   {

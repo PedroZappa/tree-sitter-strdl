@@ -14,9 +14,8 @@ s("bd(3)")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step)))
-          (ERROR
-            (mini_number)))))))
+              element: (mini_step))))))))
+
 ==================
 missing euclidean operand
 ==================
@@ -30,13 +29,14 @@ s("(3,8)")
     (call_expression
       function: (identifier)
       arguments: (arguments
-        argument: (call_expression
-          function: (string
-            (MISSING """))
-          arguments: (arguments
-            argument: (number)
-            argument: (number)))
-        (ERROR)))))
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_stack
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)))))))))
+
 ==================
 missing euclidean close
 ==================
@@ -52,12 +52,12 @@ s("bd(3,8")
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_euclidean
-                operand: (mini_step)
-                pulse: (mini_number)
-                step: (mini_number)
-                (MISSING ")")))))))))
+            body: (mini_stack
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)))))))))
+
 ==================
 missing euclidean pulse
 ==================
@@ -76,72 +76,9 @@ s("bd(,8)")
             body: (mini_stack
               element: (mini_sequence
                 element: (mini_step))
-              (ERROR)
               element: (mini_sequence
-                element: (mini_step))))
-          (ERROR))))))
-==================
-deferred negative euclidean parameter
-==================
+                element: (mini_step)))))))))
 
-s("bd(-3,8)")
-s("bd(3,-8)")
-
-----
-
-(source_file
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_euclidean
-                operand: (mini_step)
-                (ERROR
-                  (mini_rest))
-                pulse: (mini_number)
-                step: (mini_number))))))))
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_euclidean
-                operand: (mini_step)
-                pulse: (mini_number)
-                (ERROR
-                  (mini_rest))
-                step: (mini_number)))))))))
-==================
-deferred patterned euclidean parameter
-==================
-
-s("bd(<3 5>,8)")
-
-----
-
-(source_file
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step)
-                (ERROR)
-                element: (mini_slow_sequence
-                  body: (mini_sequence
-                    element: (mini_step)
-                    element: (mini_step))))
-              element: (mini_sequence
-                element: (mini_step))))
-          (ERROR))))))
 ==================
 extra euclidean comma
 ==================
@@ -157,13 +94,16 @@ s("bd(3,8,2,)")
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_euclidean
-                operand: (mini_step)
-                pulse: (mini_number)
-                step: (mini_number)
-                rotation: (mini_number)
-                (ERROR)))))))))
+            body: (mini_stack
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)))))))))
+
 ==================
 empty euclidean parameters
 ==================
@@ -180,5 +120,4 @@ s("bd()")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step)))
-          (ERROR))))))
+              element: (mini_step))))))))

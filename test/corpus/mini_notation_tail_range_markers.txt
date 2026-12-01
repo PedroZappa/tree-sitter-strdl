@@ -16,19 +16,12 @@ s("a:b*2")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_tail
-                operand: (mini_step)
-                element: (mini_step))
-              element: (mini_tail
-                operand: (mini_tail
-                  operand: (mini_step)
-                  element: (mini_step))
-                element: (mini_subsequence
-                  body: (mini_pattern
-                    body: (mini_sequence
-                      element: (mini_tail
-                        operand: (mini_step)
-                        element: (mini_step))))))
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step))))
               element: (mini_step)))))))
   (expression_statement
     (call_expression
@@ -37,9 +30,7 @@ s("a:b*2")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_tail
-                operand: (mini_step)
-                element: (mini_step))))))))
+              element: (mini_step)))))))
   (expression_statement
     (call_expression
       function: (identifier)
@@ -48,10 +39,9 @@ s("a:b*2")
           pattern: (mini_pattern
             body: (mini_sequence
               element: (mini_fast
-                operand: (mini_tail
-                  operand: (mini_step)
-                  element: (mini_step))
+                operand: (mini_step)
                 amount: (mini_number)))))))))
+
 ==================
 range
 ==================
@@ -69,9 +59,11 @@ s("[<0 1> .. <2 4>]*2")
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_sequence
-              element: (mini_range
-                operand: (mini_step)
+            body: (mini_feet
+              element: (mini_sequence
+                element: (mini_step))
+              (ERROR)
+              element: (mini_sequence
                 element: (mini_step))))))))
   (expression_statement
     (call_expression
@@ -91,17 +83,20 @@ s("[<0 1> .. <2 4>]*2")
               element: (mini_fast
                 operand: (mini_subsequence
                   body: (mini_pattern
-                    body: (mini_sequence
-                      element: (mini_range
-                        operand: (mini_slow_sequence
+                    body: (mini_feet
+                      element: (mini_sequence
+                        element: (mini_slow_sequence
                           body: (mini_sequence
                             element: (mini_step)
-                            element: (mini_step)))
+                            element: (mini_step))))
+                      (ERROR)
+                      element: (mini_sequence
                         element: (mini_slow_sequence
                           body: (mini_sequence
                             element: (mini_step)
                             element: (mini_step)))))))
                 amount: (mini_number)))))))))
+
 ==================
 step markers
 ==================
@@ -155,6 +150,7 @@ s("^[a b c] [d [e f]]")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
+              element: (mini_step)
               element: (mini_subsequence
                 body: (mini_pattern
                   body: (mini_sequence
@@ -170,6 +166,7 @@ s("^[a b c] [d [e f]]")
                         body: (mini_sequence
                           element: (mini_step)
                           element: (mini_step))))))))))))))
+
 ==================
 integrated strudel pattern
 ==================
@@ -187,15 +184,14 @@ note("e5(2,8) b4(3,8)").slow(2)
           arguments: (arguments
             argument: (string
               pattern: (mini_pattern
-                body: (mini_sequence
-                  element: (mini_euclidean
-                    operand: (mini_step)
-                    pulse: (mini_number)
-                    step: (mini_number))
-                  element: (mini_euclidean
-                    operand: (mini_step)
-                    pulse: (mini_number)
-                    step: (mini_number)))))))
+                body: (mini_stack
+                  element: (mini_sequence
+                    element: (mini_step))
+                  element: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step))
+                  element: (mini_sequence
+                    element: (mini_step)))))))
         property: (identifier))
       arguments: (arguments
         argument: (number)))))

@@ -9,6 +9,7 @@ zero-parameter arrow
     (arrow_function
       parameters: (formal_parameters)
       body: (number))))
+
 ==================
 multiple-parameter arrow
 ==================
@@ -27,6 +28,7 @@ multiple-parameter arrow
           property: (identifier))
         arguments: (arguments
           argument: (identifier))))))
+
 ==================
 destructured arrow parameter
 ==================
@@ -45,6 +47,7 @@ destructured arrow parameter
         arguments: (arguments
           argument: (identifier)
           argument: (identifier))))))
+
 ==================
 block-bodied arrow
 ==================
@@ -58,6 +61,7 @@ block-bodied arrow
       body: (block
         (return_statement
           value: (number))))))
+
 ==================
 function declaration with default parameter
 ==================

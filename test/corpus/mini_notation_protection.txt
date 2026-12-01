@@ -16,6 +16,7 @@ s('bd ~ [hh hh]')
       function: (identifier)
       arguments: (arguments
         argument: (string)))))
+
 ==================
 tagged templates remain ordinary
 ==================
@@ -40,6 +41,7 @@ s(tag`bd sd`)
         argument: (tagged_template_expression
           tag: (identifier)
           template: (template_string))))))
+
 ==================
 object keys remain ordinary strings
 ==================
@@ -58,6 +60,7 @@ const o = { "bd sd": 1, 'bd sd': 2 }
         (pair
           key: (string)
           value: (number))))))
+
 ==================
 module specifiers remain ordinary strings
 ==================
@@ -71,6 +74,7 @@ import { x } from "bd sd"
       (import_specifier
         name: (identifier)))
     source: (string)))
+
 ==================
 single quoted separators remain ordinary
 ==================
@@ -84,6 +88,7 @@ s('bd, sd | hh . cp')
       function: (identifier)
       arguments: (arguments
         argument: (string)))))
+
 ==================
 single quoted operators remain ordinary
 ==================
