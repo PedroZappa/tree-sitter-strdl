@@ -1704,6 +1704,130 @@
     }
   },
   {
+    "type": "mini_degrade",
+    "named": true,
+    "fields": {
+      "operand": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "mini_number",
+            "named": true
+          }
+        ]
+      },
+      "slice": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
+            "named": true
+          },
+          {
+            "type": "mini_weight",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_fast",
+    "named": true,
+    "fields": {
+      "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_number",
+            "named": true
+          }
+        ]
+      },
+      "slice": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
+            "named": true
+          },
+          {
+            "type": "mini_weight",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "mini_feet",
     "named": true,
     "fields": {
@@ -1774,19 +1898,45 @@
     }
   },
   {
-    "type": "mini_sequence",
+    "type": "mini_replicate",
     "named": true,
     "fields": {
-      "element": {
-        "multiple": true,
+      "operand": {
+        "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "mini_number",
+            "named": true
+          }
+        ]
+      },
+      "slice": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
           {
             "type": "mini_polymeter",
             "named": true
           },
           {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
             "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
             "named": true
           },
           {
@@ -1799,6 +1949,124 @@
           },
           {
             "type": "mini_subsequence",
+            "named": true
+          },
+          {
+            "type": "mini_weight",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_sequence",
+    "named": true,
+    "fields": {
+      "element": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
+            "named": true
+          },
+          {
+            "type": "mini_weight",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_slow",
+    "named": true,
+    "fields": {
+      "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_number",
+            "named": true
+          }
+        ]
+      },
+      "slice": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
+            "named": true
+          },
+          {
+            "type": "mini_weight",
             "named": true
           }
         ]
@@ -1847,6 +2115,68 @@
         "types": [
           {
             "type": "mini_pattern",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_weight",
+    "named": true,
+    "fields": {
+      "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_number",
+            "named": true
+          }
+        ]
+      },
+      "slice": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
+            "named": true
+          },
+          {
+            "type": "mini_weight",
             "named": true
           }
         ]
@@ -2616,6 +2946,14 @@
             "named": true
           },
           {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
             "type": "mini_feet",
             "named": true
           },
@@ -2624,7 +2962,15 @@
             "named": true
           },
           {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
             "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
             "named": true
           },
           {
@@ -2641,6 +2987,10 @@
           },
           {
             "type": "mini_subsequence",
+            "named": true
+          },
+          {
+            "type": "mini_weight",
             "named": true
           }
         ]
@@ -3110,11 +3460,19 @@
     "named": false
   },
   {
+    "type": "@",
+    "named": false
+  },
+  {
     "type": "[",
     "named": false
   },
   {
     "type": "]",
+    "named": false
+  },
+  {
+    "type": "_",
     "named": false
   },
   {
@@ -3169,6 +3527,10 @@
   {
     "type": "let",
     "named": false
+  },
+  {
+    "type": "mini_number",
+    "named": true
   },
   {
     "type": "mini_rest",

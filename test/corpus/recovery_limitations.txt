@@ -58,7 +58,7 @@ s("bd
   (expression_statement
     (identifier))
   (ERROR
-    element: (mini_step)))
+    (mini_step)))
 ==================
 known limitation: untagged template at EOF
 ==================

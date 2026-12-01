@@ -30,18 +30,30 @@ let m2 =
                             element: (mini_subsequence
                               body: (mini_pattern
                                 body: (mini_sequence
-                                  element: (mini_step)
-                                  element: (mini_step)
+                                  element: (mini_weight
+                                    slice: (mini_step)
+                                    operand: (mini_number))
+                                  element: (mini_weight
+                                    slice: (mini_step)
+                                    operand: (mini_number))
                                   element: (mini_rest)
-                                  element: (mini_step))))
+                                  element: (mini_weight
+                                    slice: (mini_step)
+                                    operand: (mini_number)))))
                             element: (mini_subsequence
                               body: (mini_pattern
                                 body: (mini_sequence
-                                  element: (mini_step)
+                                  element: (mini_weight
+                                    slice: (mini_step)
+                                    operand: (mini_number))
                                   element: (mini_rest)
-                                  element: (mini_step)
+                                  element: (mini_weight
+                                    slice: (mini_step)
+                                    operand: (mini_number))
                                   element: (mini_rest)
-                                  element: (mini_step)))))))))))
+                                  element: (mini_weight
+                                    slice: (mini_step)
+                                    operand: (mini_number))))))))))))
               property: (identifier))
             arguments: (arguments
               argument: (arrow_function

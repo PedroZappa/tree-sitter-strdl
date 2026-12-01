@@ -23,7 +23,9 @@ new expression in method chain
         object: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step))))
+              element: (mini_fast
+                slice: (mini_step)
+                operand: (mini_number)))))
         property: (identifier))
       arguments: (arguments
         argument: (new_expression

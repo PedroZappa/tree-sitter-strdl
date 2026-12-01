@@ -84,3 +84,16 @@ s('bd, sd | hh . cp')
       function: (identifier)
       arguments: (arguments
         argument: (string)))))
+==================
+single quoted operators remain ordinary
+==================
+
+s('a*3 b@2 c!2 d?')
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string)))))

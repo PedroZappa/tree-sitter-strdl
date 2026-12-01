@@ -2000,49 +2000,217 @@
       "content": {
         "type": "REPEAT1",
         "content": {
+          "type": "FIELD",
+          "name": "element",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_mini_slice"
+          }
+        }
+      }
+    },
+    "_mini_slice": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "mini_step"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_rest"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_subsequence"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_slow_sequence"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_polymeter"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_weight"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_replicate"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_degrade"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_fast"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_slow"
+        }
+      ]
+    },
+    "mini_weight": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "slice",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_mini_slice"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "@"
+            },
+            {
+              "type": "TOKEN",
+              "content": {
+                "type": "PREC",
+                "value": 4,
+                "content": {
+                  "type": "STRING",
+                  "value": "_"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "operand",
+          "content": {
+            "type": "SYMBOL",
+            "name": "mini_number"
+          }
+        }
+      ]
+    },
+    "mini_replicate": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "slice",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_mini_slice"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "!"
+        },
+        {
+          "type": "FIELD",
+          "name": "operand",
+          "content": {
+            "type": "SYMBOL",
+            "name": "mini_number"
+          }
+        }
+      ]
+    },
+    "mini_degrade": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "slice",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_mini_slice"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "?"
+        },
+        {
           "type": "CHOICE",
           "members": [
             {
               "type": "FIELD",
-              "name": "element",
+              "name": "operand",
               "content": {
                 "type": "SYMBOL",
-                "name": "mini_step"
+                "name": "mini_number"
               }
             },
             {
-              "type": "FIELD",
-              "name": "element",
-              "content": {
-                "type": "SYMBOL",
-                "name": "mini_rest"
-              }
-            },
-            {
-              "type": "FIELD",
-              "name": "element",
-              "content": {
-                "type": "SYMBOL",
-                "name": "mini_subsequence"
-              }
-            },
-            {
-              "type": "FIELD",
-              "name": "element",
-              "content": {
-                "type": "SYMBOL",
-                "name": "mini_slow_sequence"
-              }
-            },
-            {
-              "type": "FIELD",
-              "name": "element",
-              "content": {
-                "type": "SYMBOL",
-                "name": "mini_polymeter"
-              }
+              "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "mini_fast": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "slice",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_mini_slice"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "*"
+        },
+        {
+          "type": "FIELD",
+          "name": "operand",
+          "content": {
+            "type": "SYMBOL",
+            "name": "mini_number"
+          }
+        }
+      ]
+    },
+    "mini_slow": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "slice",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_mini_slice"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "/"
+        },
+        {
+          "type": "FIELD",
+          "name": "operand",
+          "content": {
+            "type": "SYMBOL",
+            "name": "mini_number"
+          }
+        }
+      ]
+    },
+    "mini_number": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 4,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\d+(?:\\.\\d+)?"
         }
       }
     },
@@ -2052,58 +2220,80 @@
         "type": "PREC",
         "value": 2,
         "content": {
-          "type": "SEQ",
+          "type": "CHOICE",
           "members": [
             {
-              "type": "REPEAT",
-              "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "PATTERN",
-                    "value": "\\\\.",
-                    "flags": "u"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[^\\s\\[\\]\"`$<>%,{}|\\\\]",
-                    "flags": "u"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "\\\\.",
+                        "flags": "u"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}|@*\\/!?\\\\]",
+                        "flags": "u"
+                      }
+                    ]
                   }
-                ]
-              }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "\\\\.",
+                      "flags": "u"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[^\\s\\[\\]\"`$<>%,{}|.@*\\/!?\\\\]",
+                      "flags": "u"
+                    }
+                  ]
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "\\\\.",
+                        "flags": "u"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}|@*\\/!?\\\\]",
+                        "flags": "u"
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "PATTERN",
-                  "value": "\\\\.",
-                  "flags": "u"
+                  "type": "STRING",
+                  "value": "//"
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "[^\\s\\[\\]\"`$<>%,{}|.\\\\]",
-                  "flags": "u"
+                  "type": "STRING",
+                  "value": "/*"
+                },
+                {
+                  "type": "STRING",
+                  "value": "*/"
                 }
               ]
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "PATTERN",
-                    "value": "\\\\.",
-                    "flags": "u"
-                  },
-                  {
-                    "type": "PATTERN",
-                    "value": "[^\\s\\[\\]\"`$<>%,{}|\\\\]",
-                    "flags": "u"
-                  }
-                ]
-              }
             }
           ]
         }
@@ -2465,6 +2655,46 @@
                 "name": "element",
                 "content": {
                   "type": "SYMBOL",
+                  "name": "mini_weight"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "element",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "mini_replicate"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "element",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "mini_degrade"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "element",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "mini_fast"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "element",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "mini_slow"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "element",
+                "content": {
+                  "type": "SYMBOL",
                   "name": "mini_stack"
                 }
               },
@@ -2595,7 +2825,7 @@
       "array"
     ],
     [
-      "mini_sequence",
+      "_mini_slice",
       "_pattern_template_string"
     ]
   ],

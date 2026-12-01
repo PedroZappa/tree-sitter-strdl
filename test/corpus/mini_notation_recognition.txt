@@ -179,7 +179,9 @@ s("{bd, sd, hh}%4")
                   element: (mini_step)
                   element: (mini_step))
                 body: (mini_sequence
-                  element: (mini_step)))))))))
+                  element: (mini_fast
+                    slice: (mini_step)
+                    operand: (mini_number))))))))))
   (expression_statement
     (call_expression
       function: (identifier)
@@ -445,6 +447,311 @@ $: s("bd sd, hh hh").gain(0.8)
                     element: (mini_sequence
                       element: (mini_step)
                       element: (mini_step)))))))
+          property: (identifier))
+        arguments: (arguments
+          argument: (number))))))
+==================
+fast repetition
+==================
+
+s("a*3 b")
+s("[c3 d3]*2")
+s("a*2.75")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                slice: (mini_step)
+                operand: (mini_number))
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                slice: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_step)
+                      element: (mini_step))))
+                operand: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                slice: (mini_step)
+                operand: (mini_number)))))))))
+==================
+slow subdivision
+==================
+
+s("a/2 b")
+s("<a b>/2")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_slow
+                slice: (mini_step)
+                operand: (mini_number))
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_slow
+                slice: (mini_slow_sequence
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)))
+                operand: (mini_number)))))))))
+==================
+weight operators
+==================
+
+s("a@3 b")
+s("a _2 b _3")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_weight
+                slice: (mini_step)
+                operand: (mini_number))
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_weight
+                slice: (mini_step)
+                operand: (mini_number))
+              element: (mini_weight
+                slice: (mini_step)
+                operand: (mini_number)))))))))
+==================
+replication operator
+==================
+
+s("a!3 b")
+s("[<a b c>]!3 d")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_replicate
+                slice: (mini_step)
+                operand: (mini_number))
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_replicate
+                slice: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_slow_sequence
+                        body: (mini_sequence
+                          element: (mini_step)
+                          element: (mini_step)
+                          element: (mini_step))))))
+                operand: (mini_number))
+              element: (mini_step))))))))
+==================
+degrade operator
+==================
+
+s("a?")
+s("a?0.8")
+s("a? b")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_degrade
+                slice: (mini_step))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_degrade
+                slice: (mini_step)
+                operand: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_degrade
+                slice: (mini_step))
+              element: (mini_step))))))))
+==================
+chained postfix operators
+==================
+
+s("a@2*3?")
+s("[a*2 b?]@3!2")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_degrade
+                slice: (mini_fast
+                  slice: (mini_weight
+                    slice: (mini_step)
+                    operand: (mini_number))
+                  operand: (mini_number)))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_replicate
+                slice: (mini_weight
+                  slice: (mini_subsequence
+                    body: (mini_pattern
+                      body: (mini_sequence
+                        element: (mini_fast
+                          slice: (mini_step)
+                          operand: (mini_number))
+                        element: (mini_degrade
+                          slice: (mini_step)))))
+                  operand: (mini_number))
+                operand: (mini_number)))))))))
+==================
+operators on grouped constructs
+==================
+
+s("{a b, c d e}*3")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                slice: (mini_polymeter
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step))
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)
+                    element: (mini_step)))
+                operand: (mini_number)))))))))
+==================
+operators in templates
+==================
+
+`bd*4 hh`
+`a@2*3?`
+---
+
+(source_file
+  (expression_statement
+    (tagged_template_expression
+      tag: (template_string
+        element: (mini_fast
+          slice: (mini_step)
+          operand: (mini_number))
+        element: (mini_step))
+      template: (template_string))))
+==================
+integrated operator pattern
+==================
+
+$: s("bd*4, [~ cp]!2").gain(0.8)
+---
+
+(source_file
+  (labeled_statement
+    label: (identifier)
+    body: (expression_statement
+      (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_stack
+                    element: (mini_sequence
+                      element: (mini_fast
+                        slice: (mini_step)
+                        operand: (mini_number)))
+                    element: (mini_sequence
+                      element: (mini_replicate
+                        slice: (mini_subsequence
+                          body: (mini_pattern
+                            body: (mini_sequence
+                              element: (mini_rest)
+                              element: (mini_step))))
+                        operand: (mini_number))))))))
           property: (identifier))
         arguments: (arguments
           argument: (number))))))

@@ -19,8 +19,7 @@ const b = 2
           (string
             pattern: (mini_pattern
               body: (mini_sequence
-                element: (mini_step))))
-          (UNEXPECTED '@'))
+                element: (mini_step)))))
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
@@ -123,8 +122,7 @@ const b = 2
   (variable_declaration
     declarator: (variable_declarator
       name: (identifier)))
-  (ERROR
-    (UNEXPECTED '@'))
+  (ERROR)
   (variable_declaration
     declarator: (variable_declarator
       name: (identifier)
@@ -142,8 +140,7 @@ const b = 2
     declarator: (variable_declarator
       name: (identifier)
       value: (number)))
-  (ERROR
-    (UNEXPECTED '@'))
+  (ERROR)
   (variable_declaration
     declarator: (variable_declarator
       name: (identifier)

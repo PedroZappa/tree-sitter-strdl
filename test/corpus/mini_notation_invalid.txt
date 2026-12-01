@@ -127,3 +127,138 @@ s(".")
       arguments: (arguments
         argument: (string
           (ERROR))))))
+==================
+missing weight operand
+==================
+
+s("a@")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+missing replication operand
+==================
+
+s("a!")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+missing fast operand
+==================
+
+s("a*")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+missing slow operand
+==================
+
+s("a/")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+patterned fast operand deferred
+==================
+
+s("a*<3 5>")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              (ERROR)
+              element: (mini_slow_sequence
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))))))))))
+==================
+bare weight operators deferred
+==================
+
+s("a _ b")
+s("a @ b")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR
+            (UNEXPECTED 'b'))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR
+            (UNEXPECTED 'b')))))))
+==================
+repeated replication deferred
+==================
+
+s("a!!")
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
