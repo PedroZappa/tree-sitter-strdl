@@ -41,6 +41,32 @@ Recognized strings expose their mini structure through the `pattern` field. Reco
 - `mini_number` is used for numeric operator operands. Numeric atoms in ordinary slice position remain `mini_step`.
 - `mini_tail` and `mini_range` operands and elements may be operated slices, including nested operators and containers.
 
+## Research inventory status
+
+| Construct                                                                                                 | Status         | Notes                                                     |
+| --------------------------------------------------------------------------------------------------------- | -------------- | --------------------------------------------------------- |
+| Sequences, steps, rests, nested groups                                                                    | Implemented    | Core recognized mini-notation                             |
+| `<...>` slow sequences                                                                                    | Implemented    | `mini_slow_sequence`                                      |
+| `{...}` polymeter with `%steps`                                                                           | Implemented    | `mini_polymeter`                                          |
+| `,` stack, `\|` choice, `.` feet                                                                          | Implemented    | Dedicated nodes                                           |
+| `*`, `/`, `@`/`_`, `!`, `?`                                                                               | Implemented    | Dedicated operator nodes                                  |
+| `(p,s,r?)` Euclidean syntax                                                                               | Implemented    | `mini_euclidean`; simple numeric and patterned parameters |
+| `:` tail/list                                                                                             | Implemented    | `mini_tail`                                               |
+| `..` range                                                                                                | Implemented    | `mini_range`                                              |
+| `^` step markers                                                                                          | Implemented    | `mini_sequence.step_marker`                               |
+| Patterned operands                                                                                        | Implemented    | Fast, slow, tail, range, and Euclidean positions          |
+| Negative Euclidean parameters                                                                             | Implemented    | Via `mini_number`                                         |
+| Repeated `!`                                                                                              | Implemented    | Nested `mini_replicate` nodes                             |
+| Bare weight operators                                                                                     | Implemented    | Optional `amount`                                         |
+| Exponent-capable numeric operands                                                                         | Implemented    | `mini_number`                                             |
+| Experimental Haskellish parser                                                                            | Deferred       | Separate embedded syntax                                  |
+| `cat[...]`, `setcps`, `setbpm`, `hush`                                                                    | Deferred       | Experimental upstream commands                            |
+| Tagged `tidal` templates                                                                                  | Deferred       | Requires semantic/tag handling                            |
+| Mondo notation                                                                                            | Deferred       | Separate notation system                                  |
+| Alias and user-defined pattern functions                                                                  | Deferred       | Requires semantic analysis                                |
+| Object shorthand, object destructuring, rest/spread arguments, default imports, logical/nullish operators | Not applicable | Outside current mini-notation syntax inventory            |
+
 ## Current limitations
 
+- Range tokenization for forms such as `0..4` versus `0 .. 4` is implemented with the upstream whitespace rule; broader numeric tokenization forms remain subject to Phase 3 work.
 - Experimental Haskellish parser syntax, `cat[...]`, `setcps`, `setbpm`, `hush`, tagged `tidal` templates, mondo notation, and alias recognition remain deferred.
