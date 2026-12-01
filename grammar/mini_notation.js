@@ -60,8 +60,7 @@ module.exports = {
 
   // Right associativity keeps an adjacent element in the current sequence
   // instead of reducing early in separator-delimited and template contexts.
-  mini_sequence: ($) =>
-    prec.right(repeat1(field("element", $._mini_slice))),
+  mini_sequence: ($) => prec.right(repeat1(field("element", $._mini_slice))),
 
   // A slice is the syntactic unit that postfix operators modify. Operators are
   // included here so chains nest in source order, for example `bd@2*3?`.
@@ -87,11 +86,7 @@ module.exports = {
     ),
 
   mini_replicate: ($) =>
-    seq(
-      field("slice", $._mini_slice),
-      "!",
-      field("operand", $.mini_number),
-    ),
+    seq(field("slice", $._mini_slice), "!", field("operand", $.mini_number)),
 
   mini_degrade: ($) =>
     seq(
