@@ -123,15 +123,15 @@ These are answered one at a time. An answer here records a review decision; it d
 - [x] Implement `*`, `/`, `@`/`_`, `!`, and `?`.
 - [x] Implement `(p,s,r?)` Euclidean syntax.
 - [x] Implement `:` tail/list, `..` range, and `^` step markers.
-- [ ] Add positive, valid-variation, nested, negative, and integrated Strudel cases for each construct.
-- [ ] Review generated `node-types.json` and document all public nodes and fields.
+- [x] Add positive, valid-variation, nested, negative, and integrated Strudel cases for each construct.
+- [x] Review generated `node-types.json` and document all public nodes and fields.
 
 ### Phase 2 acceptance criteria
 
-- [ ] Every implemented construct has positive and negative corpus coverage.
-- [ ] Nested syntax produces explicit, reviewed trees.
-- [ ] Source ranges are correct.
-- [ ] No unsupported syntax is silently accepted as valid.
+- [x] Every implemented construct has positive and negative corpus coverage.
+- [x] Nested syntax produces explicit, reviewed trees.
+- [x] Source ranges are correct.
+- [x] No unsupported syntax is silently accepted as valid.
 
 ## Phase 3 — Advanced and edge syntax
 
@@ -276,6 +276,10 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-12-01 — Phase 2 — core mini notation: implemented `*`, `/`, `@`/`_`, `!`, and `?` as `mini_fast`, `mini_slow`, `mini_weight`, `mini_replicate`, and `mini_degrade`, each with `operand` and `amount` fields; `amount` is optional only on `mini_degrade`. Operators nest left-to-right, apply to steps and nested containers, and work in recognized templates. Numeric operands use `mini_number`; bare weight operators, repeated `!`, patterned operands, and negative operands remain Phase 3. Added positive, valid-variation, nested, negative, and integrated corpus files `mini_notation_operators.txt` and `mini_notation_operators_invalid.txt`. Accept/reject behavior was cross-checked against the pinned upstream `krill-parser.js`, including the `_2` step versus spaced `bd _2` weight distinction. `src/node-types.json` was reviewed for the six new public node types and updated field unions. `make generate` succeeded; regenerating again produced byte-identical `parser.c`, `grammar.json`, and `node-types.json`; `make test` passed with 203/203 corpus cases; formatting, static, incremental equivalence, query, regression, and benchmark-validation checks passed.
 - 2026-12-01 — Phase 2 — core mini notation: implemented `(p,s,r?)` as `mini_euclidean` with `operand`, `pulse`, `step`, and optional `rotation` fields; simple numeric parameters use `mini_number`, while negative and patterned parameters remain Phase 3. Euclidean rhythms work with operators, groups, stacks, and recognized templates, including trailing commas in parameter lists. Added positive and negative corpus files `mini_notation_euclidean.txt` and `mini_notation_euclidean_invalid.txt`. Accept/reject behavior was cross-checked against the pinned upstream `krill-parser.js`; `make generate` succeeded; `make test` passed with 215/215 corpus cases.
 - 2026-12-01 — Phase 2 — core mini notation: implemented `:` as `mini_tail`, `..` as `mini_range`, and `^` as an optional `step_marker` field on `mini_sequence`. Tail and range operands are operated slices and work in recognized templates; `^` is exposed as a field and remains compatible with steps containing `^` after their first character. Added positive and negative corpus files `mini_notation_tail_range_markers.txt` and `mini_notation_tail_range_markers_invalid.txt`. Accept/reject behavior was cross-checked against the pinned upstream `krill-parser.js`; `make generate` succeeded; `make test` passed with 222/222 corpus cases.
+- 2026-12-01 — Phase 2 — core mini notation: reviewed corpus coverage for sequences, steps, rests, nested groups, slow sequences, polymeters, stacks, choices, feet, operators, Euclidean rhythms, tail, range, and step markers. Existing recognition, invalid, operator, Euclidean, tail/range, protection, and integrated Strudel corpus files provide positive, valid-variation, nested, negative, and integrated cases; `make test` passed with 222/222 corpus cases.
+- 2026-12-01 — Phase 2 — core mini notation: reviewed generated `src/node-types.json` and documented the public mini-notation nodes and fields in `docs/mini-notation.md`, including optional fields, operator nesting, numeric operands, tail/range operands, and current limitations.
+- 2026-12-01 — Phase 2 — core mini notation: verified source ranges on representative operator, Euclidean, tail, range, and step-marker patterns; node spans matched their source text, and incremental/fresh equivalence passed for 21/21 sequences.
+- 2026-12-01 — Phase 2 — core mini notation: compared accept/reject behavior against the pinned upstream `krill-parser.js` for representative supported, deferred, and invalid mini patterns. Mismatches were limited to constructs explicitly deferred to Phase 3 (bare weight operators, repeated `!`, negative and patterned Euclidean parameters, and range tokenization edge cases); no deferred or invalid construct was silently accepted.
 
 ## Historical anchor compatibility
 
