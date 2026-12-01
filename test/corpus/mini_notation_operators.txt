@@ -1,0 +1,287 @@
+==================
+fast and slow numeric operands
+==================
+
+s("bd*4")
+s("[bd sd]/2")
+s("bd*2.75")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_step)
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_slow
+                operand: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_step)
+                      element: (mini_step))))
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_step)
+                amount: (mini_number)))))))))
+==================
+weight and underscore operands
+==================
+
+s("bd @2 sd_3")
+s("cp_2")
+s("bd _2")
+s("_2")
+s("_foo")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_weight
+                operand: (mini_step)
+                amount: (mini_number))
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_weight
+                operand: (mini_step)
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
+==================
+replicate and degrade
+==================
+
+s("bd!2")
+s("bd? sd?0.1")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_replicate
+                operand: (mini_step)
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_degrade
+                operand: (mini_step))
+              element: (mini_degrade
+                operand: (mini_step)
+                amount: (mini_number)))))))))
+==================
+chained operators preserve source order
+==================
+
+s("bd*2?0.5")
+s("bd/2!2")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_degrade
+                operand: (mini_fast
+                  operand: (mini_step)
+                  amount: (mini_number))
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_replicate
+                operand: (mini_slow
+                  operand: (mini_step)
+                  amount: (mini_number))
+                amount: (mini_number)))))))))
+==================
+operators on nested containers
+==================
+
+s("[bd*2 sd]@3")
+s("<bd@2 sd>*2")
+s("{bd*2, sd/2}%4")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_weight
+                operand: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_fast
+                        operand: (mini_step)
+                        amount: (mini_number))
+                      element: (mini_step))))
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_slow_sequence
+                  body: (mini_sequence
+                    element: (mini_weight
+                      operand: (mini_step)
+                      amount: (mini_number))
+                    element: (mini_step)))
+                amount: (mini_number))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_polymeter
+                body: (mini_sequence
+                  element: (mini_fast
+                    operand: (mini_step)
+                    amount: (mini_number)))
+                body: (mini_sequence
+                  element: (mini_slow
+                    operand: (mini_step)
+                    amount: (mini_number)))
+                steps: (mini_step)))))))))
+==================
+operators in templates
+==================
+
+s(`bd*2 [sd hh]/2`)
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          element: (mini_fast
+            operand: (mini_step)
+            amount: (mini_number))
+          element: (mini_slow
+            operand: (mini_subsequence
+              body: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))))
+            amount: (mini_number)))))))
+==================
+integrated strudel pattern
+==================
+
+$: s("bd*4, [hh hh]*2").gain(0.8)
+
+----
+
+(source_file
+  (labeled_statement
+    label: (identifier)
+    body: (expression_statement
+      (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_stack
+                    element: (mini_sequence
+                      element: (mini_fast
+                        operand: (mini_step)
+                        amount: (mini_number)))
+                    element: (mini_sequence
+                      element: (mini_fast
+                        operand: (mini_subsequence
+                          body: (mini_pattern
+                            body: (mini_sequence
+                              element: (mini_step)
+                              element: (mini_step))))
+                        amount: (mini_number))))))))
+          property: (identifier))
+        arguments: (arguments
+          argument: (number))))))

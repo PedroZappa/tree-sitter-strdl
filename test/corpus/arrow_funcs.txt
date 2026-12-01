@@ -31,29 +31,29 @@ let m2 =
                               body: (mini_pattern
                                 body: (mini_sequence
                                   element: (mini_weight
-                                    slice: (mini_step)
-                                    operand: (mini_number))
+                                    operand: (mini_step)
+                                    amount: (mini_number))
                                   element: (mini_weight
-                                    slice: (mini_step)
-                                    operand: (mini_number))
+                                    operand: (mini_step)
+                                    amount: (mini_number))
                                   element: (mini_rest)
                                   element: (mini_weight
-                                    slice: (mini_step)
-                                    operand: (mini_number)))))
+                                    operand: (mini_step)
+                                    amount: (mini_number)))))
                             element: (mini_subsequence
                               body: (mini_pattern
                                 body: (mini_sequence
                                   element: (mini_weight
-                                    slice: (mini_step)
-                                    operand: (mini_number))
+                                    operand: (mini_step)
+                                    amount: (mini_number))
                                   element: (mini_rest)
                                   element: (mini_weight
-                                    slice: (mini_step)
-                                    operand: (mini_number))
+                                    operand: (mini_step)
+                                    amount: (mini_number))
                                   element: (mini_rest)
                                   element: (mini_weight
-                                    slice: (mini_step)
-                                    operand: (mini_number))))))))))))
+                                    operand: (mini_step)
+                                    amount: (mini_number))))))))))))
               property: (identifier))
             arguments: (arguments
               argument: (arrow_function

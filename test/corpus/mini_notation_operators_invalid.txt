@@ -1,0 +1,129 @@
+==================
+missing fast operand
+==================
+
+s("bd*")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+missing slow operand
+==================
+
+s("bd/")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+leading fast operator
+==================
+
+s("*2")
+
+----
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (identifier)
+      (ERROR)
+      right: (number)))
+  (ERROR))
+==================
+double fast operator
+==================
+
+s("bd**2")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_step)
+                (ERROR)
+                amount: (mini_number)))))))))
+==================
+deferred bare weight
+==================
+
+s("bd @")
+s("bd _")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR)))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+deferred bare and repeated replicate
+==================
+
+s("bd!")
+s("bd!2!")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR)))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_replicate
+                operand: (mini_step)
+                amount: (mini_number))))
+          (ERROR))))))

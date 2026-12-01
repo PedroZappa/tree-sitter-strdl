@@ -175,7 +175,7 @@ const b = 2
             value: (number))
           (ERROR
             (identifier)
-            (number))))))
+            (mini_number))))))
   (variable_declaration
     declarator: (variable_declarator
       name: (identifier)

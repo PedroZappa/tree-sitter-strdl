@@ -1707,7 +1707,7 @@
     "type": "mini_degrade",
     "named": true,
     "fields": {
-      "operand": {
+      "amount": {
         "multiple": false,
         "required": false,
         "types": [
@@ -1717,12 +1717,16 @@
           }
         ]
       },
-      "slice": {
+      "operand": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_euclidean",
             "named": true
           },
           {
@@ -1766,10 +1770,60 @@
     }
   },
   {
-    "type": "mini_fast",
+    "type": "mini_euclidean",
     "named": true,
     "fields": {
       "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_euclidean",
+            "named": true
+          },
+          {
+            "type": "mini_fast",
+            "named": true
+          },
+          {
+            "type": "mini_polymeter",
+            "named": true
+          },
+          {
+            "type": "mini_replicate",
+            "named": true
+          },
+          {
+            "type": "mini_rest",
+            "named": true
+          },
+          {
+            "type": "mini_slow",
+            "named": true
+          },
+          {
+            "type": "mini_slow_sequence",
+            "named": true
+          },
+          {
+            "type": "mini_step",
+            "named": true
+          },
+          {
+            "type": "mini_subsequence",
+            "named": true
+          },
+          {
+            "type": "mini_weight",
+            "named": true
+          }
+        ]
+      },
+      "pulse": {
         "multiple": false,
         "required": true,
         "types": [
@@ -1779,12 +1833,52 @@
           }
         ]
       },
-      "slice": {
+      "rotation": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "mini_number",
+            "named": true
+          }
+        ]
+      },
+      "step": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_number",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mini_fast",
+    "named": true,
+    "fields": {
+      "amount": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mini_number",
+            "named": true
+          }
+        ]
+      },
+      "operand": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_euclidean",
             "named": true
           },
           {
@@ -1901,7 +1995,7 @@
     "type": "mini_replicate",
     "named": true,
     "fields": {
-      "operand": {
+      "amount": {
         "multiple": false,
         "required": true,
         "types": [
@@ -1911,12 +2005,16 @@
           }
         ]
       },
-      "slice": {
+      "operand": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_euclidean",
             "named": true
           },
           {
@@ -1972,6 +2070,10 @@
             "named": true
           },
           {
+            "type": "mini_euclidean",
+            "named": true
+          },
+          {
             "type": "mini_fast",
             "named": true
           },
@@ -2015,7 +2117,7 @@
     "type": "mini_slow",
     "named": true,
     "fields": {
-      "operand": {
+      "amount": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2025,12 +2127,16 @@
           }
         ]
       },
-      "slice": {
+      "operand": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_euclidean",
             "named": true
           },
           {
@@ -2125,7 +2231,7 @@
     "type": "mini_weight",
     "named": true,
     "fields": {
-      "operand": {
+      "amount": {
         "multiple": false,
         "required": true,
         "types": [
@@ -2135,12 +2241,16 @@
           }
         ]
       },
-      "slice": {
+      "operand": {
         "multiple": false,
         "required": true,
         "types": [
           {
             "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_euclidean",
             "named": true
           },
           {
@@ -2947,6 +3057,10 @@
           },
           {
             "type": "mini_degrade",
+            "named": true
+          },
+          {
+            "type": "mini_euclidean",
             "named": true
           },
           {

@@ -7,31 +7,34 @@
  * No upstream parser code is copied here.
  *
  * This phase covers steps, rests, sequences, nested subsequences, stacks,
- * choices, feet, slow sequences, polymeters, and numeric postfix operators.
- * Operator forms that require later Phase 2 or Phase 3 work remain deferred.
+ * choices, feet, slow sequences, polymeters, the core slice operators `*`,
+ * `/`, `@`/`_`, `!`, and `?`, and numeric Euclidean parameters. Tail, range,
+ * bare/repeated operator forms, negative parameters, and patterned operands
+ * remain later phase work.
  */
 
 /**
- * Initial steps consume runs of characters that are not whitespace, container
- * delimiters, string/template delimiters, template-substitution starts, or bare
- * backslashes. Backslash-prefixed characters remain part of the same step so
- * escaped JavaScript string delimiters do not terminate the literal early.
- * Characters that introduce postfix operators are excluded from step content.
+ * Operator characters are removed from step starts so they can form explicit
+ * syntax nodes. They remain valid inside steps where upstream allows them, and
+ * the line-comment, block-comment-open, and block-comment-close starts are
+ * preserved so comment markers inside pattern strings stay opaque. A `_`
+ * followed by another step character can start a step, while a standalone `_`
+ * has higher lexical precedence and is consumed as the weight operator after
+ * an operand.
  *
  * A period remains valid inside a step, as upstream step characters allow it,
  * but a token consisting only of periods is not a step. A standalone period has
  * higher lexical precedence and is consumed as the feet separator instead.
- *
- * Underscore is both a step character and a weight operator. It remains in step
- * content so tokens such as `bd_sd` stay single steps, while the higher
- * precedence operator token lets a standalone `_2` modify a preceding slice.
  */
 const ESCAPED_CHARACTER = /\\./u;
-const STEP_CHARACTER = /[^\s\[\]"`$<>%,{}|@*\/!?\\]/u;
-const NON_DOT_STEP_CHARACTER = /[^\s\[\]"`$<>%,{}|.@*\/!?\\]/u;
-const COMMENT_MARKER = choice("//", "/*", "*/");
+const STEP_CHARACTER = /[^\s\[\]"`$<>%,{}()|*\/@!?\\]/u;
+const STEP_START_CHARACTER = /[^\s\[\]"`$<>%,{}()|*\/@!?.\\_]/u;
+const UNDERSCORE_STEP_START = /_[^\s\[\]"`$<>%,{}()|*\/@!?\\]/u;
+const SLASH_STEP_START = /\/(?:\/|\*)/u;
+const STAR_STEP_START = /\*\//u;
 const FEET_SEPARATOR = token(prec(3, "."));
-const WEIGHT_OPERATOR = token(prec(4, "_"));
+const WEIGHT_UNDERSCORE = token(prec(3, "_"));
+const MINI_NUMBER_PATTERN = /[0-9]+(?:\.[0-9]+)?/u;
 
 module.exports = {
   mini_pattern: ($) =>
@@ -60,10 +63,9 @@ module.exports = {
 
   // Right associativity keeps an adjacent element in the current sequence
   // instead of reducing early in separator-delimited and template contexts.
-  mini_sequence: ($) => prec.right(repeat1(field("element", $._mini_slice))),
+  mini_sequence: ($) =>
+    prec.right(repeat1(field("element", $._mini_operated_slice))),
 
-  // A slice is the syntactic unit that postfix operators modify. Operators are
-  // included here so chains nest in source order, for example `bd@2*3?`.
   _mini_slice: ($) =>
     choice(
       $.mini_step,
@@ -71,39 +73,75 @@ module.exports = {
       $.mini_subsequence,
       $.mini_slow_sequence,
       $.mini_polymeter,
+    ),
+
+  // Operators apply left-to-right to a slice. Nesting the operator nodes keeps
+  // that source order explicit in the tree without evaluating the operators.
+  _mini_operated_slice: ($) =>
+    choice(
+      $._mini_slice,
+      $.mini_fast,
+      $.mini_slow,
       $.mini_weight,
       $.mini_replicate,
       $.mini_degrade,
-      $.mini_fast,
-      $.mini_slow,
+      $.mini_euclidean,
+    ),
+
+  mini_fast: ($) =>
+    seq(
+      field("operand", $._mini_operated_slice),
+      "*",
+      field("amount", alias($._mini_number, $.mini_number)),
+    ),
+
+  mini_slow: ($) =>
+    seq(
+      field("operand", $._mini_operated_slice),
+      "/",
+      field("amount", alias($._mini_number, $.mini_number)),
     ),
 
   mini_weight: ($) =>
     seq(
-      field("slice", $._mini_slice),
-      choice("@", WEIGHT_OPERATOR),
-      field("operand", $.mini_number),
+      field("operand", $._mini_operated_slice),
+      choice("@", WEIGHT_UNDERSCORE),
+      field("amount", alias($._mini_number, $.mini_number)),
     ),
 
   mini_replicate: ($) =>
-    seq(field("slice", $._mini_slice), "!", field("operand", $.mini_number)),
+    seq(
+      field("operand", $._mini_operated_slice),
+      "!",
+      field("amount", alias($._mini_number, $.mini_number)),
+    ),
 
   mini_degrade: ($) =>
     seq(
-      field("slice", $._mini_slice),
+      field("operand", $._mini_operated_slice),
       "?",
-      optional(field("operand", $.mini_number)),
+      optional(field("amount", alias($._mini_number, $.mini_number))),
     ),
 
-  mini_fast: ($) =>
-    seq(field("slice", $._mini_slice), "*", field("operand", $.mini_number)),
+  // Upstream uses `(pulse, step, rotation?)`. Simple numeric parameters are
+  // covered here; patterned and negative parameters remain Phase 3 work.
+  mini_euclidean: ($) =>
+    seq(
+      field("operand", $._mini_operated_slice),
+      "(",
+      field("pulse", alias($._mini_number, $.mini_number)),
+      ",",
+      field("step", alias($._mini_number, $.mini_number)),
+      optional(
+        seq(
+          ",",
+          optional(field("rotation", alias($._mini_number, $.mini_number))),
+        ),
+      ),
+      ")",
+    ),
 
-  mini_slow: ($) =>
-    seq(field("slice", $._mini_slice), "/", field("operand", $.mini_number)),
-
-  // Numeric operands are recognized only in operator position. Numeric atoms
-  // in normal slice position remain mini_step nodes.
-  mini_number: () => token.immediate(prec(4, /\d+(?:\.\d+)?/)),
+  _mini_number: () => token(prec(4, MINI_NUMBER_PATTERN)),
 
   mini_step: () =>
     token(
@@ -111,14 +149,25 @@ module.exports = {
         2,
         choice(
           seq(
-            repeat(choice(ESCAPED_CHARACTER, STEP_CHARACTER)),
-            choice(ESCAPED_CHARACTER, NON_DOT_STEP_CHARACTER),
+            ESCAPED_CHARACTER,
             repeat(choice(ESCAPED_CHARACTER, STEP_CHARACTER)),
           ),
-          // Comment markers are ordinary pattern text, not JavaScript
-          // comments. Keeping them inside the step token prevents the global
-          // comment extra from consuming them inside recognized literals.
-          COMMENT_MARKER,
+          seq(
+            STEP_START_CHARACTER,
+            repeat(choice(ESCAPED_CHARACTER, STEP_CHARACTER)),
+          ),
+          seq(
+            UNDERSCORE_STEP_START,
+            repeat(choice(ESCAPED_CHARACTER, STEP_CHARACTER)),
+          ),
+          seq(
+            SLASH_STEP_START,
+            repeat(choice(ESCAPED_CHARACTER, STEP_CHARACTER)),
+          ),
+          seq(
+            STAR_STEP_START,
+            repeat(choice(ESCAPED_CHARACTER, STEP_CHARACTER)),
+          ),
         ),
       ),
     ),
