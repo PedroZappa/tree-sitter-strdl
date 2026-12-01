@@ -1,0 +1,49 @@
+==================
+missing tail operand
+==================
+
+s(":b")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          (ERROR
+            (UNEXPECTED 'b')))))))
+==================
+missing tail element
+==================
+
+s("a:")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))
+==================
+bare step marker
+==================
+
+s("^")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          (ERROR))))))

@@ -1998,15 +1998,36 @@
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
-        "type": "REPEAT1",
-        "content": {
-          "type": "FIELD",
-          "name": "element",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_mini_operated_slice"
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "step_marker",
+                "content": {
+                  "type": "STRING",
+                  "value": "^"
+                }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "REPEAT1",
+            "content": {
+              "type": "FIELD",
+              "name": "element",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_mini_operated_slice"
+              }
+            }
           }
-        }
+        ]
       }
     },
     "_mini_slice": {
@@ -2064,6 +2085,14 @@
         {
           "type": "SYMBOL",
           "name": "mini_euclidean"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_tail"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_range"
         }
       ]
     },
@@ -2330,6 +2359,71 @@
         }
       ]
     },
+    "mini_tail": {
+      "type": "PREC_LEFT",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "operand",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_mini_operated_slice"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": ":"
+          },
+          {
+            "type": "FIELD",
+            "name": "element",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_mini_operated_slice"
+            }
+          }
+        ]
+      }
+    },
+    "mini_range": {
+      "type": "PREC_LEFT",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "operand",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_mini_operated_slice"
+            }
+          },
+          {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 4,
+              "content": {
+                "type": "STRING",
+                "value": ".."
+              }
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "element",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_mini_operated_slice"
+            }
+          }
+        ]
+      }
+    },
     "_mini_number": {
       "type": "TOKEN",
       "content": {
@@ -2370,7 +2464,7 @@
                       },
                       {
                         "type": "PATTERN",
-                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?\\\\]",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?:\\\\]",
                         "flags": "u"
                       }
                     ]
@@ -2383,7 +2477,7 @@
               "members": [
                 {
                   "type": "PATTERN",
-                  "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?.\\\\_]",
+                  "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?:.^\\\\_]",
                   "flags": "u"
                 },
                 {
@@ -2398,7 +2492,7 @@
                       },
                       {
                         "type": "PATTERN",
-                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?\\\\]",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?:\\\\]",
                         "flags": "u"
                       }
                     ]
@@ -2411,7 +2505,7 @@
               "members": [
                 {
                   "type": "PATTERN",
-                  "value": "_[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?\\\\]",
+                  "value": "_[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?:.\\\\]",
                   "flags": "u"
                 },
                 {
@@ -2426,7 +2520,35 @@
                       },
                       {
                         "type": "PATTERN",
-                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?\\\\]",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?:\\\\]",
+                        "flags": "u"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "\\.[0-9A-Za-z_~#^-]",
+                  "flags": "u"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "\\\\.",
+                        "flags": "u"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?:\\\\]",
                         "flags": "u"
                       }
                     ]
@@ -2454,7 +2576,7 @@
                       },
                       {
                         "type": "PATTERN",
-                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?\\\\]",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?:\\\\]",
                         "flags": "u"
                       }
                     ]
@@ -2482,7 +2604,7 @@
                       },
                       {
                         "type": "PATTERN",
-                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?\\\\]",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|*\\/@!?:\\\\]",
                         "flags": "u"
                       }
                     ]

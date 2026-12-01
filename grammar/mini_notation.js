@@ -8,9 +8,9 @@
  *
  * This phase covers steps, rests, sequences, nested subsequences, stacks,
  * choices, feet, slow sequences, polymeters, the core slice operators `*`,
- * `/`, `@`/`_`, `!`, and `?`, and numeric Euclidean parameters. Tail, range,
- * bare/repeated operator forms, negative parameters, and patterned operands
- * remain later phase work.
+ * `/`, `@`/`_`, `!`, and `?`, numeric Euclidean parameters, tail (`:`),
+ * range (`..`), and `^` step markers. Bare/repeated operator forms, negative
+ * parameters, and patterned operands remain later phase work.
  */
 
 /**
@@ -27,12 +27,14 @@
  * higher lexical precedence and is consumed as the feet separator instead.
  */
 const ESCAPED_CHARACTER = /\\./u;
-const STEP_CHARACTER = /[^\s\[\]"`$<>%,{}()|*\/@!?\\]/u;
-const STEP_START_CHARACTER = /[^\s\[\]"`$<>%,{}()|*\/@!?.\\_]/u;
-const UNDERSCORE_STEP_START = /_[^\s\[\]"`$<>%,{}()|*\/@!?\\]/u;
+const STEP_CHARACTER = /[^\s\[\]"`$<>%,{}()|*\/@!?:\\]/u;
+const STEP_START_CHARACTER = /[^\s\[\]"`$<>%,{}()|*\/@!?:.^\\_]/u;
+const DOT_STEP_START = /\.[0-9A-Za-z_~#^-]/u;
+const UNDERSCORE_STEP_START = /_[^\s\[\]"`$<>%,{}()|*\/@!?:.\\]/u;
 const SLASH_STEP_START = /\/(?:\/|\*)/u;
 const STAR_STEP_START = /\*\//u;
 const FEET_SEPARATOR = token(prec(3, "."));
+const RANGE_OPERATOR = token(prec(4, ".."));
 const WEIGHT_UNDERSCORE = token(prec(3, "_"));
 const MINI_NUMBER_PATTERN = /[0-9]+(?:\.[0-9]+)?/u;
 
@@ -63,8 +65,14 @@ module.exports = {
 
   // Right associativity keeps an adjacent element in the current sequence
   // instead of reducing early in separator-delimited and template contexts.
+  // A leading `^` marks the sequence's step count, matching upstream `_steps`.
   mini_sequence: ($) =>
-    prec.right(repeat1(field("element", $._mini_operated_slice))),
+    prec.right(
+      seq(
+        optional(field("step_marker", "^")),
+        repeat1(field("element", $._mini_operated_slice)),
+      ),
+    ),
 
   _mini_slice: ($) =>
     choice(
@@ -86,6 +94,8 @@ module.exports = {
       $.mini_replicate,
       $.mini_degrade,
       $.mini_euclidean,
+      $.mini_tail,
+      $.mini_range,
     ),
 
   mini_fast: ($) =>
@@ -141,6 +151,28 @@ module.exports = {
       ")",
     ),
 
+  // Upstream `:` is a tail/list operator whose element may be any slice.
+  mini_tail: ($) =>
+    prec.left(
+      1,
+      seq(
+        field("operand", $._mini_operated_slice),
+        ":",
+        field("element", $._mini_operated_slice),
+      ),
+    ),
+
+  // Upstream `..` is a range operator whose element may be any slice.
+  mini_range: ($) =>
+    prec.left(
+      1,
+      seq(
+        field("operand", $._mini_operated_slice),
+        RANGE_OPERATOR,
+        field("element", $._mini_operated_slice),
+      ),
+    ),
+
   _mini_number: () => token(prec(4, MINI_NUMBER_PATTERN)),
 
   mini_step: () =>
@@ -158,6 +190,10 @@ module.exports = {
           ),
           seq(
             UNDERSCORE_STEP_START,
+            repeat(choice(ESCAPED_CHARACTER, STEP_CHARACTER)),
+          ),
+          seq(
+            /\.[0-9A-Za-z_~#^-]/u,
             repeat(choice(ESCAPED_CHARACTER, STEP_CHARACTER)),
           ),
           seq(

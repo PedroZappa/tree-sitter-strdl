@@ -1,0 +1,201 @@
+==================
+tail and list
+==================
+
+s("a:b c:d:[e:f] g")
+s("gm_kalimba:3")
+s("a:b*2")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_tail
+                operand: (mini_step)
+                element: (mini_step))
+              element: (mini_tail
+                operand: (mini_tail
+                  operand: (mini_step)
+                  element: (mini_step))
+                element: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_tail
+                        operand: (mini_step)
+                        element: (mini_step))))))
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_tail
+                operand: (mini_step)
+                element: (mini_step))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_tail
+                  operand: (mini_step)
+                  element: (mini_step))
+                amount: (mini_number)))))))))
+==================
+range
+==================
+
+s("0 .. 4")
+s("a..b")
+s("[<0 1> .. <2 4>]*2")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_range
+                operand: (mini_step)
+                element: (mini_step))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_range
+                        operand: (mini_slow_sequence
+                          body: (mini_sequence
+                            element: (mini_step)
+                            element: (mini_step)))
+                        element: (mini_slow_sequence
+                          body: (mini_sequence
+                            element: (mini_step)
+                            element: (mini_step)))))))
+                amount: (mini_number)))))))))
+==================
+step markers
+==================
+
+s("a [^b c]")
+s("[^a b c] [d [^e f]]")
+s("^[a b c] [d [e f]]")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step))))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)
+                    element: (mini_step))))
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_subsequence
+                      body: (mini_pattern
+                        body: (mini_sequence
+                          element: (mini_step)
+                          element: (mini_step)))))))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)
+                    element: (mini_step))))
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_subsequence
+                      body: (mini_pattern
+                        body: (mini_sequence
+                          element: (mini_step)
+                          element: (mini_step))))))))))))))
+==================
+integrated strudel pattern
+==================
+
+note("e5(2,8) b4(3,8)").slow(2)
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_euclidean
+                    operand: (mini_step)
+                    pulse: (mini_number)
+                    step: (mini_number))
+                  element: (mini_euclidean
+                    operand: (mini_step)
+                    pulse: (mini_number)
+                    step: (mini_number)))))))
+        property: (identifier))
+      arguments: (arguments
+        argument: (number)))))
