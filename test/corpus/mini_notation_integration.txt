@@ -1,0 +1,400 @@
+==================
+declaration with chained mini pattern
+==================
+
+const drums = s("bd*4, hh hh").gain(0.8).fast(2)
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (member_expression
+              object: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  argument: (string
+                    pattern: (mini_pattern
+                      body: (mini_stack
+                        element: (mini_sequence
+                          element: (mini_fast
+                            operand: (mini_step)
+                            amount: (mini_number)))
+                        element: (mini_sequence
+                          element: (mini_step)
+                          element: (mini_step)))))))
+              property: (identifier))
+            arguments: (arguments
+              argument: (number)))
+          property: (identifier))
+        arguments: (arguments
+          argument: (number))))))
+
+==================
+labeled statement with nested mini calls
+==================
+
+$: note("c3 e3 g3").add(note("<0 3 5>")).slow(2)
+---
+
+(source_file
+  (labeled_statement
+    label: (identifier)
+    body: (expression_statement
+      (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (member_expression
+              object: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  argument: (string
+                    pattern: (mini_pattern
+                      body: (mini_sequence
+                        element: (mini_step)
+                        element: (mini_step)
+                        element: (mini_step))))))
+              property: (identifier))
+            arguments: (arguments
+              argument: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  argument: (string
+                    pattern: (mini_pattern
+                      body: (mini_sequence
+                        element: (mini_slow_sequence
+                          body: (mini_sequence
+                            element: (mini_step)
+                            element: (mini_step)
+                            element: (mini_step))))))))))
+          property: (identifier))
+        arguments: (arguments
+          argument: (number))))))
+
+==================
+array of patterns with arrow callback
+==================
+
+const patterns = ["bd sd", "hh hh"]
+patterns.forEach((p) => s(p).gain(0.5))
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (array
+        element: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step))))
+        element: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (identifier)
+        property: (identifier))
+      arguments: (arguments
+        argument: (arrow_function
+          parameters: (formal_parameters
+            parameter: (identifier))
+          body: (call_expression
+            function: (member_expression
+              object: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  argument: (identifier)))
+              property: (identifier))
+            arguments: (arguments
+              argument: (number))))))))
+
+==================
+object with mini values and member access
+==================
+
+const kit = { kick: "bd(3,8)", hat: "hh*2" }
+s(kit.kick).gain(0.8)
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (object
+        (pair
+          key: (identifier)
+          value: (string
+            pattern: (mini_pattern
+              body: (mini_stack
+                element: (mini_sequence
+                  element: (mini_step))
+                element: (mini_sequence
+                  element: (mini_step))))))
+        (pair
+          key: (identifier)
+          value: (string
+            pattern: (mini_pattern
+              body: (mini_sequence
+                element: (mini_fast
+                  operand: (mini_step)
+                  amount: (mini_number)))))))))
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (member_expression
+              object: (identifier)
+              property: (identifier))))
+        property: (identifier))
+      arguments: (arguments
+        argument: (number)))))
+
+==================
+destructuring with interpolated template
+==================
+
+const [a, b] = ["bd", "hh"]
+s(`${a} ${b}`).gain(1)
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (array_pattern
+        element: (identifier)
+        element: (identifier))
+      value: (array
+        element: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
+        element: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (template_string
+              substitution: (template_substitution
+                expression: (identifier))
+              substitution: (template_substitution
+                expression: (identifier)))))
+        property: (identifier))
+      arguments: (arguments
+        argument: (number)))))
+
+==================
+module specifier stays plain beside mini patterns
+==================
+
+import { s, note } from "@strudel/core"
+export default s("bd sd").add(note("c3 e3"))
+---
+
+(source_file
+  (import_declaration
+    specifiers: (named_imports
+      (import_specifier
+        name: (identifier))
+      (import_specifier
+        name: (identifier)))
+    source: (string))
+  (export_declaration
+    value: (call_expression
+      function: (member_expression
+        object: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))))))
+        property: (identifier))
+      arguments: (arguments
+        argument: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))))))))))
+
+==================
+conditional pattern choice
+==================
+
+const pattern = fast ? s("bd*4") : s("hh*2")
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (conditional_expression
+        condition: (identifier)
+        consequence: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_fast
+                    operand: (mini_step)
+                    amount: (mini_number)))))))
+        alternative: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_fast
+                    operand: (mini_step)
+                    amount: (mini_number)))))))))))
+
+==================
+template pattern with arrow layer and object argument
+==================
+
+s(`bd <sd cp> {hh, oh}%4`).layer((x) => x.gain(0.5))._pitchwheel({edo:10, thickness:3})
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (call_expression
+          function: (member_expression
+            object: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                argument: (template_string
+                  pattern: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_step)
+                      element: (mini_slow_sequence
+                        body: (mini_sequence
+                          element: (mini_step)
+                          element: (mini_step)))
+                      element: (mini_polymeter
+                        body: (mini_sequence
+                          element: (mini_step))
+                        body: (mini_sequence
+                          element: (mini_step))
+                        steps: (mini_step)))))))
+            property: (identifier))
+          arguments: (arguments
+            argument: (arrow_function
+              parameters: (formal_parameters
+                parameter: (identifier))
+              body: (call_expression
+                function: (member_expression
+                  object: (identifier)
+                  property: (identifier))
+                arguments: (arguments
+                  argument: (number))))))
+        property: (identifier))
+      arguments: (arguments
+        argument: (object
+          (pair
+            key: (identifier)
+            value: (number))
+          (pair
+            key: (identifier)
+            value: (number)))))))
+
+==================
+multi-statement arrangement
+==================
+
+let melody = note("c3 e3 g3").slow(2)
+let drums = stack(
+  s("bd sd, hh hh").gain(0.9),
+  s("bd(3,8,2)").note("c2")
+)
+export default melody.add(drums)
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step)
+                    element: (mini_step))))))
+          property: (identifier))
+        arguments: (arguments
+          argument: (number)))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (call_expression
+        function: (identifier)
+        arguments: (arguments
+          argument: (call_expression
+            function: (member_expression
+              object: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  argument: (string
+                    pattern: (mini_pattern
+                      body: (mini_stack
+                        element: (mini_sequence
+                          element: (mini_step)
+                          element: (mini_step))
+                        element: (mini_sequence
+                          element: (mini_step)
+                          element: (mini_step)))))))
+              property: (identifier))
+            arguments: (arguments
+              argument: (number)))
+          argument: (call_expression
+            function: (member_expression
+              object: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  argument: (string
+                    pattern: (mini_pattern
+                      body: (mini_stack
+                        element: (mini_sequence
+                          element: (mini_step))
+                        element: (mini_sequence
+                          element: (mini_step))
+                        element: (mini_sequence
+                          element: (mini_step)))))))
+              property: (identifier))
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step))))))))))
+  (export_declaration
+    value: (call_expression
+      function: (member_expression
+        object: (identifier)
+        property: (identifier))
+      arguments: (arguments
+        argument: (identifier)))))
