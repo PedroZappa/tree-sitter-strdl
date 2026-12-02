@@ -192,19 +192,19 @@ These are answered one at a time. An answer here records a review decision; it d
 
 **Deliverable:** measured parser behavior with regression monitoring.
 
-- [ ] Add mini fixtures for short, long, operator-dense, deeply nested, malformed, and multi-pattern documents.
-- [ ] Add dedicated fresh, incremental, and memory benchmarks.
-- [ ] Record P50, P95, and P99 separately.
-- [ ] Compare results with committed baselines without treating hardware-dependent deltas as automatic failures.
-- [ ] Add malformed-input stress cases and permanent regressions.
-- [ ] Confirm no critical parser crashes in recorded cases.
+- [x] Add mini fixtures for short, long, operator-dense, deeply nested, malformed, and multi-pattern documents.
+- [x] Add dedicated fresh, incremental, and memory benchmarks.
+- [x] Record P50, P95, and P99 separately.
+- [x] Compare results with committed baselines without treating hardware-dependent deltas as automatic failures.
+- [x] Add malformed-input stress cases and permanent regressions.
+- [x] Confirm no critical parser crashes in recorded cases.
 
 ### Phase 6 acceptance criteria
 
-- [ ] Percentile measurements are available for fresh and incremental parsing.
-- [ ] Incremental correctness passes.
-- [ ] Performance regressions are investigated and reported.
-- [ ] No known correctness regression remains untracked.
+- [x] Percentile measurements are available for fresh and incremental parsing.
+- [x] Incremental correctness passes.
+- [x] Performance regressions are investigated and reported.
+- [x] No known correctness regression remains untracked.
 
 ## Phase 7 — Mini-notation release readiness
 
@@ -295,6 +295,8 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-12-02 — Phase 4 — incremental catalog: added `test/fixtures/mini-notation.strdl` and eight sequences to `test/fixtures/incremental_sequences.json` covering mini step-token replacement, unmatched and restored nested delimiters, operator amount edits, nested-group edits, surrounding JavaScript edits, malformed intermediate operator states, substitution-free template edits, and substitution renames inside interpolated templates. `make test-incremental` compared incremental and fresh trees at every step: 29/29 sequences, 39 steps, 7 malformed intermediate steps, 29/29 final sources clean and equivalent. Phase 4 items 163 and 164 and all four Phase 4 acceptance criteria are now satisfied. No grammar change was needed.
 - 2026-12-02 — Phase 2/3 correction — restore reachable syntax nodes: discovered that `mini_euclidean`, `mini_tail`, and `mini_range` were defined in `grammar/mini_notation.js` but unreachable from `_mini_slice` after commit `e996b52`, so no parse tree contained them and `src/node-types.json` omitted them. Restored them to `_mini_slice`, restored `(`/`)`/`:` exclusions in `STEP_CHARACTER` and `NON_DOT_STEP_CHARACTER`, and replaced the two-feet range representation with a dedicated `RANGE_OPERATOR` (`..`) token. `make generate` succeeded; 20 corpus cases across 8 files were regenerated from the current parser (including `MISSING` and `ERROR` nodes via a rebuilt Node addon). `make test` passed 248/248; `make test-incremental` 29/29; `make test-recovery`, `make test-query`, `make check-format`, and `make check-static` passed. The restored trees match the pre-regression corpus shapes.
 - 2026-12-02 — Phase 5 — queries and tooling: under the approved hybrid capture policy, added seven dedicated captures to `queries/highlights.scm` (`@mini.slow_sequence`, `@mini.polymeter`, `@mini.euclidean`, `@mini.choice`, `@mini.stack`, `@mini.tail`, `@mini.range`) and extended `@number` to `mini_number`; generic token captures continue to cover mini operators and delimiters. Added eight `test/query/mini_notation_*.scm` probes using the public `body`, `element`, `operand`, `pulse`, `step`, and `amount` fields, registered them in `Makefile`, and added the mini fixture to `FIXTURES`. Updated `docs/highlight-captures.md` (23 named captures), `docs/queries.md`, and the roadmap. `make test-query` verified 13 slow sequences, 1 polymeter, 3 Euclidean rhythms, 36 tails, 1 range, 1 choice, 13 stacks, and 8 mini numbers; compilation, determinism (1499 captures across 1499 ranges), registration, and negative controls passed. `queries/injections.scm` remains absent under decision 7. All Phase 5 items and acceptance criteria are satisfied.
+- 2026-12-02 — Phase 6 — mini benchmark fixtures: extended `scripts/generate_benchmark_fixtures.py` with a deterministic `mini` kind and added six fixture variants (short, long, operator-dense, deeply nested, malformed, multi-pattern) plus the committed mini composition as `representative-mini`. `python3 scripts/generate_benchmark_fixtures.py --update-manifest` regenerated 12 fixtures; `make check-benchmark-fixtures` passed with all hashes and regeneration checks. Clean variants parsed without `ERROR`/`MISSING` nodes and `mini-malformed` parsed with `ERROR` nodes, matching manifest `expected_clean` values. All 12 fixtures parsed without crashes (nonzero exits occur only for the two intentionally malformed stress fixtures).
+- 2026-12-02 — Phase 6 — baseline and budget refresh: the previous baseline was structurally invalid because the incremental catalog had grown to 29 sequences and referenced `representative-mini`. Under the approved full-refresh decision, ran three complete default-configuration sessions (15 iterations, 2 warmups) and rebuilt `benchmarks/results/baseline.json`, `benchmarks/results/baseline-sources/`, and `benchmarks/results/budgets.json`. New baseline covers 12 fixtures, 29 sequences, and 39 edit steps at commit `4d3a3af` on Node `v26.14.0`; budgets cover 3 sessions and 82 cases. `make check-benchmark-baseline`, `make reproduce-benchmark-baseline`, and `make check-benchmark-budgets` passed. `make performance-report` compared a further session: 287 metrics, 31 above-envelope warnings, 0 non-comparable sessions. Since baseline and current tree are the same commit, the deltas are run-to-run variance under normal desktop load rather than code regressions; all warnings are informational and non-gating. Updated `docs/benchmarking.md` fixture inventory, stream counts, baseline provenance, and verification bullets. All Phase 6 items and acceptance criteria are satisfied.
 
 ## Historical anchor compatibility
 

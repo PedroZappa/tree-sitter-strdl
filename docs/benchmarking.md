@@ -68,15 +68,22 @@ git rev-parse --short HEAD
 
 ## Fixture inventory
 
-| ID                     | Role                               | Path                                                                              | Parameters           | Expected parse         |
-| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------- | -------------------- | ---------------------- |
-| `representative-main`  | Representative Strudel composition | [`test/fixtures/test.strdl`](../test/fixtures/test.strdl)                         | committed source     | clean                  |
-| `representative-local` | Representative Strudel composition | [`test/fixtures/test-local.strdl`](../test/fixtures/test-local.strdl)             | committed source     | clean                  |
-| `synthetic-large`      | Synthetic large document           | [`synthetic-large.strdl`](../benchmarks/fixtures/generated/synthetic-large.strdl) | 2,000 declarations   | clean                  |
-| `deeply-nested`        | Deeply nested expression           | [`deeply-nested.strdl`](../benchmarks/fixtures/generated/deeply-nested.strdl)     | call depth 512       | clean                  |
-| `pathological`         | Pathological stress input          | [`pathological.strdl`](../benchmarks/fixtures/generated/pathological.strdl)       | 300 malformed blocks | `ERROR` nodes expected |
+| ID                     | Role                               | Path                                                                                      | Parameters           | Expected parse         |
+| ---------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------- | -------------------- | ---------------------- |
+| `representative-main`  | Representative Strudel composition | [`test/fixtures/test.strdl`](../test/fixtures/test.strdl)                                 | committed source     | clean                  |
+| `representative-local` | Representative Strudel composition | [`test/fixtures/test-local.strdl`](../test/fixtures/test-local.strdl)                     | committed source     | clean                  |
+| `synthetic-large`      | Synthetic large document           | [`synthetic-large.strdl`](../benchmarks/fixtures/generated/synthetic-large.strdl)         | 2,000 declarations   | clean                  |
+| `deeply-nested`        | Deeply nested expression           | [`deeply-nested.strdl`](../benchmarks/fixtures/generated/deeply-nested.strdl)             | call depth 512       | clean                  |
+| `pathological`         | Pathological stress input          | [`pathological.strdl`](../benchmarks/fixtures/generated/pathological.strdl)               | 300 malformed blocks | `ERROR` nodes expected |
+| `representative-mini`  | Representative mini composition    | [`mini-notation.strdl`](../test/fixtures/mini-notation.strdl)                             | committed source     | clean                  |
+| `mini-short`           | Short mini pattern                 | [`mini-short.strdl`](../benchmarks/fixtures/generated/mini-short.strdl)                   | single pattern       | clean                  |
+| `mini-long`            | Long mini sequence                 | [`mini-long.strdl`](../benchmarks/fixtures/generated/mini-long.strdl)                     | 400 steps            | clean                  |
+| `mini-operator-dense`  | Operator-dense mini sequence       | [`mini-operator-dense.strdl`](../benchmarks/fixtures/generated/mini-operator-dense.strdl) | 150 terms            | clean                  |
+| `mini-deeply-nested`   | Deeply nested mini subsequences    | [`mini-deeply-nested.strdl`](../benchmarks/fixtures/generated/mini-deeply-nested.strdl)   | nesting depth 64     | clean                  |
+| `mini-malformed`       | Malformed mini stress input        | [`mini-malformed.strdl`](../benchmarks/fixtures/generated/mini-malformed.strdl)           | 200 malformed blocks | `ERROR` nodes expected |
+| `mini-multi-pattern`   | Many independent mini patterns     | [`mini-multi-pattern.strdl`](../benchmarks/fixtures/generated/mini-multi-pattern.strdl)   | 300 declarations     | clean                  |
 
-The two representative compositions are reused rather than duplicated. The manifest records their byte sizes and SHA-256 hashes so changes to those fixtures are explicit.
+The three representative compositions are reused rather than duplicated. The manifest records their byte sizes and SHA-256 hashes so changes to those fixtures are explicit.
 
 ## Reproduction
 
@@ -101,7 +108,7 @@ make bench-fresh BENCH_FIXTURE=synthetic-large BENCH_OUTPUT=benchmarks/results/f
 
 ## Incremental parsing latency
 
-`make bench-incremental` measures incremental update latency through the Node.js binding. It reads the 21 edit sequences in [incremental_sequences.json](../test/fixtures/incremental_sequences.json), validates their fixtures against the benchmark manifest, and replays each sequence with two unmeasured warmup replays and 15 measured replays by default. Each timed step includes `tree.edit` and the subsequent `Parser.parse(updated, tree)` call. The initial fresh parse and the fresh comparison parse after each step are deliberately outside the measured interval.
+`make bench-incremental` measures incremental update latency through the Node.js binding. It reads the 29 edit sequences in [incremental_sequences.json](../test/fixtures/incremental_sequences.json), validates their fixtures against the benchmark manifest, and replays each sequence with two unmeasured warmup replays and 15 measured replays by default. Each timed step includes `tree.edit` and the subsequent `Parser.parse(updated, tree)` call. The initial fresh parse and the fresh comparison parse after each step are deliberately outside the measured interval.
 
 The harness compares every incremental tree with a fresh parse of the same intermediate source. A mismatch, an edit that cannot be applied, or a final tree whose `hasError` disagrees with the manifest fails the run. Results report min, mean, P50, P95, P99, and max in milliseconds both per edit step and per replay total.
 
@@ -171,7 +178,7 @@ The following values were recorded from one default run with 15 measured samples
 
 ## Baseline results
 
-The committed baseline is [baseline.json](../benchmarks/results/baseline.json). It stores one coherent measurement session from 2026-11-26 at repository commit `aae76dc`: 15 measured samples and 2 warmup samples per case, covering all five fixtures, all 21 incremental sequences, 29 edit steps, and fresh/incremental parse-tree memory. The raw latency sample arrays and full memory result objects are included so later comparisons can recompute statistics. Source report names and timestamps are provenance labels; the committed baseline is self-contained and contains no machine-specific paths. The exact source reports are committed under [`benchmarks/results/baseline-sources/`](../benchmarks/results/baseline-sources/) so the artifact can be reproduced from a clean checkout.
+The committed baseline is [baseline.json](../benchmarks/results/baseline.json). It stores one coherent measurement session from 2026-12-02 at repository commit `4d3a3af`: 15 measured samples and 2 warmup samples per case, covering all 12 fixtures, all 29 incremental sequences, 39 edit steps, and fresh/incremental parse-tree memory. The baseline was deliberately refreshed after the mini-notation fixture and incremental-catalog expansion made the previous baseline structurally invalid; Node.js was `v26.14.0` in this session. The raw latency sample arrays and full memory result objects are included so later comparisons can recompute statistics. Source report names and timestamps are provenance labels; the committed baseline is self-contained and contains no machine-specific paths. The exact source reports are committed under [`benchmarks/results/baseline-sources/`](../benchmarks/results/baseline-sources/) so the artifact can be reproduced from a clean checkout.
 
 The artifact is version 1 and records `kind: baseline`, repository commit, purpose, environment, environment-record reference, configuration, source metadata, and results for fresh latency, incremental replay latency, and memory. `scripts/baseline_results.js build` derives it from three complete JSON reports; `scripts/baseline_results.js check` validates the version, schema, coverage against the committed manifest and edit catalog, sample/statistic agreement, source environment agreement, and memory invariants. `scripts/baseline_results.js reproduce` rebuilds from the committed source reports and requires exact structural equality with the committed baseline, using the baseline's recorded commit and generation timestamp.
 
@@ -315,7 +322,9 @@ make performance-report PERF_REPORT_FORMAT=terminal PERF_REPORT_JSON_OUTPUT=/tmp
 - The pathological fixture is 7,447 bytes, contains exactly 300 malformed blocks, exits nonzero, and produces an `ERROR` root under CLI 0.27.2, as intended for stress testing. Error-node counts vary with the traversal API and are not part of the fixture contract.
 - A temporary manifest negative control that changed the pathological block count to 299 failed with exit 1 because the committed fixture no longer regenerated from the manifest parameters.
 - A negative control appended a newline to `deeply-nested.strdl`; the checker failed with exit 1 on size, SHA-256, and regeneration mismatch, then passed after restoration.
-- The committed set contains five fixtures and 107,480 bytes in total.
+- The committed set contains 12 fixtures (9 generated, 3 representative) and 126,164 bytes in total; `make check-benchmark-fixtures` verifies all hashes and exact regeneration.
+- Phase 6 added six mini fixture variants generated from manifest parameters. `tree-sitter parse` reported no `ERROR`/`MISSING` nodes in the clean variants and `ERROR` nodes in `mini-malformed`, matching each manifest `expected_clean` value. `make performance-report` produced an informational comparison: 287 metrics, 31 above-envelope warnings, 0 non-comparable sessions. Warnings remain non-gating hardware-variance candidates, not confirmed regressions.
+- The baseline and observed-envelope budgets were rebuilt on 2026-12-02 from three complete default-configuration sessions after the fixture and catalog expansion: `make check-benchmark-baseline`, `make reproduce-benchmark-baseline`, and `make check-benchmark-budgets` all passed.
 - `make bench-fresh` with 15 measured and 2 warmup parses ran on Node v26.13.1, tree-sitter runtime 0.25.1, linux/x64 with 24 logical CPUs. P50/P95/P99 in milliseconds were: representative-main 0.492108/0.534366/0.549940, representative-local 0.017792/0.026397/0.039735, synthetic-large 10.310601/10.421912/10.427943, deeply-nested 0.372424/0.406146/0.415580, and pathological 1.995324/2.033064/2.034242.
 - A temporary manifest negative control that changed `synthetic-large` SHA-256 failed with exit 1 before timing any fixture.
 - A temporary manifest negative control that marked the pathological fixture `expected_clean: true` failed with exit 1 because its parse still contained an `ERROR` node.

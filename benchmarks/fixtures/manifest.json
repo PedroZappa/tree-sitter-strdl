@@ -60,6 +60,99 @@
       },
       "bytes": 7447,
       "sha256": "869c9ed0b4d22e5596f9cefe1e1a8839343996c60bb7422782ba7edd73a7a247"
+    },
+    {
+      "id": "representative-mini",
+      "kind": "representative",
+      "role": "representative-mini-composition",
+      "description": "Committed mini-notation composition used by query and incremental harnesses.",
+      "path": "test/fixtures/mini-notation.strdl",
+      "expected_clean": true,
+      "bytes": 279,
+      "sha256": "a334eb3a1cde86ef53a9910e30b647790b8a82310f18af997fa1d1631d530d35"
+    },
+    {
+      "id": "mini-short",
+      "kind": "mini",
+      "role": "mini-short-document",
+      "description": "Short recognized mini pattern.",
+      "path": "benchmarks/fixtures/generated/mini-short.strdl",
+      "expected_clean": true,
+      "params": {
+        "variant": "short"
+      },
+      "bytes": 104,
+      "sha256": "870bd372002d69818f1671146f75f9fbbe7697af773ec541aff7b08f958e0f51"
+    },
+    {
+      "id": "mini-long",
+      "kind": "mini",
+      "role": "mini-long-document",
+      "description": "Long flat mini sequence.",
+      "path": "benchmarks/fixtures/generated/mini-long.strdl",
+      "expected_clean": true,
+      "params": {
+        "variant": "long",
+        "steps": 400
+      },
+      "bytes": 1296,
+      "sha256": "4f77eaad135f89317bd58e82dc65701a5b3d2469a2524a4d9527c17e51490855"
+    },
+    {
+      "id": "mini-operator-dense",
+      "kind": "mini",
+      "role": "mini-operator-dense-document",
+      "description": "Mini sequence dense with chained postfix operators.",
+      "path": "benchmarks/fixtures/generated/mini-operator-dense.strdl",
+      "expected_clean": true,
+      "params": {
+        "variant": "operator-dense",
+        "terms": 150
+      },
+      "bytes": 1466,
+      "sha256": "78854076d709b93b8943d4e19d199671863364147b3b06b30d83c56fef37b9a3"
+    },
+    {
+      "id": "mini-deeply-nested",
+      "kind": "mini",
+      "role": "mini-deeply-nested-document",
+      "description": "Deeply nested mini subsequences.",
+      "path": "benchmarks/fixtures/generated/mini-deeply-nested.strdl",
+      "expected_clean": true,
+      "params": {
+        "variant": "deeply-nested",
+        "depth": 64
+      },
+      "bytes": 245,
+      "sha256": "086949fde64eb57a2bfda3f5c397e6efb00f987017d03fa7827af2846b66bd93"
+    },
+    {
+      "id": "mini-malformed",
+      "kind": "mini",
+      "role": "mini-malformed-document",
+      "description": "Deterministic malformed mini patterns exercising error recovery.",
+      "path": "benchmarks/fixtures/generated/mini-malformed.strdl",
+      "expected_clean": false,
+      "params": {
+        "variant": "malformed",
+        "blocks": 200
+      },
+      "bytes": 2301,
+      "sha256": "9271f88cd65dee836ee5a6c5d573746c22e43762d7b971ca612fe418e60fe310"
+    },
+    {
+      "id": "mini-multi-pattern",
+      "kind": "mini",
+      "role": "mini-multi-pattern-document",
+      "description": "Document with many independent mini patterns.",
+      "path": "benchmarks/fixtures/generated/mini-multi-pattern.strdl",
+      "expected_clean": true,
+      "params": {
+        "variant": "multi-pattern",
+        "declarations": 300
+      },
+      "bytes": 13009,
+      "sha256": "5ae3b093ec091ca195f0ed784e3246f397781774aaf01ccc0de995663cc63b86"
     }
   ]
 }

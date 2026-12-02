@@ -20,7 +20,13 @@ from terminal_report import print_terminal_status
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "benchmarks/fixtures/manifest.json"
-KINDS = {"representative", "synthetic-large", "deeply-nested", "pathological"}
+KINDS = {
+    "representative",
+    "synthetic-large",
+    "deeply-nested",
+    "pathological",
+    "mini",
+}
 
 
 class Checker:
@@ -119,10 +125,56 @@ def render_pathological(fixture_id: str, seed: str, params: dict[str, Any]) -> s
     return "\n".join(lines) + "\n"
 
 
+def render_mini(fixture_id: str, seed: str, params: dict[str, Any]) -> str:
+    variant = params.get("variant")
+    lines = header(fixture_id, seed)
+    lines.append(f"// variant: {variant}")
+    if variant == "short":
+        lines.append('s("bd sd")')
+    elif variant == "long":
+        steps = params.get("steps")
+        if not isinstance(steps, int) or steps <= 0:
+            raise ValueError(f"{fixture_id}: steps must be a positive integer")
+        pattern = " ".join("bd" if index % 2 == 0 else "hh" for index in range(steps))
+        lines.append(f's("{pattern}")')
+    elif variant == "operator-dense":
+        terms = params.get("terms")
+        if not isinstance(terms, int) or terms <= 0:
+            raise ValueError(f"{fixture_id}: terms must be a positive integer")
+        pattern = " ".join(
+            f"bd*{index % 8 + 1}/{index % 5 + 1}@{index % 4 + 1}" for index in range(terms)
+        )
+        lines.append(f's("{pattern}")')
+    elif variant == "deeply-nested":
+        depth = params.get("depth")
+        if not isinstance(depth, int) or depth <= 0:
+            raise ValueError(f"{fixture_id}: depth must be a positive integer")
+        pattern = "bd"
+        for _ in range(depth):
+            pattern = f"[{pattern}]"
+        lines.append(f's("{pattern}")')
+    elif variant == "malformed":
+        blocks = params.get("blocks")
+        if not isinstance(blocks, int) or blocks <= 0:
+            raise ValueError(f"{fixture_id}: blocks must be a positive integer")
+        for index in range(blocks):
+            lines.append(f's("bd [{index % 10}")')
+    elif variant == "multi-pattern":
+        declarations = params.get("declarations")
+        if not isinstance(declarations, int) or declarations <= 0:
+            raise ValueError(f"{fixture_id}: declarations must be a positive integer")
+        for index in range(declarations):
+            lines.append(f'const p_{index:04d} = s("bd sd, hh hh").gain(0.{index % 10})')
+    else:
+        raise ValueError(f"{fixture_id}: unknown mini variant {variant!r}")
+    return "\n".join(lines) + "\n"
+
+
 RENDERERS = {
     "synthetic-large": render_large,
     "deeply-nested": render_deep,
     "pathological": render_pathological,
+    "mini": render_mini,
 }
 
 

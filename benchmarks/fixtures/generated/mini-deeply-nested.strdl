@@ -1,0 +1,4 @@
+// generated benchmark fixture: mini-deeply-nested
+// seed: strdl-bench-2026-11-26
+// variant: deeply-nested
+s("[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[bd]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]")
