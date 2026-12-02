@@ -4,7 +4,7 @@ This document records the current grammar architecture introduced by the Phase 3
 
 ## Scope
 
-The grammar parses the JavaScript subset used by Strudel compositions. It deliberately does not parse mini-notation: `s("bd sd")` is a `call_expression` with one opaque `string` argument. Runtime evaluation, symbol resolution, and Strudel-specific interpretation belong downstream.
+The grammar parses the JavaScript subset used by Strudel compositions and recognizes mini-notation inside double-quoted strings and untagged template literals. `s("bd sd")` is a `call_expression` whose `string` argument carries a `pattern: (mini_pattern)` field. Runtime evaluation, symbol resolution, and Strudel-specific interpretation belong downstream. See [mini-notation](mini-notation.md) for the public node contract.
 
 The refactor replaces the Phase 2 wrapper-heavy hierarchy with composable, JavaScript-like expression and statement rules. This is a deliberate public CST API change.
 
@@ -109,7 +109,7 @@ Query those values as quoted token patterns, for example `(variable_declaration 
 
 Field names are contextual rather than global. `value` can be an initializer, return operand, export expression, object property value, or spread operand depending on its node; `expression` can be an expression inside parentheses, a computed key, or a template substitution; `left` and `right` describe both binary operands and default-parameter patterns. Match the node type and field together, and avoid treating a field name alone as a semantic role.
 
-The following query uses fields to target the opaque string argument of a direct call without depending on the callee name:
+The following query uses fields to target the string argument of a direct call without depending on the callee name:
 
 ```scheme
 (call_expression
@@ -123,16 +123,16 @@ The complete inventory is above. The entries below explain the nodes downstream 
 
 #### Root, statements, and declarations
 
-| Node type                             | Example                                    | Role                                                                                                                                                    |
-| ------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `source_file`                         | An entire `.strdl` file                    | Root node. Its named children are statements and comments. Empty files are valid.                                                                       |
-| `expression_statement`                | `s("bd sd");`                              | Wraps an expression used as a statement. The optional semicolon is an anonymous token.                                                                  |
-| `variable_declaration`                | `const pattern = s("bd sd");`              | Declares one or more bindings. The `kind` field is the `var`, `let`, or `const` token and `declarator` repeats.                                         |
-| `variable_declarator`                 | `pattern = s("bd sd")`                     | One binding. `name` is an `identifier` or `array_pattern`; `value` is the optional initializer. Mini-notation appears here as an opaque `string` value. |
-| `function_declaration`                | `function kick(n) { return n; }`           | Named function with `name`, `parameters` (`formal_parameters`), and `body` (`block`) fields.                                                            |
-| `array_pattern`, `assignment_pattern` | `[a, b]`, `function f(p = s("bd")) {}`     | Array destructuring in declarations or parameters, and default parameter values. Object destructuring is not implemented.                               |
-| `import_declaration`, `named_imports` | `import { note as n } from "strudel";`     | Named imports only. `specifiers` is `named_imports` and `source` is a `string`; each `import_specifier` has `name` and optional `alias`.                |
-| `export_declaration`                  | `export const p = 1;`, `export default p;` | Exports a declaration through `declaration` or an expression through `value`. Exactly one of those fields is present for supported syntax.              |
+| Node type                             | Example                                    | Role                                                                                                                                                             |
+| ------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source_file`                         | An entire `.strdl` file                    | Root node. Its named children are statements and comments. Empty files are valid.                                                                                |
+| `expression_statement`                | `s("bd sd");`                              | Wraps an expression used as a statement. The optional semicolon is an anonymous token.                                                                           |
+| `variable_declaration`                | `const pattern = s("bd sd");`              | Declares one or more bindings. The `kind` field is the `var`, `let`, or `const` token and `declarator` repeats.                                                  |
+| `variable_declarator`                 | `pattern = s("bd sd")`                     | One binding. `name` is an `identifier` or `array_pattern`; `value` is the optional initializer. Mini-notation appears here as a `string` with a `pattern` field. |
+| `function_declaration`                | `function kick(n) { return n; }`           | Named function with `name`, `parameters` (`formal_parameters`), and `body` (`block`) fields.                                                                     |
+| `array_pattern`, `assignment_pattern` | `[a, b]`, `function f(p = s("bd")) {}`     | Array destructuring in declarations or parameters, and default parameter values. Object destructuring is not implemented.                                        |
+| `import_declaration`, `named_imports` | `import { note as n } from "strudel";`     | Named imports only. `specifiers` is `named_imports` and `source` is a `string`; each `import_specifier` has `name` and optional `alias`.                         |
+| `export_declaration`                  | `export const p = 1;`, `export default p;` | Exports a declaration through `declaration` or an expression through `value`. Exactly one of those fields is present for supported syntax.                       |
 
 #### Calls, access, and operators
 
@@ -153,12 +153,12 @@ The complete inventory is above. The entries below explain the nodes downstream 
 
 | Node type                                  | Example                            | Role                                                                                                                                                                                                                                                |
 | ------------------------------------------ | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `identifier`, `number`, `string`           | `pattern`, `42`, `"bd sd"`         | Leaf value nodes. `string` accepts single or double quotes and keeps mini-notation opaque; its content is never re-parsed as mini-notation.                                                                                                         |
+| `identifier`, `number`, `string`           | `pattern`, `42`, `"bd sd"`         | Leaf value nodes. `string` accepts single or double quotes; double-quoted strings expose a `pattern: (mini_pattern)` field, while single-quoted strings remain opaque.                                                                              |
 | `array`                                    | `[1, note("c3")]`                  | Array literal with repeated `element` fields.                                                                                                                                                                                                       |
 | `object`, `pair`, `computed_property_name` | `{ kick: s("bd"), [key]: 1 }`      | The `object` node contains `pair` and `spread_element` children. A `pair` has `key` and `value`; a computed key wraps its `expression`.                                                                                                             |
 | `spread_element`                           | `{ ...rest }`                      | An object-literal spread with a `value` field. Spread is supported in object literals, not array literals or call argument lists.                                                                                                                   |
 | `parenthesized_expression`                 | `(a + b) * 2`                      | Preserves explicit grouping as an `expression` field instead of flattening it into the surrounding operator tree.                                                                                                                                   |
-| `template_string`, `template_substitution` | `` `c${octave}` ``                 | A template literal with only its `${...}` substitutions exposed as `template_substitution` nodes. Each substitution has an `expression` field; literal template text is opaque.                                                                     |
+| `template_string`, `template_substitution` | `` `c${octave}` ``                 | An untagged template literal. Substitution-free templates expose `pattern: (mini_pattern)`; templates with `${...}` expose `template_chars` chunks and `template_substitution` fields, with no mini structure across substitution boundaries.       |
 | `comment`                                  | `// loop`, `-- loop`, `/* loop */` | Named node emitted because comments are extras. Comments may appear between any tokens and do not change expression structure. Tidal-style `--` is accepted as an editor compatibility extension; Strudel's runtime documents `//` and `/* ... */`. |
 
 Some names overlap by design. `object` is the object-literal node, while `object` is also the receiver field on `member_expression` and `subscript_expression`. `arguments` is both the parenthesized argument-list node and the `call_expression.arguments` field. Query with the node type and field name together to avoid conflating them.
@@ -179,17 +179,17 @@ call_expression
 
 ### API changes from the Phase 2 baseline
 
-| Phase 2                                            | Phase 3                                                               | Reason                                                               |
-| -------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `expression` wrapper                               | Removed; expression nodes are direct children                         | The wrapper obscured call, member, and operator structure.           |
-| `assignment`                                       | `labeled_statement` for `label:`; `assignment_expression` for `x = y` | The two forms have different syntax and behavior.                    |
-| `lexical_declaration`                              | Folded into `variable_declaration` with a `kind` field                | `var`, `let`, and `const` share one declaration structure.           |
-| `additive_expression`, `multiplicative_expression` | `binary_expression` with an `operator` field                          | one node type supports all binary operators and precedence levels.   |
-| `function_call`                                    | `call_expression` with `function` and `arguments` fields              | Aligns with standard JavaScript grammar conventions.                 |
-| `chained_method`, `method_call`                    | Nested `call_expression` and `member_expression`                      | Chains now expose receiver and callee relationships explicitly.      |
-| `arrow_function.parameter`                         | `arrow_function.parameters`                                           | Supports zero, one, multiple, and destructured parameters.           |
-| No parenthesized node                              | `parenthesized_expression`                                            | Preserves grouping explicitly.                                       |
-| Opaque backtick strings                            | `template_string` with `template_substitution`                        | Exposes interpolation expressions while leaving literal text opaque. |
+| Phase 2                                            | Phase 3                                                               | Reason                                                                                                                   |
+| -------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `expression` wrapper                               | Removed; expression nodes are direct children                         | The wrapper obscured call, member, and operator structure.                                                               |
+| `assignment`                                       | `labeled_statement` for `label:`; `assignment_expression` for `x = y` | The two forms have different syntax and behavior.                                                                        |
+| `lexical_declaration`                              | Folded into `variable_declaration` with a `kind` field                | `var`, `let`, and `const` share one declaration structure.                                                               |
+| `additive_expression`, `multiplicative_expression` | `binary_expression` with an `operator` field                          | one node type supports all binary operators and precedence levels.                                                       |
+| `function_call`                                    | `call_expression` with `function` and `arguments` fields              | Aligns with standard JavaScript grammar conventions.                                                                     |
+| `chained_method`, `method_call`                    | Nested `call_expression` and `member_expression`                      | Chains now expose receiver and callee relationships explicitly.                                                          |
+| `arrow_function.parameter`                         | `arrow_function.parameters`                                           | Supports zero, one, multiple, and destructured parameters.                                                               |
+| No parenthesized node                              | `parenthesized_expression`                                            | Preserves grouping explicitly.                                                                                           |
+| Interpolated backtick strings                      | `template_string` with `template_substitution`                        | Exposes interpolation expressions and static `template_chars` chunks; no mini structure crosses substitution boundaries. |
 
 Consumers should treat this as a breaking CST API change and update queries or normalization logic accordingly.
 
@@ -206,7 +206,7 @@ Consumers should treat this as a breaking CST API change and update queries or n
 
 The hidden `_expression` rule is the union of assignment, conditional, binary, unary, `await`, `new`, arrow, tagged template, call, member, subscript, and primary expressions. Left-recursive call/member/tagged-template forms are resolved by named precedence levels.
 
-Primary expressions are `identifier`, `string`, `number`, `template_string`, `object`, `array`, and `parenthesized_expression`. Mini-notation remains ordinary `string` content; template and tagged-template bodies remain opaque except for `${...}` interpolation expressions.
+Primary expressions are `identifier`, `string`, `number`, `template_string`, `object`, `array`, and `parenthesized_expression`. Mini-notation is recognized in double-quoted strings and untagged templates; single-quoted strings and tagged-template bodies remain opaque except for `${...}` interpolation expressions.
 
 Binding patterns are `identifier` and `array_pattern`. Formal parameters additionally accept `assignment_pattern` for defaults. Object destructuring is not yet implemented.
 
@@ -285,7 +285,7 @@ Two invariants guide grammar changes:
 1. Valid source keeps its exact tree. Recovery improvements never justify weakening valid-code correctness.
 2. Errors stay local where the generated parser permits. Named wrapper nodes (`arguments`, `call_expression`, `member_expression`, `array`, `object`, `block`) keep a recognizable parent around a missing child, and the precedence and GLR decisions above are not introduced solely for recovery.
 
-Template literals expose only `${...}` substitutions as expression children; all other backtick content is opaque literal text. Tagged templates expose a `tag` expression and an opaque `template_string`. This limits how far an unfinished template can disrupt the surrounding tree.
+Substitution-free untagged templates expose a `pattern: (mini_pattern)` field; interpolated untagged templates expose `${...}` substitutions and static `template_chars` chunks without inventing mini structure across boundaries. Tagged templates expose a `tag` expression and an opaque `template_string`. This limits how far an unfinished template can disrupt the surrounding tree.
 
 ### Terminology
 

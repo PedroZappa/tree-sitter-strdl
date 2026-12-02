@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-02
+
+### Added
+
+- Mini-notation is now parsed structurally inside double-quoted strings and untagged template literals. Steps, rests, subsequences, slow sequences, polymeters, stacks, choices, feet, postfix operators, Euclidean rhythms, tail/list, and range syntax have explicit `mini_*` nodes and documented fields.
+- Substitution-free untagged templates are fully parsed as mini patterns. Templates containing `${...}` expose static `template_chars` chunks and `template_substitution` fields without inventing mini structure across substitution boundaries. Raw JavaScript escapes are preserved without decoding.
+- Official highlight queries gained seven `@mini.*` captures plus `@number` for numeric mini operands. Field-based probe queries validate the public node and field contract.
+- Added mixed JavaScript/mini integration and malformed-input recovery corpus cases, mini-focused incremental edit sequences, and six deterministic mini benchmark fixtures with refreshed performance baselines and budgets.
+
+### Changed
+
+- Recognized literals expose their mini structure through a single `pattern: (mini_pattern)` field, replacing the earlier flat template element list. This is a public syntax-tree API change documented in `docs/mini-notation.md`.
+- Removed the stale `*.wasm` entry from published package files to match the documented package contract and the tarball-install check.
+
+### Fixed
+
+- Restored `mini_euclidean`, `mini_tail`, and `mini_range` to the reachable grammar. They had become unreachable after an earlier refactor, so `(p,s,r?)`, `:`, and `..` were parsed as ordinary steps instead of dedicated nodes.
+- Restored `(`/`)`/`:` step-character exclusions and a dedicated `..` range token so Euclidean, tail, and range forms parse correctly while feet separators remain stable.
+
 ## [2.0.3] - 2026-11-28
 
 ### Added

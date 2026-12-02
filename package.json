@@ -1,7 +1,7 @@
 {
   "name": "tree-sitter-strudel",
   "type": "commonjs",
-  "version": "2.0.3",
+  "version": "2.1.0",
   "description": "Parser for Strudel, a Tidal Cycles based live coding tool",
   "repository": "https://github.com/PedroZappa/tree-sitter-strdl",
   "license": "AGPL-3.0-only",
@@ -29,8 +29,7 @@
     "src/node-types.json",
     "src/parser.c",
     "src/scanner.c",
-    "src/tree_sitter/",
-    "*.wasm"
+    "src/tree_sitter/"
   ],
   "dependencies": {
     "node-addon-api": "^8.3.1",
