@@ -28,6 +28,7 @@ REQUIRED_FILES = {
     "src/grammar.json",
     "src/node-types.json",
     "src/parser.c",
+    "src/scanner.c",
     "src/tree_sitter/alloc.h",
     "src/tree_sitter/array.h",
     "src/tree_sitter/parser.h",
@@ -53,6 +54,7 @@ EXPLICIT_SRC_FILES = (
     "src/grammar.json",
     "src/node-types.json",
     "src/parser.c",
+    "src/scanner.c",
     "src/tree_sitter/",
 )
 
@@ -97,8 +99,10 @@ def run_pack(npm: str) -> list[dict[str, Any]]:
         detail = result.stderr.strip() or result.stdout.strip() or "no output"
         raise RuntimeError(f"npm pack failed with exit {result.returncode}: {detail}")
     data = json.loads(result.stdout)
+    if isinstance(data, dict):
+        data = list(data.values())
     if not isinstance(data, list):
-        raise TypeError("npm pack output must be a JSON array")
+        raise TypeError("npm pack output must be a JSON array or object")
     return data
 
 

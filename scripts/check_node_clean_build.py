@@ -117,6 +117,21 @@ def npm_env() -> dict[str, str]:
     env["npm_config_offline"] = "true"
     env["npm_config_audit"] = "false"
     env["npm_config_fund"] = "false"
+    cc = env.get("CC", "")
+    cxx = env.get("CXX", "")
+    if "clang" in cc or "clang" in cxx:
+        # GCC-built Node injects GCC-only flags (such as -flto=4) via common.gypi.
+        probe = subprocess.run(
+            ["node", "-p", "process.config.variables.clang"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if probe.returncode == 0 and probe.stdout.strip() == "0":
+            if "clang" in cc:
+                env.pop("CC", None)
+            if "clang" in cxx:
+                env.pop("CXX", None)
     return env
 
 

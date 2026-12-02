@@ -1,10 +1,10 @@
 {
   "version": 1,
   "kind": "budgets",
-  "generatedAt": "2026-11-26T09:34:51.287Z",
+  "generatedAt": "2026-12-02T09:28:41.571Z",
   "baseline": {
-    "generatedAt": "2026-11-26T09:20:49.777Z",
-    "repositoryCommit": "aae76dc",
+    "generatedAt": "2026-12-02T09:28:31.556Z",
+    "repositoryCommit": "4af1f5e",
     "config": {
       "manifest": "benchmarks/fixtures/manifest.json",
       "catalog": "test/fixtures/incremental_sequences.json",
@@ -22,7 +22,7 @@
     "arch": "x64",
     "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
     "cpuCount": 24,
-    "totalMemoryBytes": 33437925376,
+    "totalMemoryBytes": 33437945856,
     "gcAvailable": true,
     "nodeFlags": [
       "--expose-gc"
@@ -37,7 +37,7 @@
   },
   "sessions": [
     {
-      "generatedAt": "2026-11-26T09:28:44.875Z",
+      "generatedAt": "2026-12-02T09:28:36.954Z",
       "reports": {
         "fresh": "fresh.json",
         "incremental": "incremental.json",
@@ -50,7 +50,7 @@
         "arch": "x64",
         "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
         "cpuCount": 24,
-        "totalMemoryBytes": 33437925376,
+        "totalMemoryBytes": 33437945856,
         "gcAvailable": true,
         "nodeFlags": [
           "--expose-gc"
@@ -66,7 +66,7 @@
       }
     },
     {
-      "generatedAt": "2026-11-26T09:32:26.662Z",
+      "generatedAt": "2026-12-02T09:28:39.618Z",
       "reports": {
         "fresh": "fresh.json",
         "incremental": "incremental.json",
@@ -79,7 +79,7 @@
         "arch": "x64",
         "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
         "cpuCount": 24,
-        "totalMemoryBytes": 33437925376,
+        "totalMemoryBytes": 33437945856,
         "gcAvailable": true,
         "nodeFlags": [
           "--expose-gc"
@@ -103,30 +103,30 @@
         "id": "representative-main",
         "metrics": {
           "p50Ms": {
-            "budget": 0.332752,
-            "source": "session-2",
+            "budget": 0.345753,
+            "source": "session-1",
             "observations": [
-              0.330858,
-              0.331729,
-              0.332752
+              0.338235,
+              0.345753,
+              0.34067
             ]
           },
           "p95Ms": {
-            "budget": 0.418792,
-            "source": "session-1",
+            "budget": 0.381269,
+            "source": "baseline",
             "observations": [
-              0.367254,
-              0.418792,
-              0.360842
+              0.381269,
+              0.359586,
+              0.351931
             ]
           },
           "p99Ms": {
-            "budget": 0.426161,
-            "source": "session-1",
+            "budget": 0.446548,
+            "source": "baseline",
             "observations": [
-              0.370557,
-              0.426161,
-              0.364394
+              0.446548,
+              0.365987,
+              0.356895
             ]
           }
         }
@@ -137,30 +137,30 @@
         "id": "representative-local",
         "metrics": {
           "p50Ms": {
-            "budget": 0.018077,
-            "source": "session-2",
+            "budget": 0.019457,
+            "source": "baseline",
             "observations": [
-              0.017118,
-              0.017629,
-              0.018077
+              0.019457,
+              0.018605,
+              0.018325
             ]
           },
           "p95Ms": {
-            "budget": 0.026365,
-            "source": "session-1",
+            "budget": 0.154793,
+            "source": "baseline",
             "observations": [
-              0.023658,
-              0.026365,
-              0.024766
+              0.154793,
+              0.0284,
+              0.036024
             ]
           },
           "p99Ms": {
-            "budget": 0.035695,
-            "source": "session-1",
+            "budget": 0.435491,
+            "source": "baseline",
             "observations": [
-              0.032442,
-              0.035695,
-              0.035347
+              0.435491,
+              0.034695,
+              0.042336
             ]
           }
         }
@@ -171,30 +171,30 @@
         "id": "synthetic-large",
         "metrics": {
           "p50Ms": {
-            "budget": 10.363456,
-            "source": "session-1",
+            "budget": 11.12464,
+            "source": "baseline",
             "observations": [
-              10.267465,
-              10.363456,
-              10.354204
+              11.12464,
+              11.053287,
+              11.080186
             ]
           },
           "p95Ms": {
-            "budget": 10.686846,
-            "source": "session-1",
+            "budget": 11.333364,
+            "source": "baseline",
             "observations": [
-              10.630447,
-              10.686846,
-              10.596997
+              11.333364,
+              11.264981,
+              11.296497
             ]
           },
           "p99Ms": {
-            "budget": 11.083304,
+            "budget": 11.478181,
             "source": "baseline",
             "observations": [
-              11.083304,
-              10.85306,
-              10.610213
+              11.478181,
+              11.288593,
+              11.330551
             ]
           }
         }
@@ -205,30 +205,30 @@
         "id": "deeply-nested",
         "metrics": {
           "p50Ms": {
-            "budget": 0.381706,
-            "source": "session-1",
+            "budget": 0.403057,
+            "source": "session-2",
             "observations": [
-              0.376365,
-              0.381706,
-              0.37836
+              0.393011,
+              0.393114,
+              0.403057
             ]
           },
           "p95Ms": {
-            "budget": 0.419567,
-            "source": "session-1",
+            "budget": 0.422028,
+            "source": "session-2",
             "observations": [
-              0.38032,
-              0.419567,
-              0.400434
+              0.396195,
+              0.40948,
+              0.422028
             ]
           },
           "p99Ms": {
-            "budget": 0.480931,
-            "source": "session-1",
+            "budget": 0.423391,
+            "source": "session-2",
             "observations": [
-              0.384343,
-              0.480931,
-              0.405746
+              0.397695,
+              0.417829,
+              0.423391
             ]
           }
         }
@@ -239,30 +239,30 @@
         "id": "pathological",
         "metrics": {
           "p50Ms": {
-            "budget": 2.053733,
-            "source": "session-1",
+            "budget": 30.541052,
+            "source": "baseline",
             "observations": [
-              2.04306,
-              2.053733,
-              1.997038
+              30.541052,
+              30.176301,
+              30.295693
             ]
           },
           "p95Ms": {
-            "budget": 2.20958,
+            "budget": 31.227197,
             "source": "baseline",
             "observations": [
-              2.20958,
-              2.093031,
-              2.061515
+              31.227197,
+              30.687371,
+              30.587016
             ]
           },
           "p99Ms": {
-            "budget": 2.227461,
+            "budget": 31.242308,
             "source": "baseline",
             "observations": [
-              2.227461,
-              2.131059,
-              2.068342
+              31.242308,
+              30.753484,
+              30.604864
             ]
           }
         }
@@ -274,30 +274,30 @@
         "id": "method-chain-insertion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.049781,
-            "source": "session-1",
+            "budget": 0.052496,
+            "source": "baseline",
             "observations": [
-              0.046613,
-              0.049781,
-              0.049186
+              0.052496,
+              0.051434,
+              0.052031
             ]
           },
           "p95Ms": {
-            "budget": 0.067187,
-            "source": "session-1",
+            "budget": 0.061701,
+            "source": "session-2",
             "observations": [
-              0.062177,
-              0.067187,
-              0.063544
+              0.061309,
+              0.061114,
+              0.061701
             ]
           },
           "p99Ms": {
-            "budget": 0.078517,
-            "source": "session-1",
+            "budget": 0.065047,
+            "source": "session-2",
             "observations": [
-              0.062667,
-              0.078517,
-              0.064073
+              0.063459,
+              0.064583,
+              0.065047
             ]
           }
         }
@@ -307,30 +307,30 @@
         "id": "pattern-string-replacement",
         "metrics": {
           "p50Ms": {
-            "budget": 0.105679,
+            "budget": 0.111898,
             "source": "session-2",
             "observations": [
-              0.103072,
-              0.104533,
-              0.105679
+              0.10913,
+              0.108902,
+              0.111898
             ]
           },
           "p95Ms": {
-            "budget": 0.128592,
-            "source": "session-1",
+            "budget": 0.142115,
+            "source": "baseline",
             "observations": [
-              0.112896,
-              0.128592,
-              0.116105
+              0.142115,
+              0.114258,
+              0.130028
             ]
           },
           "p99Ms": {
-            "budget": 0.158334,
-            "source": "session-1",
+            "budget": 0.209076,
+            "source": "baseline",
             "observations": [
-              0.129616,
-              0.158334,
-              0.125166
+              0.209076,
+              0.116669,
+              0.144496
             ]
           }
         }
@@ -340,30 +340,30 @@
         "id": "declaration-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.041844,
+            "budget": 0.041232,
             "source": "session-2",
             "observations": [
-              0.038242,
-              0.037294,
-              0.041844
+              0.039981,
+              0.040529,
+              0.041232
             ]
           },
           "p95Ms": {
-            "budget": 0.064554,
+            "budget": 0.066441,
             "source": "session-2",
             "observations": [
-              0.042495,
-              0.049107,
-              0.064554
+              0.053164,
+              0.051826,
+              0.066441
             ]
           },
           "p99Ms": {
-            "budget": 0.071271,
-            "source": "session-2",
+            "budget": 0.072922,
+            "source": "baseline",
             "observations": [
-              0.046414,
-              0.05182,
-              0.071271
+              0.072922,
+              0.071499,
+              0.071643
             ]
           }
         }
@@ -373,30 +373,30 @@
         "id": "nested-object-edits",
         "metrics": {
           "p50Ms": {
-            "budget": 0.070698,
-            "source": "baseline",
+            "budget": 0.073295,
+            "source": "session-1",
             "observations": [
-              0.070698,
-              0.069601,
-              0.068898
+              0.072162,
+              0.073295,
+              0.072062
             ]
           },
           "p95Ms": {
-            "budget": 0.075344,
-            "source": "session-1",
+            "budget": 0.10478,
+            "source": "baseline",
             "observations": [
-              0.074075,
-              0.075344,
-              0.075307
+              0.10478,
+              0.097884,
+              0.081633
             ]
           },
           "p99Ms": {
-            "budget": 0.084663,
-            "source": "session-1",
+            "budget": 0.171926,
+            "source": "baseline",
             "observations": [
-              0.074101,
-              0.084663,
-              0.07682
+              0.171926,
+              0.100133,
+              0.098487
             ]
           }
         }
@@ -406,30 +406,30 @@
         "id": "malformed-call-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.074382,
-            "source": "session-1",
+            "budget": 0.115571,
+            "source": "baseline",
             "observations": [
-              0.073008,
-              0.074382,
-              0.0726
+              0.115571,
+              0.11256,
+              0.114513
             ]
           },
           "p95Ms": {
-            "budget": 0.08559,
-            "source": "session-1",
+            "budget": 0.134913,
+            "source": "baseline",
             "observations": [
-              0.077594,
-              0.08559,
-              0.077447
+              0.134913,
+              0.118846,
+              0.120005
             ]
           },
           "p99Ms": {
-            "budget": 0.095817,
-            "source": "session-1",
+            "budget": 0.145369,
+            "source": "baseline",
             "observations": [
-              0.083248,
-              0.095817,
-              0.078097
+              0.145369,
+              0.122592,
+              0.123853
             ]
           }
         }
@@ -439,30 +439,30 @@
         "id": "declaration-insertion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.043432,
-            "source": "session-2",
+            "budget": 0.043717,
+            "source": "session-1",
             "observations": [
-              0.042038,
-              0.042759,
-              0.043432
+              0.042345,
+              0.043717,
+              0.04353
             ]
           },
           "p95Ms": {
-            "budget": 0.064502,
+            "budget": 0.047184,
             "source": "session-1",
             "observations": [
-              0.051845,
-              0.064502,
-              0.055332
+              0.044707,
+              0.047184,
+              0.046024
             ]
           },
           "p99Ms": {
-            "budget": 0.069715,
+            "budget": 0.047959,
             "source": "session-1",
             "observations": [
-              0.055967,
-              0.069715,
-              0.066653
+              0.045933,
+              0.047959,
+              0.046745
             ]
           }
         }
@@ -472,30 +472,30 @@
         "id": "arrow-parameter-rename",
         "metrics": {
           "p50Ms": {
-            "budget": 0.072474,
-            "source": "session-2",
+            "budget": 0.075078,
+            "source": "session-1",
             "observations": [
-              0.070066,
-              0.070253,
-              0.072474
+              0.07306,
+              0.075078,
+              0.074089
             ]
           },
           "p95Ms": {
-            "budget": 0.097377,
-            "source": "session-1",
+            "budget": 0.121904,
+            "source": "baseline",
             "observations": [
-              0.079943,
-              0.097377,
-              0.082714
+              0.121904,
+              0.088232,
+              0.087447
             ]
           },
           "p99Ms": {
-            "budget": 0.098847,
-            "source": "session-2",
+            "budget": 0.166053,
+            "source": "baseline",
             "observations": [
-              0.095352,
-              0.097825,
-              0.098847
+              0.166053,
+              0.101288,
+              0.112434
             ]
           }
         }
@@ -505,30 +505,30 @@
         "id": "method-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.043983,
-            "source": "baseline",
+            "budget": 0.046261,
+            "source": "session-1",
             "observations": [
-              0.043983,
-              0.043727,
-              0.043936
+              0.045408,
+              0.046261,
+              0.045304
             ]
           },
           "p95Ms": {
-            "budget": 0.047918,
+            "budget": 0.077794,
             "source": "baseline",
             "observations": [
-              0.047918,
-              0.04733,
-              0.045816
+              0.077794,
+              0.048973,
+              0.055518
             ]
           },
           "p99Ms": {
-            "budget": 0.049617,
+            "budget": 0.137862,
             "source": "baseline",
             "observations": [
-              0.049617,
-              0.047573,
-              0.046253
+              0.137862,
+              0.04924,
+              0.072861
             ]
           }
         }
@@ -538,30 +538,30 @@
         "id": "call-statement-insertion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.041859,
-            "source": "session-2",
+            "budget": 0.045816,
+            "source": "session-1",
             "observations": [
-              0.041134,
-              0.041134,
-              0.041859
+              0.045341,
+              0.045816,
+              0.045094
             ]
           },
           "p95Ms": {
-            "budget": 0.052501,
-            "source": "session-2",
+            "budget": 0.049663,
+            "source": "session-1",
             "observations": [
-              0.045893,
-              0.043929,
-              0.052501
+              0.047194,
+              0.049663,
+              0.048809
             ]
           },
           "p99Ms": {
-            "budget": 0.06304,
-            "source": "session-2",
+            "budget": 0.051329,
+            "source": "session-1",
             "observations": [
-              0.049331,
-              0.044161,
-              0.06304
+              0.047354,
+              0.051329,
+              0.049334
             ]
           }
         }
@@ -571,30 +571,30 @@
         "id": "template-content-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.042107,
-            "source": "baseline",
+            "budget": 0.054307,
+            "source": "session-1",
             "observations": [
-              0.042107,
-              0.041547,
-              0.041276
+              0.053709,
+              0.054307,
+              0.053951
             ]
           },
           "p95Ms": {
-            "budget": 0.101411,
+            "budget": 0.083411,
             "source": "baseline",
             "observations": [
-              0.101411,
-              0.046513,
-              0.047056
+              0.083411,
+              0.056347,
+              0.055938
             ]
           },
           "p99Ms": {
-            "budget": 0.230315,
+            "budget": 0.146632,
             "source": "baseline",
             "observations": [
-              0.230315,
-              0.053506,
-              0.051582
+              0.146632,
+              0.05974,
+              0.056611
             ]
           }
         }
@@ -604,30 +604,30 @@
         "id": "compact-set-cps",
         "metrics": {
           "p50Ms": {
-            "budget": 0.010719,
+            "budget": 0.011137,
             "source": "session-1",
             "observations": [
-              0.010377,
-              0.010719,
-              0.010664
+              0.011133,
+              0.011137,
+              0.011116
             ]
           },
           "p95Ms": {
-            "budget": 0.017109,
-            "source": "session-1",
+            "budget": 0.017875,
+            "source": "baseline",
             "observations": [
-              0.01056,
-              0.017109,
-              0.010925
+              0.017875,
+              0.012383,
+              0.011644
             ]
           },
           "p99Ms": {
-            "budget": 0.031055,
-            "source": "session-1",
+            "budget": 0.027042,
+            "source": "baseline",
             "observations": [
-              0.010573,
-              0.031055,
-              0.011065
+              0.027042,
+              0.012779,
+              0.011776
             ]
           }
         }
@@ -637,30 +637,30 @@
         "id": "compact-declaration-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.01138,
+            "budget": 0.011789,
             "source": "session-1",
             "observations": [
-              0.010972,
-              0.01138,
-              0.011153
+              0.011432,
+              0.011789,
+              0.011453
             ]
           },
           "p95Ms": {
-            "budget": 0.03406,
-            "source": "session-2",
+            "budget": 0.029832,
+            "source": "session-1",
             "observations": [
-              0.019266,
-              0.016858,
-              0.03406
+              0.017562,
+              0.029832,
+              0.020877
             ]
           },
           "p99Ms": {
-            "budget": 0.05275,
-            "source": "session-2",
+            "budget": 0.033664,
+            "source": "session-1",
             "observations": [
-              0.027903,
-              0.027235,
-              0.05275
+              0.02677,
+              0.033664,
+              0.026347
             ]
           }
         }
@@ -670,30 +670,30 @@
         "id": "compact-malformed-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.027055,
-            "source": "session-1",
+            "budget": 0.031927,
+            "source": "baseline",
             "observations": [
-              0.026909,
-              0.027055,
-              0.026815
+              0.031927,
+              0.031166,
+              0.031158
             ]
           },
           "p95Ms": {
-            "budget": 0.043177,
-            "source": "session-2",
+            "budget": 0.047315,
+            "source": "session-1",
             "observations": [
-              0.039928,
-              0.042016,
-              0.043177
+              0.047095,
+              0.047315,
+              0.047251
             ]
           },
           "p99Ms": {
-            "budget": 0.044879,
+            "budget": 0.04982,
             "source": "session-2",
             "observations": [
-              0.040251,
-              0.043192,
-              0.044879
+              0.047425,
+              0.048223,
+              0.04982
             ]
           }
         }
@@ -703,30 +703,30 @@
         "id": "argument-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.032859,
+            "budget": 0.035321,
             "source": "session-1",
             "observations": [
-              0.032517,
-              0.032859,
-              0.032796
+              0.034968,
+              0.035321,
+              0.035193
             ]
           },
           "p95Ms": {
-            "budget": 0.069159,
-            "source": "session-1",
+            "budget": 0.04487,
+            "source": "session-2",
             "observations": [
-              0.036506,
-              0.069159,
-              0.035144
+              0.035671,
+              0.044085,
+              0.04487
             ]
           },
           "p99Ms": {
-            "budget": 0.095507,
+            "budget": 0.060161,
             "source": "session-1",
             "observations": [
-              0.036981,
-              0.095507,
-              0.038347
+              0.035729,
+              0.060161,
+              0.055235
             ]
           }
         }
@@ -736,30 +736,30 @@
         "id": "object-property-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.034395,
-            "source": "baseline",
+            "budget": 0.037089,
+            "source": "session-1",
             "observations": [
-              0.034395,
-              0.033028,
-              0.031994
+              0.035713,
+              0.037089,
+              0.036161
             ]
           },
           "p95Ms": {
-            "budget": 0.03934,
-            "source": "baseline",
+            "budget": 0.045343,
+            "source": "session-2",
             "observations": [
-              0.03934,
-              0.03853,
-              0.036443
+              0.037871,
+              0.039618,
+              0.045343
             ]
           },
           "p99Ms": {
-            "budget": 0.040781,
-            "source": "session-1",
+            "budget": 0.059707,
+            "source": "session-2",
             "observations": [
-              0.040707,
-              0.040781,
-              0.036841
+              0.038826,
+              0.042994,
+              0.059707
             ]
           }
         }
@@ -769,30 +769,30 @@
         "id": "method-name-replacement",
         "metrics": {
           "p50Ms": {
-            "budget": 0.038108,
-            "source": "baseline",
+            "budget": 0.040378,
+            "source": "session-1",
             "observations": [
-              0.038108,
-              0.035895,
-              0.036267
+              0.039299,
+              0.040378,
+              0.04005
             ]
           },
           "p95Ms": {
-            "budget": 0.040494,
-            "source": "baseline",
+            "budget": 0.047785,
+            "source": "session-1",
             "observations": [
-              0.040494,
-              0.037098,
-              0.038638
+              0.040719,
+              0.047785,
+              0.041368
             ]
           },
           "p99Ms": {
-            "budget": 0.041641,
-            "source": "baseline",
+            "budget": 0.061414,
+            "source": "session-1",
             "observations": [
-              0.041641,
-              0.038212,
-              0.039141
+              0.040959,
+              0.061414,
+              0.04146
             ]
           }
         }
@@ -802,30 +802,30 @@
         "id": "nested-call-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.042966,
-            "source": "session-1",
+            "budget": 0.047824,
+            "source": "baseline",
             "observations": [
-              0.042675,
-              0.042966,
-              0.042618
+              0.047824,
+              0.047437,
+              0.047468
             ]
           },
           "p95Ms": {
-            "budget": 0.047097,
-            "source": "baseline",
+            "budget": 0.050848,
+            "source": "session-1",
             "observations": [
-              0.047097,
-              0.046865,
-              0.044052
+              0.050367,
+              0.050848,
+              0.049441
             ]
           },
           "p99Ms": {
-            "budget": 0.049836,
+            "budget": 0.054267,
             "source": "session-1",
             "observations": [
-              0.047313,
-              0.049836,
-              0.044275
+              0.051403,
+              0.054267,
+              0.050553
             ]
           }
         }
@@ -835,30 +835,30 @@
         "id": "nested-arrow-body-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.038986,
+            "budget": 0.041013,
             "source": "baseline",
             "observations": [
-              0.038986,
-              0.037812,
-              0.038297
+              0.041013,
+              0.0405,
+              0.040591
             ]
           },
           "p95Ms": {
-            "budget": 0.04702,
-            "source": "session-1",
+            "budget": 0.050712,
+            "source": "baseline",
             "observations": [
-              0.041071,
-              0.04702,
-              0.039936
+              0.050712,
+              0.048442,
+              0.042052
             ]
           },
           "p99Ms": {
-            "budget": 0.057739,
-            "source": "session-1",
+            "budget": 0.067297,
+            "source": "baseline",
             "observations": [
-              0.042256,
-              0.057739,
-              0.04032
+              0.067297,
+              0.062163,
+              0.042293
             ]
           }
         }
@@ -868,30 +868,30 @@
         "id": "object-brace-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.074057,
-            "source": "session-2",
+            "budget": 0.089317,
+            "source": "session-1",
             "observations": [
-              0.074041,
-              0.071848,
-              0.074057
+              0.088182,
+              0.089317,
+              0.087723
             ]
           },
           "p95Ms": {
-            "budget": 0.094274,
+            "budget": 0.119418,
             "source": "session-2",
             "observations": [
-              0.086713,
-              0.081757,
-              0.094274
+              0.093211,
+              0.099755,
+              0.119418
             ]
           },
           "p99Ms": {
-            "budget": 0.130526,
+            "budget": 0.181215,
             "source": "session-2",
             "observations": [
-              0.097193,
-              0.098222,
-              0.130526
+              0.098331,
+              0.110899,
+              0.181215
             ]
           }
         }
@@ -901,30 +901,30 @@
         "id": "string-quote-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.0837,
+            "budget": 0.062609,
             "source": "session-1",
             "observations": [
-              0.07927,
-              0.0837,
-              0.08273
+              0.062038,
+              0.062609,
+              0.061983
             ]
           },
           "p95Ms": {
-            "budget": 0.092531,
+            "budget": 0.073906,
             "source": "baseline",
             "observations": [
-              0.092531,
-              0.087199,
-              0.086886
+              0.073906,
+              0.06847,
+              0.06578
             ]
           },
           "p99Ms": {
-            "budget": 0.106026,
+            "budget": 0.09134,
             "source": "baseline",
             "observations": [
-              0.106026,
-              0.088996,
-              0.08947
+              0.09134,
+              0.069331,
+              0.069186
             ]
           }
         }
@@ -934,30 +934,30 @@
         "id": "array-bracket-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.109468,
-            "source": "session-2",
+            "budget": 0.10223,
+            "source": "session-1",
             "observations": [
-              0.107616,
-              0.107191,
-              0.109468
+              0.101985,
+              0.10223,
+              0.101689
             ]
           },
           "p95Ms": {
-            "budget": 0.147556,
-            "source": "session-1",
+            "budget": 0.148442,
+            "source": "session-2",
             "observations": [
-              0.112673,
-              0.147556,
-              0.139226
+              0.104286,
+              0.12689,
+              0.148442
             ]
           },
           "p99Ms": {
-            "budget": 0.199133,
-            "source": "session-1",
+            "budget": 0.234527,
+            "source": "session-2",
             "observations": [
-              0.118352,
-              0.199133,
-              0.171509
+              0.105115,
+              0.129568,
+              0.234527
             ]
           }
         }
@@ -970,39 +970,39 @@
           "id": "representative-main",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 869.866667,
-              "source": "session-1",
+              "budget": 889.066667,
+              "source": "baseline",
               "observations": [
-                857.066667,
-                869.866667,
-                857.066667
+                889.066667,
+                889.066667,
+                889.066667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 131072,
+              "budget": 144179.2,
               "source": "baseline",
               "observations": [
-                131072,
-                131072,
-                117964.8
+                144179.2,
+                144179.2,
+                144179.2
               ]
             },
             "heapDeltaBytes": {
-              "budget": 42200,
-              "source": "session-1",
+              "budget": 43400,
+              "source": "baseline",
               "observations": [
-                42136,
-                42200,
-                41944
+                43400,
+                43256,
+                43048
               ]
             },
             "rssDeltaBytes": {
-              "budget": 1769472,
+              "budget": 2162688,
               "source": "baseline",
               "observations": [
-                1769472,
-                1769472,
-                1769472
+                2162688,
+                2162688,
+                2162688
               ]
             }
           }
@@ -1012,38 +1012,38 @@
           "id": "representative-local",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 683.2,
+              "budget": 712.533333,
               "source": "baseline",
               "observations": [
-                683.2,
-                683.2,
-                683.2
+                712.533333,
+                712.533333,
+                712.533333
               ]
             },
             "rssBytesPerTree": {
-              "budget": 0,
-              "source": "baseline",
+              "budget": 13107.2,
+              "source": "session-1",
               "observations": [
                 0,
-                0,
-                0
+                13107.2,
+                13107.2
               ]
             },
             "heapDeltaBytes": {
-              "budget": 339496,
-              "source": "baseline",
+              "budget": 332256,
+              "source": "session-2",
               "observations": [
-                339496,
-                337360,
-                338192
+                331576,
+                331264,
+                332256
               ]
             },
             "rssDeltaBytes": {
-              "budget": 0,
-              "source": "baseline",
+              "budget": 196608,
+              "source": "session-1",
               "observations": [
                 0,
-                0,
+                196608,
                 0
               ]
             }
@@ -1063,30 +1063,30 @@
               ]
             },
             "rssBytesPerTree": {
-              "budget": 4089446.4,
-              "source": "baseline",
+              "budget": 4587520,
+              "source": "session-1",
               "observations": [
-                4089446.4,
-                4076339.2,
-                4089446.4
+                4574412.8,
+                4587520,
+                4587520
               ]
             },
             "heapDeltaBytes": {
-              "budget": 23832,
+              "budget": 24840,
               "source": "baseline",
               "observations": [
-                23832,
-                23832,
-                23832
+                24840,
+                24360,
+                24360
               ]
             },
             "rssDeltaBytes": {
-              "budget": 61341696,
-              "source": "baseline",
+              "budget": 68812800,
+              "source": "session-1",
               "observations": [
-                61341696,
-                61145088,
-                61341696
+                68616192,
+                68812800,
+                68812800
               ]
             }
           }
@@ -1109,24 +1109,24 @@
               "source": "baseline",
               "observations": [
                 183500.8,
-                183500.8,
+                170393.6,
                 170393.6
               ]
             },
             "heapDeltaBytes": {
-              "budget": 21880,
+              "budget": 22888,
               "source": "baseline",
               "observations": [
-                21880,
-                21880,
-                21880
+                22888,
+                22408,
+                22408
               ]
             },
             "rssDeltaBytes": {
-              "budget": 2752512,
+              "budget": 2555904,
               "source": "baseline",
               "observations": [
-                2752512,
+                2555904,
                 2555904,
                 2555904
               ]
@@ -1147,30 +1147,30 @@
               ]
             },
             "rssBytesPerTree": {
-              "budget": 262144,
-              "source": "baseline",
+              "budget": 638976,
+              "source": "session-1",
               "observations": [
-                262144,
-                262144,
-                262144
+                618222.933333,
+                638976,
+                631330.133333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 26832,
+              "budget": 1867176,
               "source": "baseline",
               "observations": [
-                26832,
-                26832,
-                26832
+                1867176,
+                1867056,
+                1867056
               ]
             },
             "rssDeltaBytes": {
-              "budget": 3932160,
-              "source": "baseline",
+              "budget": 9584640,
+              "source": "session-1",
               "observations": [
-                3932160,
-                3932160,
-                3932160
+                9273344,
+                9584640,
+                9469952
               ]
             }
           }
@@ -1182,39 +1182,39 @@
           "id": "method-chain-insertion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2153.066667,
-              "source": "baseline",
+              "budget": 2158.933333,
+              "source": "session-1",
               "observations": [
-                2153.066667,
-                2153.066667,
-                2153.066667
+                2145.6,
+                2158.933333,
+                2152.533333
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
-              "source": "baseline",
+              "budget": 157286.4,
+              "source": "session-2",
               "observations": [
-                137625.6,
-                137625.6,
-                131072
+                150732.8,
+                150732.8,
+                157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 660160,
-              "source": "session-1",
+              "budget": 988352,
+              "source": "baseline",
               "observations": [
-                659760,
-                660160,
-                660160
+                988352,
+                988128,
+                988128
               ]
             },
             "rssDeltaBytes": {
-              "budget": 3932160,
-              "source": "baseline",
+              "budget": 4521984,
+              "source": "session-1",
               "observations": [
-                3932160,
-                3932160,
-                3932160
+                4325376,
+                4521984,
+                4521984
               ]
             }
           }
@@ -1224,30 +1224,30 @@
           "id": "pattern-string-replacement",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2145.955556,
+              "budget": 2135.288889,
               "source": "baseline",
               "observations": [
-                2145.955556,
-                2145.955556,
-                2145.955556
+                2135.288889,
+                2135.288889,
+                2130.666667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 161655.466667,
-              "source": "baseline",
+              "budget": 166024.533333,
+              "source": "session-1",
               "observations": [
                 161655.466667,
-                161655.466667,
-                157286.4
+                166024.533333,
+                166024.533333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1291048,
+              "budget": 1956840,
               "source": "baseline",
               "observations": [
-                1291048,
-                1291048,
-                1291048
+                1956840,
+                1956744,
+                1956744
               ]
             },
             "rssDeltaBytes": {
@@ -1256,7 +1256,7 @@
               "observations": [
                 7274496,
                 7274496,
-                6881280
+                7274496
               ]
             }
           }
@@ -1266,39 +1266,39 @@
           "id": "declaration-deletion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1654.933333,
+              "budget": 1646.933333,
               "source": "baseline",
               "observations": [
-                1654.933333,
-                1654.933333,
-                1654.933333
+                1646.933333,
+                1646.933333,
+                1640
               ]
             },
             "rssBytesPerTree": {
-              "budget": 131072,
-              "source": "baseline",
+              "budget": 157286.4,
+              "source": "session-1",
               "observations": [
-                131072,
-                131072,
-                131072
+                150732.8,
+                157286.4,
+                157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 731688,
+              "budget": 1105992,
               "source": "baseline",
               "observations": [
-                731688,
-                731688,
-                731688
+                1105992,
+                1078400,
+                1078400
               ]
             },
             "rssDeltaBytes": {
-              "budget": 3932160,
-              "source": "baseline",
+              "budget": 4521984,
+              "source": "session-1",
               "observations": [
-                3932160,
-                3932160,
-                3932160
+                4325376,
+                4521984,
+                4521984
               ]
             }
           }
@@ -1308,39 +1308,39 @@
           "id": "nested-object-edits",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2171.022222,
+              "budget": 2160.355556,
               "source": "baseline",
               "observations": [
-                2171.022222,
-                2171.022222,
-                2171.022222
+                2160.355556,
+                2160.355556,
+                2155.733333
               ]
             },
             "rssBytesPerTree": {
-              "budget": 135441.066667,
-              "source": "baseline",
+              "budget": 157286.4,
+              "source": "session-2",
               "observations": [
-                135441.066667,
-                135441.066667,
-                131072
+                152917.333333,
+                152917.333333,
+                157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1292104,
+              "budget": 1957608,
               "source": "baseline",
               "observations": [
-                1292104,
-                1292104,
-                1292104
+                1957608,
+                1957512,
+                1957512
               ]
             },
             "rssDeltaBytes": {
-              "budget": 6094848,
-              "source": "baseline",
+              "budget": 7077888,
+              "source": "session-2",
               "observations": [
-                6094848,
-                6094848,
-                5898240
+                6881280,
+                6881280,
+                7077888
               ]
             }
           }
@@ -1350,39 +1350,39 @@
           "id": "malformed-call-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2185.777778,
+              "budget": 2173.866667,
               "source": "baseline",
               "observations": [
-                2185.777778,
-                2181.511111,
-                2181.511111
+                2173.866667,
+                2173.866667,
+                2173.866667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 139810.133333,
-              "source": "baseline",
+              "budget": 152917.333333,
+              "source": "session-1",
               "observations": [
-                139810.133333,
-                139810.133333,
-                139810.133333
+                148548.266667,
+                152917.333333,
+                148548.266667
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1230984,
+              "budget": 1956784,
               "source": "baseline",
               "observations": [
-                1230984,
-                1230984,
-                1230984
+                1956784,
+                1956688,
+                1956688
               ]
             },
             "rssDeltaBytes": {
-              "budget": 6291456,
+              "budget": 6881280,
               "source": "session-1",
               "observations": [
-                6094848,
-                6291456,
-                6291456
+                6684672,
+                6881280,
+                6684672
               ]
             }
           }
@@ -1392,39 +1392,39 @@
           "id": "declaration-insertion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1678.4,
+              "budget": 1670.4,
               "source": "baseline",
               "observations": [
-                1678.4,
-                1678.4,
-                1678.4
+                1670.4,
+                1663.466667,
+                1670.4
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
-              "source": "baseline",
+              "budget": 157286.4,
+              "source": "session-1",
               "observations": [
-                137625.6,
-                137625.6,
-                137625.6
+                150732.8,
+                157286.4,
+                150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 674464,
+              "budget": 1048456,
               "source": "baseline",
               "observations": [
-                674464,
-                674464,
-                674464
+                1048456,
+                1044912,
+                1044912
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4128768,
+              "budget": 4718592,
               "source": "session-1",
               "observations": [
-                3932160,
-                4128768,
-                4128768
+                4521984,
+                4718592,
+                4521984
               ]
             }
           }
@@ -1434,39 +1434,39 @@
           "id": "arrow-parameter-rename",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2295.288889,
-              "source": "baseline",
+              "budget": 2284.622222,
+              "source": "session-1",
               "observations": [
-                2295.288889,
-                2291.022222,
-                2295.288889
+                2280,
+                2284.622222,
+                2284.622222
               ]
             },
             "rssBytesPerTree": {
-              "budget": 139810.133333,
-              "source": "session-1",
+              "budget": 166024.533333,
+              "source": "baseline",
               "observations": [
-                135441.066667,
-                139810.133333,
-                139810.133333
+                166024.533333,
+                166024.533333,
+                161655.466667
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1299400,
+              "budget": 1963776,
               "source": "baseline",
               "observations": [
-                1299400,
-                1299400,
-                1299400
+                1963776,
+                1963680,
+                1963680
               ]
             },
             "rssDeltaBytes": {
-              "budget": 6291456,
+              "budget": 7471104,
               "source": "session-1",
               "observations": [
-                6094848,
-                6291456,
-                6291456
+                7274496,
+                7471104,
+                7274496
               ]
             }
           }
@@ -1476,39 +1476,39 @@
           "id": "method-deletion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1646.4,
+              "budget": 1638.4,
               "source": "baseline",
               "observations": [
-                1646.4,
-                1646.4,
-                1646.4
+                1638.4,
+                1638.4,
+                1638.4
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
+              "budget": 150732.8,
               "source": "baseline",
               "observations": [
-                137625.6,
-                137625.6,
-                137625.6
+                150732.8,
+                150732.8,
+                150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 642704,
+              "budget": 971880,
               "source": "baseline",
               "observations": [
-                642704,
-                642704,
-                642704
+                971880,
+                971656,
+                971656
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4128768,
-              "source": "baseline",
+              "budget": 4521984,
+              "source": "session-1",
               "observations": [
-                4128768,
-                3932160,
-                3932160
+                4325376,
+                4521984,
+                4521984
               ]
             }
           }
@@ -1516,48 +1516,6 @@
         {
           "mode": "incremental",
           "id": "call-statement-insertion",
-          "metrics": {
-            "heapUsedBytesPerTree": {
-              "budget": 1662.4,
-              "source": "baseline",
-              "observations": [
-                1662.4,
-                1662.4,
-                1662.4
-              ]
-            },
-            "rssBytesPerTree": {
-              "budget": 137625.6,
-              "source": "baseline",
-              "observations": [
-                137625.6,
-                137625.6,
-                137625.6
-              ]
-            },
-            "heapDeltaBytes": {
-              "budget": 737816,
-              "source": "baseline",
-              "observations": [
-                737816,
-                737816,
-                737816
-              ]
-            },
-            "rssDeltaBytes": {
-              "budget": 4128768,
-              "source": "session-1",
-              "observations": [
-                3932160,
-                4128768,
-                3932160
-              ]
-            }
-          }
-        },
-        {
-          "mode": "incremental",
-          "id": "template-content-edit",
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 1654.4,
@@ -1569,30 +1527,72 @@
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
+              "budget": 157286.4,
               "source": "session-1",
               "observations": [
-                131072,
-                137625.6,
-                137625.6
+                150732.8,
+                157286.4,
+                150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 691600,
+              "budget": 1107832,
               "source": "baseline",
               "observations": [
-                691600,
-                691600,
-                691600
+                1107832,
+                1107800,
+                1107800
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4128768,
+              "budget": 4718592,
               "source": "session-1",
               "observations": [
-                3932160,
-                4128768,
-                4128768
+                4521984,
+                4718592,
+                4521984
+              ]
+            }
+          }
+        },
+        {
+          "mode": "incremental",
+          "id": "template-content-edit",
+          "metrics": {
+            "heapUsedBytesPerTree": {
+              "budget": 1646.4,
+              "source": "baseline",
+              "observations": [
+                1646.4,
+                1639.466667,
+                1646.4
+              ]
+            },
+            "rssBytesPerTree": {
+              "budget": 157286.4,
+              "source": "session-1",
+              "observations": [
+                150732.8,
+                157286.4,
+                157286.4
+              ]
+            },
+            "heapDeltaBytes": {
+              "budget": 1044456,
+              "source": "baseline",
+              "observations": [
+                1044456,
+                1043768,
+                1043768
+              ]
+            },
+            "rssDeltaBytes": {
+              "budget": 4521984,
+              "source": "baseline",
+              "observations": [
+                4521984,
+                4521984,
+                4521984
               ]
             }
           }
@@ -1611,30 +1611,30 @@
               ]
             },
             "rssBytesPerTree": {
-              "budget": 13107.2,
-              "source": "session-1",
+              "budget": 19660.8,
+              "source": "baseline",
               "observations": [
+                19660.8,
                 6553.6,
-                13107.2,
                 6553.6
               ]
             },
             "heapDeltaBytes": {
-              "budget": 101080,
+              "budget": 114192,
               "source": "baseline",
               "observations": [
-                101080,
-                101080,
-                101080
+                114192,
+                112752,
+                112752
               ]
             },
             "rssDeltaBytes": {
-              "budget": 196608,
+              "budget": 393216,
               "source": "baseline",
               "observations": [
+                393216,
                 196608,
-                196608,
-                0
+                196608
               ]
             }
           }
@@ -1662,12 +1662,12 @@
               ]
             },
             "heapDeltaBytes": {
-              "budget": 92200,
+              "budget": 103392,
               "source": "baseline",
               "observations": [
-                92200,
-                92200,
-                92200
+                103392,
+                101952,
+                101952
               ]
             },
             "rssDeltaBytes": {
@@ -1686,37 +1686,37 @@
           "id": "compact-malformed-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 398.577778,
+              "budget": 399.466667,
               "source": "baseline",
               "observations": [
-                398.577778,
-                398.577778,
-                398.577778
+                399.466667,
+                399.466667,
+                399.466667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 8738.133333,
+              "budget": 13107.2,
               "source": "baseline",
               "observations": [
-                8738.133333,
+                13107.2,
                 8738.133333,
                 8738.133333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 196184,
-              "source": "session-2",
+              "budget": 220400,
+              "source": "baseline",
               "observations": [
-                196168,
-                196168,
-                196184
+                220400,
+                218000,
+                218000
               ]
             },
             "rssDeltaBytes": {
-              "budget": 393216,
-              "source": "session-1",
+              "budget": 589824,
+              "source": "baseline",
               "observations": [
-                196608,
+                589824,
                 393216,
                 393216
               ]
@@ -1728,39 +1728,39 @@
           "id": "argument-deletion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1654.4,
+              "budget": 1646.4,
               "source": "baseline",
               "observations": [
-                1654.4,
-                1654.4,
-                1654.4
+                1646.4,
+                1646.4,
+                1646.4
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
+              "budget": 150732.8,
               "source": "baseline",
               "observations": [
-                137625.6,
-                137625.6,
-                137625.6
+                150732.8,
+                150732.8,
+                150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 624616,
+              "budget": 970808,
               "source": "baseline",
               "observations": [
-                624616,
-                624616,
-                624616
+                970808,
+                970584,
+                970584
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4128768,
-              "source": "baseline",
+              "budget": 4521984,
+              "source": "session-1",
               "observations": [
-                4128768,
-                3932160,
-                4128768
+                4325376,
+                4521984,
+                4521984
               ]
             }
           }
@@ -1770,39 +1770,39 @@
           "id": "object-property-deletion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1650.4,
+              "budget": 1644,
               "source": "baseline",
               "observations": [
-                1650.4,
-                1650.4,
-                1650.4
+                1644,
+                1644,
+                1644
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
-              "source": "session-1",
+              "budget": 150732.8,
+              "source": "baseline",
               "observations": [
-                131072,
-                137625.6,
-                131072
+                150732.8,
+                150732.8,
+                150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 643328,
+              "budget": 972504,
               "source": "baseline",
               "observations": [
-                643328,
-                643328,
-                643328
+                972504,
+                972280,
+                972280
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4128768,
-              "source": "session-1",
+              "budget": 4521984,
+              "source": "baseline",
               "observations": [
-                3932160,
-                4128768,
-                3932160
+                4521984,
+                4325376,
+                4521984
               ]
             }
           }
@@ -1812,39 +1812,39 @@
           "id": "method-name-replacement",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1654.4,
+              "budget": 1646.4,
               "source": "baseline",
               "observations": [
-                1654.4,
-                1654.4,
-                1654.4
+                1646.4,
+                1646.4,
+                1646.4
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
-              "source": "baseline",
+              "budget": 157286.4,
+              "source": "session-1",
               "observations": [
-                137625.6,
-                137625.6,
-                137625.6
+                150732.8,
+                157286.4,
+                150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 642928,
+              "budget": 972104,
               "source": "baseline",
               "observations": [
-                642928,
-                642928,
-                642928
+                972104,
+                971880,
+                971880
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4128768,
+              "budget": 4521984,
               "source": "baseline",
               "observations": [
-                4128768,
-                3932160,
-                3932160
+                4521984,
+                4521984,
+                4325376
               ]
             }
           }
@@ -1854,39 +1854,39 @@
           "id": "nested-call-edit",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1654.4,
+              "budget": 1646.4,
               "source": "baseline",
               "observations": [
-                1654.4,
-                1654.4,
-                1654.4
+                1646.4,
+                1646.4,
+                1646.4
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
+              "budget": 150732.8,
               "source": "baseline",
               "observations": [
-                137625.6,
-                137625.6,
-                131072
+                150732.8,
+                150732.8,
+                150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 696736,
+              "budget": 1079184,
               "source": "baseline",
               "observations": [
-                696736,
-                696736,
-                696736
+                1079184,
+                1079184,
+                1079184
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4128768,
-              "source": "session-1",
+              "budget": 4521984,
+              "source": "baseline",
               "observations": [
-                3932160,
-                4128768,
-                3932160
+                4521984,
+                4325376,
+                4325376
               ]
             }
           }
@@ -1896,39 +1896,39 @@
           "id": "nested-arrow-body-edit",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1654.4,
+              "budget": 1648.8,
               "source": "baseline",
               "observations": [
-                1654.4,
-                1654.4,
-                1654.4
+                1648.8,
+                1648.8,
+                1648.8
               ]
             },
             "rssBytesPerTree": {
-              "budget": 137625.6,
+              "budget": 150732.8,
               "source": "baseline",
               "observations": [
-                137625.6,
-                137625.6,
-                137625.6
+                150732.8,
+                150732.8,
+                150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 644848,
+              "budget": 974024,
               "source": "baseline",
               "observations": [
-                644848,
-                644848,
-                644848
+                974024,
+                973800,
+                973800
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4128768,
-              "source": "baseline",
+              "budget": 4521984,
+              "source": "session-1",
               "observations": [
-                4128768,
-                4128768,
-                4128768
+                4325376,
+                4521984,
+                4521984
               ]
             }
           }
@@ -1938,39 +1938,39 @@
           "id": "object-brace-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2146.488889,
+              "budget": 2135.822222,
               "source": "baseline",
               "observations": [
-                2146.488889,
-                2142.222222,
-                2146.488889
+                2135.822222,
+                2135.822222,
+                2135.822222
               ]
             },
             "rssBytesPerTree": {
-              "budget": 139810.133333,
-              "source": "baseline",
+              "budget": 152917.333333,
+              "source": "session-1",
               "observations": [
-                139810.133333,
-                135441.066667,
-                139810.133333
+                148548.266667,
+                152917.333333,
+                148548.266667
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1290504,
+              "budget": 1957424,
               "source": "baseline",
               "observations": [
-                1290504,
-                1290504,
-                1290504
+                1957424,
+                1957328,
+                1957328
               ]
             },
             "rssDeltaBytes": {
-              "budget": 6291456,
-              "source": "session-2",
+              "budget": 6684672,
+              "source": "baseline",
               "observations": [
-                6094848,
-                6094848,
-                6291456
+                6684672,
+                6684672,
+                6684672
               ]
             }
           }
@@ -1980,37 +1980,37 @@
           "id": "string-quote-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 328.533333,
+              "budget": 321.955556,
               "source": "baseline",
               "observations": [
-                328.533333,
-                328.533333,
-                328.533333
+                321.955556,
+                321.955556,
+                321.955556
               ]
             },
             "rssBytesPerTree": {
-              "budget": 17476.266667,
+              "budget": 13107.2,
               "source": "baseline",
               "observations": [
-                17476.266667,
+                13107.2,
                 13107.2,
                 13107.2
               ]
             },
             "heapDeltaBytes": {
-              "budget": 168952,
+              "budget": 204352,
               "source": "baseline",
               "observations": [
-                168952,
-                168952,
-                168952
+                204352,
+                201952,
+                201952
               ]
             },
             "rssDeltaBytes": {
-              "budget": 786432,
+              "budget": 589824,
               "source": "baseline",
               "observations": [
-                786432,
+                589824,
                 589824,
                 589824
               ]
@@ -2022,39 +2022,39 @@
           "id": "array-bracket-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2131.2,
+              "budget": 2099.911111,
               "source": "baseline",
               "observations": [
-                2131.2,
-                2126.933333,
-                2131.2
+                2099.911111,
+                2099.911111,
+                2099.911111
               ]
             },
             "rssBytesPerTree": {
-              "budget": 144179.2,
+              "budget": 152917.333333,
               "source": "baseline",
               "observations": [
-                144179.2,
-                139810.133333,
-                139810.133333
+                152917.333333,
+                152917.333333,
+                152917.333333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1472856,
+              "budget": 2074800,
               "source": "baseline",
               "observations": [
-                1472856,
-                1472856,
-                1472856
+                2074800,
+                2074576,
+                2074576
               ]
             },
             "rssDeltaBytes": {
-              "budget": 6291456,
+              "budget": 6881280,
               "source": "baseline",
               "observations": [
-                6291456,
-                6291456,
-                6291456
+                6881280,
+                6684672,
+                6881280
               ]
             }
           }

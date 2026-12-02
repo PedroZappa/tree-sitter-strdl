@@ -35,6 +35,7 @@ REQUIRED_INSTALLED_FILES = (
     "queries/highlights.scm",
     "queries/locals.scm",
     "src/parser.c",
+    "src/scanner.c",
     "tree-sitter.json",
 )
 
@@ -128,11 +129,26 @@ def run(
     return result
 
 
-def npm_env() -> dict[str, str]:
+def npm_env(node: str = "node") -> dict[str, str]:
     env = os.environ.copy()
     # Clean CI consumers may not have node-addon-api or tree-sitter cached.
     env["npm_config_audit"] = "false"
     env["npm_config_fund"] = "false"
+    cc = env.get("CC", "")
+    cxx = env.get("CXX", "")
+    if "clang" in cc or "clang" in cxx:
+        # GCC-built Node injects GCC-only flags (such as -flto=4) via common.gypi.
+        probe = subprocess.run(
+            [node, "-p", "process.config.variables.clang"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if probe.returncode == 0 and probe.stdout.strip() == "0":
+            if "clang" in cc:
+                env.pop("CC", None)
+            if "clang" in cxx:
+                env.pop("CXX", None)
     return env
 
 
@@ -168,6 +184,8 @@ def pack(npm: str, destination: Path, check: Checker) -> tuple[dict[str, Any], P
         data = json.loads(result.stdout)
     except json.JSONDecodeError as error:
         raise RuntimeError(f"npm pack produced invalid JSON: {error}") from error
+    if isinstance(data, dict):
+        data = list(data.values())
     check.require(isinstance(data, list) and len(data) == 1, "npm pack must produce one entry")
     if not isinstance(data, list) or not data or not isinstance(data[0], dict):
         raise RuntimeError("npm pack produced no usable entry")
@@ -311,7 +329,7 @@ def main(argv: list[str]) -> int:
                 ],
                 consumer,
                 "npm install from tarball",
-                npm_env(),
+                npm_env(node),
             )
             check.require(
                 not (consumer / "node_modules/tree-sitter").exists(),
@@ -349,7 +367,7 @@ def main(argv: list[str]) -> int:
                 ],
                 consumer,
                 "install pinned tree-sitter runtime",
-                npm_env(),
+                npm_env(node),
             )
             check.require(
                 not (consumer / "node_modules/.bin/tree-sitter").exists(),

@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADER = "bindings/c/tree_sitter/tree-sitter-strudel.h"
 TEST_SOURCE = "test/c/binding_test.c"
 PARSER_SOURCE = "src/parser.c"
+SCANNER_SOURCE = "src/scanner.c"
 EXPECTED_OUTPUT = "C binding language pointer ok"
 
 
@@ -43,6 +44,9 @@ def main(argv: list[str]) -> int:
     try:
         with tempfile.TemporaryDirectory(prefix="tree-sitter-strdl-c-") as temporary:
             executable = Path(temporary) / "binding_test"
+            sources = [str(ROOT / TEST_SOURCE), str(ROOT / PARSER_SOURCE)]
+            if (ROOT / SCANNER_SOURCE).is_file():
+                sources.append(str(ROOT / SCANNER_SOURCE))
             run(
                 [
                     compiler,
@@ -53,8 +57,7 @@ def main(argv: list[str]) -> int:
                     str(ROOT / "bindings/c"),
                     "-I",
                     str(ROOT / "src"),
-                    str(ROOT / TEST_SOURCE),
-                    str(ROOT / PARSER_SOURCE),
+                    *sources,
                     "-o",
                     str(executable),
                 ],

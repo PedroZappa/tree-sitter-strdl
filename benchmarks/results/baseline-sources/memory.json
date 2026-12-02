@@ -1,6 +1,6 @@
 {
   "mode": "memory",
-  "generatedAt": "2026-11-26T09:17:09.273Z",
+  "generatedAt": "2026-12-02T09:28:31.443Z",
   "environment": {
     "node": "v26.13.1",
     "treeSitterRuntime": "0.25.1",
@@ -8,7 +8,7 @@
     "arch": "x64",
     "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
     "cpuCount": 24,
-    "totalMemoryBytes": 33437925376,
+    "totalMemoryBytes": 33437945856,
     "gcAvailable": true,
     "nodeFlags": [
       "--expose-gc"
@@ -33,23 +33,23 @@
       "kind": "representative",
       "role": "representative-composition",
       "path": "test/fixtures/test.strdl",
-      "bytes": 2854,
+      "bytes": 2838,
       "expectedClean": true,
       "iterations": 15,
       "rootChildChecksum": 240,
       "retainedTrees": 15,
       "retained": {
-        "heapUsedBytes": 12856,
-        "heapTotalBytes": -262144,
+        "heapUsedBytes": 13336,
+        "heapTotalBytes": 0,
         "externalBytes": 40,
         "arrayBuffersBytes": 0,
-        "rssBytes": 1966080,
-        "heapUsedBytesPerTree": 857.066667,
-        "rssBytesPerTree": 131072
+        "rssBytes": 2162688,
+        "heapUsedBytesPerTree": 889.066667,
+        "rssBytesPerTree": 144179.2
       },
       "sampledPeak": {
-        "heapDeltaBytes": 42136,
-        "rssDeltaBytes": 1769472
+        "heapDeltaBytes": 43400,
+        "rssDeltaBytes": 2162688
       }
     },
     {
@@ -64,16 +64,16 @@
       "rootChildChecksum": 75,
       "retainedTrees": 15,
       "retained": {
-        "heapUsedBytes": 10248,
+        "heapUsedBytes": 10688,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 0,
-        "heapUsedBytesPerTree": 683.2,
+        "heapUsedBytesPerTree": 712.533333,
         "rssBytesPerTree": 0
       },
       "sampledPeak": {
-        "heapDeltaBytes": 339496,
+        "heapDeltaBytes": 331576,
         "rssDeltaBytes": 0
       }
     },
@@ -93,13 +93,13 @@
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 61341696,
+        "rssBytes": 68616192,
         "heapUsedBytesPerTree": 198.4,
-        "rssBytesPerTree": 4089446.4
+        "rssBytesPerTree": 4574412.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 23832,
-        "rssDeltaBytes": 61341696
+        "heapDeltaBytes": 24840,
+        "rssDeltaBytes": 68616192
       }
     },
     {
@@ -123,8 +123,8 @@
         "rssBytesPerTree": 183500.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 21880,
-        "rssDeltaBytes": 2752512
+        "heapDeltaBytes": 22888,
+        "rssDeltaBytes": 2555904
       }
     },
     {
@@ -140,16 +140,16 @@
       "retainedTrees": 15,
       "retained": {
         "heapUsedBytes": 2752,
-        "heapTotalBytes": 0,
+        "heapTotalBytes": 2097152,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 3932160,
+        "rssBytes": 9273344,
         "heapUsedBytesPerTree": 183.466667,
-        "rssBytesPerTree": 262144
+        "rssBytesPerTree": 618222.933333
       },
       "sampledPeak": {
-        "heapDeltaBytes": 26832,
-        "rssDeltaBytes": 3932160
+        "heapDeltaBytes": 1867176,
+        "rssDeltaBytes": 9273344
       }
     }
   ],
@@ -160,8 +160,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2867,
+      "initialBytes": 2838,
+      "finalBytes": 2851,
       "categories": [
         "insertion",
         "method-chain"
@@ -173,17 +173,17 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 64592,
+        "heapUsedBytes": 64368,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 4128768,
-        "heapUsedBytesPerTree": 2153.066667,
-        "rssBytesPerTree": 137625.6
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 2145.6,
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 659760,
-        "rssDeltaBytes": 3932160
+        "heapDeltaBytes": 988352,
+        "rssDeltaBytes": 4325376
       }
     },
     {
@@ -192,8 +192,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2844,
+      "initialBytes": 2838,
+      "finalBytes": 2828,
       "categories": [
         "replacement",
         "pattern-string"
@@ -205,16 +205,16 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 96568,
-        "heapTotalBytes": 786432,
+        "heapUsedBytes": 96088,
+        "heapTotalBytes": 262144,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 7274496,
-        "heapUsedBytesPerTree": 2145.955556,
+        "heapUsedBytesPerTree": 2135.288889,
         "rssBytesPerTree": 161655.466667
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1291048,
+        "heapDeltaBytes": 1956840,
         "rssDeltaBytes": 7274496
       }
     },
@@ -224,8 +224,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2801,
+      "initialBytes": 2838,
+      "finalBytes": 2785,
       "categories": [
         "deletion",
         "declaration"
@@ -237,17 +237,17 @@
       "rootChildChecksum": 465,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49648,
+        "heapUsedBytes": 49408,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 3932160,
-        "heapUsedBytesPerTree": 1654.933333,
-        "rssBytesPerTree": 131072
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1646.933333,
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 731688,
-        "rssDeltaBytes": 3932160
+        "heapDeltaBytes": 1105992,
+        "rssDeltaBytes": 4325376
       }
     },
     {
@@ -256,8 +256,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
+      "initialBytes": 2838,
+      "finalBytes": 2838,
       "categories": [
         "nested-edit",
         "object-literal"
@@ -269,17 +269,17 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 97696,
+        "heapUsedBytes": 97216,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 6094848,
-        "heapUsedBytesPerTree": 2171.022222,
-        "rssBytesPerTree": 135441.066667
+        "rssBytes": 6881280,
+        "heapUsedBytesPerTree": 2160.355556,
+        "rssBytesPerTree": 152917.333333
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1292104,
-        "rssDeltaBytes": 6094848
+        "heapDeltaBytes": 1957608,
+        "rssDeltaBytes": 6881280
       }
     },
     {
@@ -288,8 +288,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
+      "initialBytes": 2838,
+      "finalBytes": 2838,
       "categories": [
         "malformed-state",
         "repair",
@@ -302,17 +302,17 @@
       "rootChildChecksum": 705,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 98360,
-        "heapTotalBytes": 262144,
+        "heapUsedBytes": 97824,
+        "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 6291456,
-        "heapUsedBytesPerTree": 2185.777778,
-        "rssBytesPerTree": 139810.133333
+        "rssBytes": 6684672,
+        "heapUsedBytesPerTree": 2173.866667,
+        "rssBytesPerTree": 148548.266667
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1230984,
-        "rssDeltaBytes": 6094848
+        "heapDeltaBytes": 1956784,
+        "rssDeltaBytes": 6684672
       }
     },
     {
@@ -321,8 +321,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2901,
+      "initialBytes": 2838,
+      "finalBytes": 2885,
       "categories": [
         "insertion",
         "declaration"
@@ -334,17 +334,17 @@
       "rootChildChecksum": 495,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 50352,
+        "heapUsedBytes": 50112,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 4128768,
-        "heapUsedBytesPerTree": 1678.4,
-        "rssBytesPerTree": 137625.6
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1670.4,
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 674464,
-        "rssDeltaBytes": 3932160
+        "heapDeltaBytes": 1048456,
+        "rssDeltaBytes": 4521984
       }
     },
     {
@@ -353,8 +353,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
+      "initialBytes": 2838,
+      "finalBytes": 2838,
       "categories": [
         "replacement",
         "arrow-parameter"
@@ -366,17 +366,17 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 103288,
+        "heapUsedBytes": 102600,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 6094848,
-        "heapUsedBytesPerTree": 2295.288889,
-        "rssBytesPerTree": 135441.066667
+        "rssBytes": 7471104,
+        "heapUsedBytesPerTree": 2280,
+        "rssBytesPerTree": 166024.533333
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1299400,
-        "rssDeltaBytes": 6094848
+        "heapDeltaBytes": 1963776,
+        "rssDeltaBytes": 7274496
       }
     },
     {
@@ -385,11 +385,75 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2837,
+      "initialBytes": 2838,
+      "finalBytes": 2821,
       "categories": [
         "deletion",
         "method-chain"
+      ],
+      "editCount": 1,
+      "treesPerReplay": 2,
+      "iterations": 15,
+      "freshComparisons": 15,
+      "rootChildChecksum": 480,
+      "retainedTrees": 30,
+      "retained": {
+        "heapUsedBytes": 49152,
+        "heapTotalBytes": 0,
+        "externalBytes": 0,
+        "arrayBuffersBytes": 0,
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1638.4,
+        "rssBytesPerTree": 150732.8
+      },
+      "sampledPeak": {
+        "heapDeltaBytes": 971880,
+        "rssDeltaBytes": 4325376
+      }
+    },
+    {
+      "mode": "incremental",
+      "id": "call-statement-insertion",
+      "description": null,
+      "fixture": "representative-main",
+      "fixturePath": "test/fixtures/test.strdl",
+      "initialBytes": 2838,
+      "finalBytes": 2856,
+      "categories": [
+        "insertion",
+        "call-statement"
+      ],
+      "editCount": 1,
+      "treesPerReplay": 2,
+      "iterations": 15,
+      "freshComparisons": 15,
+      "rootChildChecksum": 495,
+      "retainedTrees": 30,
+      "retained": {
+        "heapUsedBytes": 49632,
+        "heapTotalBytes": 0,
+        "externalBytes": 0,
+        "arrayBuffersBytes": 0,
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1654.4,
+        "rssBytesPerTree": 150732.8
+      },
+      "sampledPeak": {
+        "heapDeltaBytes": 1107832,
+        "rssDeltaBytes": 4521984
+      }
+    },
+    {
+      "mode": "incremental",
+      "id": "template-content-edit",
+      "description": null,
+      "fixture": "representative-main",
+      "fixturePath": "test/fixtures/test.strdl",
+      "initialBytes": 2838,
+      "finalBytes": 2838,
+      "categories": [
+        "replacement",
+        "template-content"
       ],
       "editCount": 1,
       "treesPerReplay": 2,
@@ -402,77 +466,13 @@
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 4128768,
+        "rssBytes": 4521984,
         "heapUsedBytesPerTree": 1646.4,
-        "rssBytesPerTree": 137625.6
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 642704,
-        "rssDeltaBytes": 4128768
-      }
-    },
-    {
-      "mode": "incremental",
-      "id": "call-statement-insertion",
-      "description": null,
-      "fixture": "representative-main",
-      "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2872,
-      "categories": [
-        "insertion",
-        "call-statement"
-      ],
-      "editCount": 1,
-      "treesPerReplay": 2,
-      "iterations": 15,
-      "freshComparisons": 15,
-      "rootChildChecksum": 495,
-      "retainedTrees": 30,
-      "retained": {
-        "heapUsedBytes": 49872,
-        "heapTotalBytes": 0,
-        "externalBytes": 0,
-        "arrayBuffersBytes": 0,
-        "rssBytes": 4128768,
-        "heapUsedBytesPerTree": 1662.4,
-        "rssBytesPerTree": 137625.6
-      },
-      "sampledPeak": {
-        "heapDeltaBytes": 737816,
-        "rssDeltaBytes": 3932160
-      }
-    },
-    {
-      "mode": "incremental",
-      "id": "template-content-edit",
-      "description": null,
-      "fixture": "representative-main",
-      "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
-      "categories": [
-        "replacement",
-        "template-content"
-      ],
-      "editCount": 1,
-      "treesPerReplay": 2,
-      "iterations": 15,
-      "freshComparisons": 15,
-      "rootChildChecksum": 480,
-      "retainedTrees": 30,
-      "retained": {
-        "heapUsedBytes": 49632,
-        "heapTotalBytes": 0,
-        "externalBytes": 0,
-        "arrayBuffersBytes": 0,
-        "rssBytes": 3932160,
-        "heapUsedBytesPerTree": 1654.4,
-        "rssBytesPerTree": 131072
-      },
-      "sampledPeak": {
-        "heapDeltaBytes": 691600,
-        "rssDeltaBytes": 3932160
+        "heapDeltaBytes": 1044456,
+        "rssDeltaBytes": 4521984
       }
     },
     {
@@ -498,13 +498,13 @@
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 196608,
+        "rssBytes": 589824,
         "heapUsedBytesPerTree": 302.4,
-        "rssBytesPerTree": 6553.6
+        "rssBytesPerTree": 19660.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 101080,
-        "rssDeltaBytes": 196608
+        "heapDeltaBytes": 114192,
+        "rssDeltaBytes": 393216
       }
     },
     {
@@ -535,7 +535,7 @@
         "rssBytesPerTree": 6553.6
       },
       "sampledPeak": {
-        "heapDeltaBytes": 92200,
+        "heapDeltaBytes": 103392,
         "rssDeltaBytes": 196608
       }
     },
@@ -559,17 +559,17 @@
       "rootChildChecksum": 225,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 17936,
+        "heapUsedBytes": 17976,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 393216,
-        "heapUsedBytesPerTree": 398.577778,
-        "rssBytesPerTree": 8738.133333
+        "rssBytes": 589824,
+        "heapUsedBytesPerTree": 399.466667,
+        "rssBytesPerTree": 13107.2
       },
       "sampledPeak": {
-        "heapDeltaBytes": 196168,
-        "rssDeltaBytes": 196608
+        "heapDeltaBytes": 220400,
+        "rssDeltaBytes": 589824
       }
     },
     {
@@ -578,8 +578,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2852,
+      "initialBytes": 2838,
+      "finalBytes": 2836,
       "categories": [
         "deletion",
         "argument",
@@ -592,17 +592,17 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49632,
+        "heapUsedBytes": 49392,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 4128768,
-        "heapUsedBytesPerTree": 1654.4,
-        "rssBytesPerTree": 137625.6
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1646.4,
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 624616,
-        "rssDeltaBytes": 4128768
+        "heapDeltaBytes": 970808,
+        "rssDeltaBytes": 4325376
       }
     },
     {
@@ -611,8 +611,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2842,
+      "initialBytes": 2838,
+      "finalBytes": 2826,
       "categories": [
         "deletion",
         "nested-edit",
@@ -625,17 +625,17 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49512,
+        "heapUsedBytes": 49320,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 3932160,
-        "heapUsedBytesPerTree": 1650.4,
-        "rssBytesPerTree": 131072
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1644,
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 643328,
-        "rssDeltaBytes": 3932160
+        "heapDeltaBytes": 972504,
+        "rssDeltaBytes": 4521984
       }
     },
     {
@@ -644,8 +644,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
+      "initialBytes": 2838,
+      "finalBytes": 2838,
       "categories": [
         "replacement",
         "member-expression",
@@ -658,17 +658,17 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49632,
+        "heapUsedBytes": 49392,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 4128768,
-        "heapUsedBytesPerTree": 1654.4,
-        "rssBytesPerTree": 137625.6
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1646.4,
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 642928,
-        "rssDeltaBytes": 4128768
+        "heapDeltaBytes": 972104,
+        "rssDeltaBytes": 4521984
       }
     },
     {
@@ -677,8 +677,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
+      "initialBytes": 2838,
+      "finalBytes": 2838,
       "categories": [
         "nested-edit",
         "call",
@@ -691,17 +691,17 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49632,
+        "heapUsedBytes": 49392,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 4128768,
-        "heapUsedBytesPerTree": 1654.4,
-        "rssBytesPerTree": 137625.6
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1646.4,
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 696736,
-        "rssDeltaBytes": 3932160
+        "heapDeltaBytes": 1079184,
+        "rssDeltaBytes": 4521984
       }
     },
     {
@@ -710,8 +710,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
+      "initialBytes": 2838,
+      "finalBytes": 2838,
       "categories": [
         "nested-edit",
         "arrow-function"
@@ -723,17 +723,17 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49632,
+        "heapUsedBytes": 49464,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 4128768,
-        "heapUsedBytesPerTree": 1654.4,
-        "rssBytesPerTree": 137625.6
+        "rssBytes": 4521984,
+        "heapUsedBytesPerTree": 1648.8,
+        "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 644848,
-        "rssDeltaBytes": 4128768
+        "heapDeltaBytes": 974024,
+        "rssDeltaBytes": 4325376
       }
     },
     {
@@ -742,8 +742,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
+      "initialBytes": 2838,
+      "finalBytes": 2838,
       "categories": [
         "malformed-state",
         "repair",
@@ -756,17 +756,17 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 96592,
+        "heapUsedBytes": 96112,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 6291456,
-        "heapUsedBytesPerTree": 2146.488889,
-        "rssBytesPerTree": 139810.133333
+        "rssBytes": 6684672,
+        "heapUsedBytesPerTree": 2135.822222,
+        "rssBytesPerTree": 148548.266667
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1290504,
-        "rssDeltaBytes": 6094848
+        "heapDeltaBytes": 1957424,
+        "rssDeltaBytes": 6684672
       }
     },
     {
@@ -790,17 +790,17 @@
       "rootChildChecksum": 285,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 14784,
+        "heapUsedBytes": 14488,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 786432,
-        "heapUsedBytesPerTree": 328.533333,
-        "rssBytesPerTree": 17476.266667
+        "rssBytes": 589824,
+        "heapUsedBytesPerTree": 321.955556,
+        "rssBytesPerTree": 13107.2
       },
       "sampledPeak": {
-        "heapDeltaBytes": 168952,
-        "rssDeltaBytes": 786432
+        "heapDeltaBytes": 204352,
+        "rssDeltaBytes": 589824
       }
     },
     {
@@ -809,8 +809,8 @@
       "description": null,
       "fixture": "representative-main",
       "fixturePath": "test/fixtures/test.strdl",
-      "initialBytes": 2854,
-      "finalBytes": 2854,
+      "initialBytes": 2838,
+      "finalBytes": 2838,
       "categories": [
         "malformed-state",
         "repair",
@@ -824,17 +824,17 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 95904,
-        "heapTotalBytes": 262144,
+        "heapUsedBytes": 94496,
+        "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 6488064,
-        "heapUsedBytesPerTree": 2131.2,
-        "rssBytesPerTree": 144179.2
+        "rssBytes": 6881280,
+        "heapUsedBytesPerTree": 2099.911111,
+        "rssBytesPerTree": 152917.333333
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1472856,
-        "rssDeltaBytes": 6291456
+        "heapDeltaBytes": 2074800,
+        "rssDeltaBytes": 6881280
       }
     }
   ]

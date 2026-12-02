@@ -33,6 +33,8 @@ RUNTIME_FILES = (
     "tree-sitter.json",
 )
 
+OPTIONAL_RUNTIME_FILES = ("src/scanner.c",)
+
 GENERATED_FILES = (
     "src/grammar.json",
     "src/node-types.json",
@@ -118,6 +120,13 @@ def copy_runtime(root: Path, destination: Path) -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
 
+    for relative in OPTIONAL_RUNTIME_FILES:
+        source = root / relative
+        if source.is_file():
+            target = destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+
     for index, relative in enumerate(FIXTURES):
         source = root / relative
         if not source.is_file():
@@ -173,10 +182,25 @@ def generated_hashes(root: Path) -> dict[str, str]:
     return hashes
 
 
-def npm_env() -> dict[str, str]:
+def npm_env(node: str = "node") -> dict[str, str]:
     env = os.environ.copy()
     env["npm_config_audit"] = "false"
     env["npm_config_fund"] = "false"
+    cc = env.get("CC", "")
+    cxx = env.get("CXX", "")
+    if "clang" in cc or "clang" in cxx:
+        # GCC-built Node injects GCC-only flags (such as -flto=4) via common.gypi.
+        probe = subprocess.run(
+            [node, "-p", "process.config.variables.clang"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if probe.returncode == 0 and probe.stdout.strip() == "0":
+            if "clang" in cc:
+                env.pop("CC", None)
+            if "clang" in cxx:
+                env.pop("CXX", None)
     return env
 
 
@@ -191,7 +215,7 @@ def main(argv: list[str]) -> int:
             before = generated_hashes(root)
             prepare_runtime_package(root)
             assert_no_cli_dependency(root)
-            env = npm_env()
+            env = npm_env(node)
 
             run(
                 [npm, "install", "--no-audit", "--no-fund"],
