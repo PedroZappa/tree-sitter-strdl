@@ -47,25 +47,41 @@ module.exports = {
   _template_string: ($) => alias($._pattern_template_string, $.template_string),
 
   _pattern_template_string: ($) =>
+    choice(
+      $._interpolated_pattern_template_string,
+      $._static_pattern_template_string,
+    ),
+
+  _mini_template_static_element: ($) =>
+    choice(
+      field("element", $.mini_step),
+      field("element", $.mini_rest),
+      field("element", $.mini_subsequence),
+      field("element", $.mini_slow_sequence),
+      field("element", $.mini_polymeter),
+      field("element", $.mini_weight),
+      field("element", $.mini_replicate),
+      field("element", $.mini_degrade),
+      field("element", $.mini_fast),
+      field("element", $.mini_slow),
+      field("element", $.mini_stack),
+      field("element", $.mini_choice),
+      field("element", $.mini_feet),
+      field("text", token(prec(3, ESCAPED_CHARACTER))),
+    ),
+
+  _static_pattern_template_string: ($) =>
+    seq("`", repeat($._mini_template_static_element), "`"),
+
+  _interpolated_pattern_template_string: ($) =>
     seq(
       "`",
-      repeat(
-        choice(
-          field("element", $.mini_step),
-          field("element", $.mini_rest),
-          field("element", $.mini_subsequence),
-          field("element", $.mini_slow_sequence),
-          field("element", $.mini_polymeter),
-          field("element", $.mini_weight),
-          field("element", $.mini_replicate),
-          field("element", $.mini_degrade),
-          field("element", $.mini_fast),
-          field("element", $.mini_slow),
-          field("element", $.mini_stack),
-          field("element", $.mini_choice),
-          field("element", $.mini_feet),
-          field("text", token(prec(3, ESCAPED_CHARACTER))),
+      $._interpolated_template_start,
+      repeat(alias($._template_chars, $.template_chars)),
+      repeat1(
+        seq(
           field("substitution", $.template_substitution),
+          repeat(alias($._template_chars, $.template_chars)),
         ),
       ),
       "`",

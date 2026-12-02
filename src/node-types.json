@@ -3101,6 +3101,10 @@
       "required": false,
       "types": [
         {
+          "type": "template_chars",
+          "named": true
+        },
+        {
           "type": "template_substitution",
           "named": true
         }
@@ -3645,6 +3649,10 @@
   {
     "type": "return",
     "named": false
+  },
+  {
+    "type": "template_chars",
+    "named": true
   },
   {
     "type": "try",

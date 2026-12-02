@@ -6,10 +6,8 @@ unfinished template literal with trailing newline
 ---
 
 (source_file
-  (expression_statement
-    (template_string
-      element: (mini_step)
-      (MISSING "`"))))
+  (ERROR
+    (mini_step)))
 
 ==================
 unfinished template after completed substitution
@@ -20,7 +18,7 @@ unfinished template after completed substitution
 (source_file
   (expression_statement
     (template_string
-      element: (mini_step)
+      (template_chars)
       substitution: (template_substitution
         expression: (identifier))
       (MISSING "`"))))

@@ -72,10 +72,8 @@ known limitation: untagged template at EOF
 ---
 
 (source_file
-  (expression_statement
-    (template_string
-      element: (mini_step)
-      (MISSING "`"))))
+  (ERROR
+    (mini_step)))
 
 ==================
 known limitation: unfinished template substitution
@@ -85,7 +83,7 @@ known limitation: unfinished template substitution
 
 (source_file
   (ERROR
-    element: (mini_step)
+    (template_chars)
     (identifier)))
 
 ==================

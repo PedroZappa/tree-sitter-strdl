@@ -136,15 +136,7 @@ comment markers inside template text
 (source_file
   (expression_statement
     (template_string
-      element: (mini_step)
-      element: (mini_rest)
-      element: (mini_rest)
-      element: (mini_step)
-      element: (mini_step)
-      element: (mini_step)
-      element: (mini_step)
-      element: (mini_step)
-      element: (mini_step)
+      (template_chars)
       substitution: (template_substitution
         expression: (call_expression
           function: (identifier)

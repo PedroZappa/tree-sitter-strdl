@@ -13,6 +13,8 @@ const patternContexts = require("./grammar/pattern_contexts.js");
 module.exports = grammar({
   name: "strudel",
 
+  externals: ($) => [$._interpolated_template_start],
+
   extras: ($) => [/[\s\n]/, $.comment],
 
   precedences: () => [
@@ -44,8 +46,8 @@ module.exports = grammar({
     // contiguous static chunk to become a separator-delimited mini group or a
     // postfix-modified slice. GLR resolves the shared slice prefix once the
     // following separator or operator token distinguishes the interpretations.
-    [$._mini_slice, $._pattern_template_string],
-    [$._mini_operated_slice, $._pattern_template_string],
+    [$._mini_slice, $._mini_template_static_element],
+    [$._mini_operated_slice, $._mini_template_static_element],
     [$._mini_operated_slice, $.mini_degrade],
     [$._mini_operated_slice, $.mini_replicate],
     [$._mini_operated_slice, $.mini_weight],

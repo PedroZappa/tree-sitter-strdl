@@ -9,8 +9,8 @@
       "description": "Committed representative Strudel composition used by query and incremental harnesses.",
       "path": "test/fixtures/test.strdl",
       "expected_clean": true,
-      "bytes": 2854,
-      "sha256": "2ecf5cc379a062280bcfcb30720f5bdd5e367fa4ab61e2f7acea229cd3b92f5d"
+      "bytes": 2838,
+      "sha256": "f5120dd7155ac29648d7b488596facd504736f8b3a285a2ed70d86041b3180d4"
     },
     {
       "id": "representative-local",

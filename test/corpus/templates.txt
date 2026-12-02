@@ -7,10 +7,9 @@ template interpolation
 (source_file
   (expression_statement
     (template_string
-      element: (mini_step)
+      (template_chars)
       substitution: (template_substitution
         expression: (identifier)))))
-
 ==================
 tagged template
 ==================
@@ -23,3 +22,42 @@ await loadCsound`instr CoolSynth`
       tag: (await_expression
         argument: (identifier))
       template: (template_string))))
+
+==================
+conservative interpolated template
+==================
+
+s(`bd ${x} sd`)
+s(`bd ${x}*2 sd`)
+s(`${a} | ${b}`)
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          (template_chars)
+          substitution: (template_substitution
+            expression: (identifier))
+          (template_chars)))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          (template_chars)
+          substitution: (template_substitution
+            expression: (identifier))
+          (template_chars)))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          substitution: (template_substitution
+            expression: (identifier))
+          (template_chars)
+          substitution: (template_substitution
+            expression: (identifier)))))))
