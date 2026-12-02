@@ -3027,60 +3027,12 @@
     "type": "template_string",
     "named": true,
     "fields": {
-      "element": {
-        "multiple": true,
+      "pattern": {
+        "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "mini_choice",
-            "named": true
-          },
-          {
-            "type": "mini_degrade",
-            "named": true
-          },
-          {
-            "type": "mini_fast",
-            "named": true
-          },
-          {
-            "type": "mini_feet",
-            "named": true
-          },
-          {
-            "type": "mini_polymeter",
-            "named": true
-          },
-          {
-            "type": "mini_replicate",
-            "named": true
-          },
-          {
-            "type": "mini_rest",
-            "named": true
-          },
-          {
-            "type": "mini_slow",
-            "named": true
-          },
-          {
-            "type": "mini_slow_sequence",
-            "named": true
-          },
-          {
-            "type": "mini_stack",
-            "named": true
-          },
-          {
-            "type": "mini_step",
-            "named": true
-          },
-          {
-            "type": "mini_subsequence",
-            "named": true
-          },
-          {
-            "type": "mini_weight",
+            "type": "mini_pattern",
             "named": true
           }
         ]

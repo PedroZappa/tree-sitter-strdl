@@ -33,7 +33,9 @@ export default `x`
 (source_file
   (export_declaration
     value: (template_string
-      element: (mini_step))))
+      pattern: (mini_pattern
+        body: (mini_sequence
+          element: (mini_step))))))
 
 ==================
 top-level await

@@ -29,7 +29,9 @@ setCpm(.5)
       function: (identifier)
       arguments: (arguments
         argument: (template_string
-          element: (mini_step))
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))
         argument: (number)
         argument: (number)
         argument: (array

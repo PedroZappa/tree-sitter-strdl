@@ -58,13 +58,17 @@ s(`a\\b`)
       function: (identifier)
       arguments: (arguments
         argument: (template_string
-          element: (mini_step)))))
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
         argument: (template_string
-          element: (mini_step))))))
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
 
 ==================
 escaped substitution remains literal
@@ -80,11 +84,14 @@ s(`bd \${voice} sd`)
       function: (identifier)
       arguments: (arguments
         argument: (template_string
-          element: (mini_step)
-          element: (mini_polymeter
+          pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step)))
-          element: (mini_step))))))
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_polymeter
+                body: (mini_sequence
+                  element: (mini_step)))
+              element: (mini_step))))))))
 
 ==================
 unicode and mixed escapes

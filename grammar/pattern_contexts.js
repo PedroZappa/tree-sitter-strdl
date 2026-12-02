@@ -52,26 +52,8 @@ module.exports = {
       $._static_pattern_template_string,
     ),
 
-  _mini_template_static_element: ($) =>
-    choice(
-      field("element", $.mini_step),
-      field("element", $.mini_rest),
-      field("element", $.mini_subsequence),
-      field("element", $.mini_slow_sequence),
-      field("element", $.mini_polymeter),
-      field("element", $.mini_weight),
-      field("element", $.mini_replicate),
-      field("element", $.mini_degrade),
-      field("element", $.mini_fast),
-      field("element", $.mini_slow),
-      field("element", $.mini_stack),
-      field("element", $.mini_choice),
-      field("element", $.mini_feet),
-      field("text", token(prec(3, ESCAPED_CHARACTER))),
-    ),
-
   _static_pattern_template_string: ($) =>
-    seq("`", repeat($._mini_template_static_element), "`"),
+    seq("`", optional(field("pattern", $.mini_pattern)), "`"),
 
   _interpolated_pattern_template_string: ($) =>
     seq(

@@ -169,20 +169,21 @@ s(`bd(3,8) [sd(5,8,2)]`)
       function: (identifier)
       arguments: (arguments
         argument: (template_string
-          element: (mini_stack
-            element: (mini_sequence
-              element: (mini_step))
-            element: (mini_sequence
-              element: (mini_step)
-              element: (mini_subsequence
-                body: (mini_pattern
-                  body: (mini_stack
-                    element: (mini_sequence
-                      element: (mini_step))
-                    element: (mini_sequence
-                      element: (mini_step))
-                    element: (mini_sequence
-                      element: (mini_step))))))))))))
+          pattern: (mini_pattern
+            body: (mini_stack
+              element: (mini_sequence
+                element: (mini_step))
+              element: (mini_sequence
+                element: (mini_step)
+                element: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_stack
+                      element: (mini_sequence
+                        element: (mini_step))
+                      element: (mini_sequence
+                        element: (mini_step))
+                      element: (mini_sequence
+                        element: (mini_step)))))))))))))
 
 ==================
 integrated strudel pattern

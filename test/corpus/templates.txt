@@ -61,3 +61,71 @@ s(`${a} | ${b}`)
           (template_chars)
           substitution: (template_substitution
             expression: (identifier)))))))
+
+==================
+substitution-free template parses as mini_pattern
+==================
+
+s(`bd <sd cp> {hh, oh}%4`)
+s(`bd@2/3?`)
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_slow_sequence
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step)))
+              element: (mini_polymeter
+                body: (mini_sequence
+                  element: (mini_step))
+                body: (mini_sequence
+                  element: (mini_step))
+                steps: (mini_step))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_degrade
+                operand: (mini_slow
+                  operand: (mini_weight
+                    operand: (mini_step)
+                    amount: (mini_number))
+                  amount: (mini_number))))))))))
+
+==================
+interpolated template with escaped dollar and nested static template
+==================
+
+s(`bd \${lit} ${pick(`hh oh`)} sd`)
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          (template_chars)
+          (template_chars)
+          (template_chars)
+          substitution: (template_substitution
+            expression: (call_expression
+              function: (identifier)
+              arguments: (arguments
+                argument: (template_string
+                  pattern: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_step)
+                      element: (mini_step)))))))
+          (template_chars))))))

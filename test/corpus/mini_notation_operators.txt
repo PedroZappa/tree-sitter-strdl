@@ -313,16 +313,18 @@ s(`bd*2 [sd hh]/2`)
       function: (identifier)
       arguments: (arguments
         argument: (template_string
-          element: (mini_fast
-            operand: (mini_step)
-            amount: (mini_number))
-          element: (mini_slow
-            operand: (mini_subsequence
-              body: (mini_pattern
-                body: (mini_sequence
-                  element: (mini_step)
-                  element: (mini_step))))
-            amount: (mini_number)))))))
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_step)
+                amount: (mini_number))
+              element: (mini_slow
+                operand: (mini_subsequence
+                  body: (mini_pattern
+                    body: (mini_sequence
+                      element: (mini_step)
+                      element: (mini_step))))
+                amount: (mini_number)))))))))
 
 ==================
 integrated strudel pattern

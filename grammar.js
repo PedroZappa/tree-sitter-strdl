@@ -42,12 +42,6 @@ module.exports = grammar({
     [$._new_constructor, $._primary_expression],
     [$._expression, $._new_constructor],
     [$.array_pattern, $.array],
-    // Template patterns keep their flat element list while also allowing a
-    // contiguous static chunk to become a separator-delimited mini group or a
-    // postfix-modified slice. GLR resolves the shared slice prefix once the
-    // following separator or operator token distinguishes the interpretations.
-    [$._mini_slice, $._mini_template_static_element],
-    [$._mini_operated_slice, $._mini_template_static_element],
     [$._mini_operated_slice, $.mini_degrade],
     [$._mini_operated_slice, $.mini_replicate],
     [$._mini_operated_slice, $.mini_weight],
