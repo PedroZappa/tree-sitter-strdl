@@ -68,7 +68,19 @@
 ; Literals
 (string) @string
 (number) @number
+(mini_number) @number
 (comment) @comment
+
+; Mini-notation: distinctive constructs receive dedicated captures. Operator,
+; delimiter, and bracket tokens keep their existing generic captures, and
+; mini_number shares @number with JavaScript numeric literals.
+(mini_slow_sequence) @mini.slow_sequence
+(mini_polymeter) @mini.polymeter
+(mini_euclidean) @mini.euclidean
+(mini_choice) @mini.choice
+(mini_stack) @mini.stack
+(mini_tail) @mini.tail
+(mini_range) @mini.range
 
 ; Declarations and bindings
 (variable_declarator

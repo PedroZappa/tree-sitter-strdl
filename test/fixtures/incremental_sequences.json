@@ -2,7 +2,8 @@
   "version": 1,
   "fixtures": {
     "representative": "test/fixtures/test.strdl",
-    "compact": "test/fixtures/test-local.strdl"
+    "compact": "test/fixtures/test-local.strdl",
+    "mini": "test/fixtures/mini-notation.strdl"
   },
   "editFormat": {
     "op": "replace",
@@ -349,6 +350,130 @@
           "op": "replace",
           "old": "[2,stack(m1,dr),\n",
           "new": "[2,stack(m1,dr)],\n",
+          "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "mini-token-edit",
+      "fixture": "mini",
+      "description": "Replace a step token inside a recognized mini pattern string.",
+      "categories": ["replacement", "mini-token"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "bd sd, hh hh",
+          "new": "bd cp, hh hh",
+          "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "mini-delimiter-repair",
+      "fixture": "mini",
+      "description": "Delete and restore the closing bracket of a nested mini subsequence.",
+      "categories": ["malformed-state", "repair", "mini-delimiter"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "[e2 g2]",
+          "new": "[e2 g2",
+          "occurrence": 0
+        },
+        {
+          "op": "replace",
+          "old": "[e2 g2",
+          "new": "[e2 g2]",
+          "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "mini-operator-edit",
+      "fixture": "mini",
+      "description": "Change the numeric amount of a fast operator applied to a nested group.",
+      "categories": ["replacement", "mini-operator"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "[hh hh]*2",
+          "new": "[hh hh]*3",
+          "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "mini-nested-group-edit",
+      "fixture": "mini",
+      "description": "Edit a step inside a subsequence nested within a slow sequence.",
+      "categories": ["nested-edit", "mini-group"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "<c2 [e2 g2]>",
+          "new": "<c2 [e2 a2]>",
+          "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "surrounding-js-edit",
+      "fixture": "mini",
+      "description": "Change a JavaScript method argument beside a mini pattern and verify the pattern tree is stable.",
+      "categories": ["replacement", "surrounding-js"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": ".gain(0.8)",
+          "new": ".gain(0.9)",
+          "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "mini-malformed-intermediate",
+      "fixture": "mini",
+      "description": "Delete and restore a fast-operator amount, passing through an incomplete operator.",
+      "categories": ["malformed-state", "repair", "mini-operator"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "[hh hh]*2",
+          "new": "[hh hh]*",
+          "occurrence": 0
+        },
+        {
+          "op": "replace",
+          "old": "[hh hh]*",
+          "new": "[hh hh]*2",
+          "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "mini-template-token-edit",
+      "fixture": "mini",
+      "description": "Replace a step inside a substitution-free template pattern.",
+      "categories": ["replacement", "mini-template"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "<sd cp>",
+          "new": "<sd hh>",
+          "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "mini-substitution-edit",
+      "fixture": "mini",
+      "description": "Rename an identifier inside a template substitution beside conservative static chunks.",
+      "categories": ["replacement", "mini-template", "substitution"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "voice",
+          "new": "sample",
           "occurrence": 0
         }
       ]

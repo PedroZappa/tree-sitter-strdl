@@ -16,7 +16,7 @@ There is no `queries/injections.scm` or `queries/tags.scm`. The `injection-regex
 - Highlight captures describe syntactic roles in the public concrete syntax tree. They follow Tree-sitter highlight naming conventions and do not identify Strudel API functions or infer runtime meaning.
 - A source range receives at most one capture from `highlights.scm`. Nested captures on different nodes are allowed, and consumers that highlight by byte range must apply their own priority policy.
 - Locals captures use Tree-sitter's fixed `local.*` names for scopes, definitions, and references. A definition and a reference may legitimately overlap on the same identifier because the reference rule is deliberately broad.
-- Mini-notation, kabelsalat payloads, and tagged-template bodies remain opaque literal or template content. No query parses their contents or assigns semantic meaning.
+- Kabelsalat payloads and tagged-template bodies remain opaque literal or template content. Mini-notation uses a hybrid vocabulary: generic operator, delimiter, bracket, and number captures apply inside recognized patterns, and seven distinctive mini constructs have dedicated `@mini.*` captures. Queries still do not evaluate patterns or assign semantic meaning.
 - Queries must not depend on editor-specific concepts or hardcode Strudel API names.
 
 The full capture inventories and stability notes are in [highlight captures](highlight-captures.md) and [locals captures](locals-captures.md).

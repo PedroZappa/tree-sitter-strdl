@@ -54,7 +54,7 @@ PARSER := $(SRC_DIR)/parser.c
 EXTRAS := $(filter-out $(PARSER),$(wildcard $(SRC_DIR)/*.c))
 OBJS := $(patsubst %.c,%.o,$(PARSER) $(EXTRAS))
 QUERIES := $(wildcard $(QUERY_DIR)/*.scm)
-FIXTURES := test/fixtures/test.strdl test/fixtures/test-local.strdl test/fixtures/comments.strdl
+FIXTURES := test/fixtures/test.strdl test/fixtures/test-local.strdl test/fixtures/comments.strdl test/fixtures/mini-notation.strdl
 QUERY_DETERMINISM_FIXTURES := test/query/determinism.strdl
 QUERY_EXECUTION_FIXTURES := $(FIXTURES) $(QUERY_DETERMINISM_FIXTURES)
 REGRESSION_INVENTORY := test/fixtures/regression_inventory.json
@@ -212,6 +212,14 @@ test-query-execution: lib$(LANGUAGE_NAME).$(SOEXT)	## Assert query captures on r
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/template_substitution_identifiers.scm variable "substitution identifiers" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/string_literals.scm string "strings" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/number_literals.scm number "numbers" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/mini_notation_slow_sequence.scm mini.slow_sequence "mini slow sequences" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/mini_notation_polymeter.scm mini.polymeter "mini polymeters" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/mini_notation_euclidean.scm mini.euclidean "mini euclidean rhythms" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/mini_notation_tail.scm mini.tail "mini tails" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/mini_notation_range.scm mini.range "mini ranges" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/mini_notation_choice.scm mini.choice "mini choices" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/mini_notation_stack.scm mini.stack "mini stacks" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/mini_notation_number.scm number "mini numbers" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/locals.scm test/query/declaration_names.scm local.definition.var "variable declarations" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/locals.scm test/query/arrow_parameters.scm local.definition.parameter "arrow parameters" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/locals.scm test/query/call_identifiers.scm local.reference "call identifiers" $(QUERY_EXECUTION_FIXTURES)

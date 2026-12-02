@@ -1,0 +1,8 @@
+const drums = s("bd sd, hh hh").gain(0.8)
+const bass = note("<c2 [e2 g2]>").slow(2)
+$: s("bd(3,8) [hh hh]*2").fast(2)
+const pad = s(`bd <sd cp> {hh, oh}%4`)
+const dyn = s(`bd ${voice} sd`)
+const lead = n("0 2 4 ~").degradeBy(0.2)
+const alt = s("bd | hh")
+const seq = s("0 .. 4")

@@ -2076,6 +2076,18 @@
         {
           "type": "SYMBOL",
           "name": "mini_slow"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_euclidean"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_tail"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mini_range"
         }
       ]
     },
@@ -2439,21 +2451,10 @@
             "type": "TOKEN",
             "content": {
               "type": "PREC",
-              "value": 3,
+              "value": 4,
               "content": {
                 "type": "STRING",
-                "value": "."
-              }
-            }
-          },
-          {
-            "type": "TOKEN",
-            "content": {
-              "type": "PREC",
-              "value": 3,
-              "content": {
-                "type": "STRING",
-                "value": "."
+                "value": ".."
               }
             }
           },
@@ -2502,7 +2503,7 @@
                       },
                       {
                         "type": "PATTERN",
-                        "value": "[^\\s\\[\\]\"`$<>%,{}|@*\\/!?\\\\]",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|@*\\/!?:\\\\]",
                         "flags": "u"
                       }
                     ]
@@ -2518,7 +2519,7 @@
                     },
                     {
                       "type": "PATTERN",
-                      "value": "[^\\s\\[\\]\"`$<>%,{}|.@*\\/!?\\\\]",
+                      "value": "[^\\s\\[\\]\"`$<>%,{}()|.@*\\/!?:\\\\]",
                       "flags": "u"
                     }
                   ]
@@ -2535,7 +2536,7 @@
                       },
                       {
                         "type": "PATTERN",
-                        "value": "[^\\s\\[\\]\"`$<>%,{}|@*\\/!?\\\\]",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|@*\\/!?:\\\\]",
                         "flags": "u"
                       }
                     ]
@@ -2563,7 +2564,7 @@
                       },
                       {
                         "type": "PATTERN",
-                        "value": "[^\\s\\[\\]\"`$<>%,{}|@*\\/!?\\\\]",
+                        "value": "[^\\s\\[\\]\"`$<>%,{}()|@*\\/!?:\\\\]",
                         "flags": "u"
                       }
                     ]

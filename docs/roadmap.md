@@ -160,33 +160,33 @@ These are answered one at a time. An answer here records a review decision; it d
 - [x] Localize unmatched delimiters, incomplete operators, and malformed patterns.
 - [x] Preserve surrounding JavaScript syntax around malformed patterns.
 - [x] Add mixed JavaScript/mini integration corpus cases.
-- [ ] Add incremental edit sequences for token, delimiter, operator, nested-group, surrounding-JS, and malformed-intermediate edits.
-- [ ] Verify incremental and fresh parses are equivalent at every edit step.
+- [x] Add incremental edit sequences for token, delimiter, operator, nested-group, surrounding-JS, and malformed-intermediate edits.
+- [x] Verify incremental and fresh parses are equivalent at every edit step.
 
 ### Phase 4 acceptance criteria
 
-- [ ] No arbitrary JavaScript string is misclassified under the approved recognition policy.
-- [ ] Invalid mini notation does not unnecessarily corrupt surrounding syntax.
-- [ ] Incomplete patterns remain parseable where Tree-sitter permits.
-- [ ] Incremental/fresh equivalence passes for the mini catalog.
+- [x] No arbitrary JavaScript string is misclassified under the approved recognition policy.
+- [x] Invalid mini notation does not unnecessarily corrupt surrounding syntax.
+- [x] Incomplete patterns remain parseable where Tree-sitter permits.
+- [x] Incremental/fresh equivalence passes for the mini catalog.
 
 ## Phase 5 — Queries and tooling
 
 **Deliverable:** stable consumer-facing query and node contract.
 
-- [ ] Extend `queries/highlights.scm` with mini captures.
-- [ ] Add `test/query/mini_notation_*.scm` probe queries.
-- [ ] Test compilation, captures, determinism, and registration.
-- [ ] Document mini node names, field names, and capture meanings.
-- [ ] Validate downstream node access without implementing LSP or semantic behavior.
-- [ ] Keep `injections.scm` absent unless decision 7 changes.
+- [x] Extend `queries/highlights.scm` with mini captures.
+- [x] Add `test/query/mini_notation_*.scm` probe queries.
+- [x] Test compilation, captures, determinism, and registration.
+- [x] Document mini node names, field names, and capture meanings.
+- [x] Validate downstream node access without implementing LSP or semantic behavior.
+- [x] Keep `injections.scm` absent unless decision 7 changes.
 
 ### Phase 5 acceptance criteria
 
-- [ ] Meaningful capturing works against representative patterns.
-- [ ] Query tests pass.
-- [ ] The syntax-tree contract is documented.
-- [ ] Queries remain free of semantic-analysis responsibilities.
+- [x] Meaningful capturing works against representative patterns.
+- [x] Query tests pass.
+- [x] The syntax-tree contract is documented.
+- [x] Queries remain free of semantic-analysis responsibilities.
 
 ## Phase 6 — Performance and reliability
 
@@ -292,6 +292,9 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-12-02 — Phase 4 — Decision 6 templates: finalized substitution-free untagged templates as a single `pattern: (mini_pattern)` tree and interpolated untagged templates as `template_chars` chunks plus `template_substitution` fields, with no mini structure invented across substitution boundaries. Corrected four stale corpus expectations (escaped `\${...}` in `mini_notation_escapes.txt` and `mini_notation_recognition.txt`, the `separators in templates` tree, and the interpolated chunk counts in `templates.txt`) and updated `docs/mini-notation.md` to document the new tree, the two template node types, and the two new inventory rows. `make test` passed 229/229 corpus cases; regeneration was byte-identical; `make check-format`, `make check-static`, `make test-incremental`, `make test-query`, `make test-regressions`, and `make test-recovery` passed.
 - 2026-12-02 — Phase 4 — error localization: under the approved decision to keep Tree-sitter's generic error recovery (no new node types), added `test/corpus/recovery_mini_notation.txt` with 10 permanent cases covering trailing `*`, `/`, and `!` operators, unmatched `[`, `<`, `{`, and nested `[` delimiters, a dangling separator after a choice, malformed patterns between surrounding declarations, and a valid call after a malformed pattern. Expected trees were generated from the Node binding so zero-width `MISSING` delimiters are recorded explicitly. No grammar change was needed; errors stay inside the recognized literal and surrounding JavaScript parses normally. `make test` passed 239/239 corpus cases and `make test-recovery` passed.
 - 2026-12-02 — Phase 4 — integration coverage: added `test/corpus/mini_notation_integration.txt` with 9 mixed JavaScript/mini cases covering chained calls in declarations, labeled statements with nested mini calls, arrays of patterns with arrow callbacks, object values with mini patterns, destructuring with conservative interpolation, protected module specifiers beside mini arguments, conditional pattern choice, template patterns with arrow layers and object arguments, and a multi-statement arrangement with `export default`. Expectations were generated from the current CLI parser because the locally built Node addon is stale relative to `src/parser.c`. The module specifier remains an ordinary string while mini arguments expose `pattern` nodes. No grammar change was needed. `make test` passed 248/248 corpus cases.
+- 2026-12-02 — Phase 4 — incremental catalog: added `test/fixtures/mini-notation.strdl` and eight sequences to `test/fixtures/incremental_sequences.json` covering mini step-token replacement, unmatched and restored nested delimiters, operator amount edits, nested-group edits, surrounding JavaScript edits, malformed intermediate operator states, substitution-free template edits, and substitution renames inside interpolated templates. `make test-incremental` compared incremental and fresh trees at every step: 29/29 sequences, 39 steps, 7 malformed intermediate steps, 29/29 final sources clean and equivalent. Phase 4 items 163 and 164 and all four Phase 4 acceptance criteria are now satisfied. No grammar change was needed.
+- 2026-12-02 — Phase 2/3 correction — restore reachable syntax nodes: discovered that `mini_euclidean`, `mini_tail`, and `mini_range` were defined in `grammar/mini_notation.js` but unreachable from `_mini_slice` after commit `e996b52`, so no parse tree contained them and `src/node-types.json` omitted them. Restored them to `_mini_slice`, restored `(`/`)`/`:` exclusions in `STEP_CHARACTER` and `NON_DOT_STEP_CHARACTER`, and replaced the two-feet range representation with a dedicated `RANGE_OPERATOR` (`..`) token. `make generate` succeeded; 20 corpus cases across 8 files were regenerated from the current parser (including `MISSING` and `ERROR` nodes via a rebuilt Node addon). `make test` passed 248/248; `make test-incremental` 29/29; `make test-recovery`, `make test-query`, `make check-format`, and `make check-static` passed. The restored trees match the pre-regression corpus shapes.
+- 2026-12-02 — Phase 5 — queries and tooling: under the approved hybrid capture policy, added seven dedicated captures to `queries/highlights.scm` (`@mini.slow_sequence`, `@mini.polymeter`, `@mini.euclidean`, `@mini.choice`, `@mini.stack`, `@mini.tail`, `@mini.range`) and extended `@number` to `mini_number`; generic token captures continue to cover mini operators and delimiters. Added eight `test/query/mini_notation_*.scm` probes using the public `body`, `element`, `operand`, `pulse`, `step`, and `amount` fields, registered them in `Makefile`, and added the mini fixture to `FIXTURES`. Updated `docs/highlight-captures.md` (23 named captures), `docs/queries.md`, and the roadmap. `make test-query` verified 13 slow sequences, 1 polymeter, 3 Euclidean rhythms, 36 tails, 1 range, 1 choice, 13 stacks, and 8 mini numbers; compilation, determinism (1499 captures across 1499 ranges), registration, and negative controls passed. `queries/injections.scm` remains absent under decision 7. All Phase 5 items and acceptance criteria are satisfied.
 
 ## Historical anchor compatibility
 

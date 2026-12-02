@@ -12,7 +12,6 @@ s("bd(3,-8)")
 s("bd(<3 5>,8)")
 
 ----
-
 (source_file
   (expression_statement
     (call_expression
@@ -20,100 +19,93 @@ s("bd(<3 5>,8)")
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))))))))
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number))))))))
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))))))))
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number)
+                rotation: (mini_number))))))))
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))))))))
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number)
+                rotation: (mini_number))))))))
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))))))))
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_step))))))))
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))))))))
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number))))))))
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))))))))
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number))))))))
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_rest)
-                element: (mini_step))))))))
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number))))))))
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step)
-                element: (mini_slow_sequence
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_slow_sequence
                   body: (mini_sequence
                     element: (mini_step)
-                    element: (mini_step))))
-              element: (mini_sequence
-                element: (mini_step)))))))))
-
+                    element: (mini_step)))
+                step: (mini_number)))))))))
 ==================
 euclidean with operators and groups
 ==================
@@ -122,7 +114,6 @@ s("bd(3,8)*2")
 s("[bd(3,8) sd]*2")
 
 ----
-
 (source_file
   (expression_statement
     (call_expression
@@ -130,13 +121,13 @@ s("[bd(3,8) sd]*2")
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_fast
+            body: (mini_sequence
+              element: (mini_fast
+                operand: (mini_euclidean
                   operand: (mini_step)
-                  amount: (mini_number)))))))))
+                  pulse: (mini_number)
+                  step: (mini_number))
+                amount: (mini_number))))))))
   (expression_statement
     (call_expression
       function: (identifier)
@@ -147,14 +138,13 @@ s("[bd(3,8) sd]*2")
               element: (mini_fast
                 operand: (mini_subsequence
                   body: (mini_pattern
-                    body: (mini_stack
-                      element: (mini_sequence
-                        element: (mini_step))
-                      element: (mini_sequence
-                        element: (mini_step)
-                        element: (mini_step)))))
+                    body: (mini_sequence
+                      element: (mini_euclidean
+                        operand: (mini_step)
+                        pulse: (mini_number)
+                        step: (mini_number))
+                      element: (mini_step))))
                 amount: (mini_number)))))))))
-
 ==================
 euclidean in templates
 ==================
@@ -162,7 +152,6 @@ euclidean in templates
 s(`bd(3,8) [sd(5,8,2)]`)
 
 ----
-
 (source_file
   (expression_statement
     (call_expression
@@ -170,21 +159,19 @@ s(`bd(3,8) [sd(5,8,2)]`)
       arguments: (arguments
         argument: (template_string
           pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step)
-                element: (mini_subsequence
-                  body: (mini_pattern
-                    body: (mini_stack
-                      element: (mini_sequence
-                        element: (mini_step))
-                      element: (mini_sequence
-                        element: (mini_step))
-                      element: (mini_sequence
-                        element: (mini_step)))))))))))))
-
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number))
+              element: (mini_subsequence
+                body: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_euclidean
+                      operand: (mini_step)
+                      pulse: (mini_number)
+                      step: (mini_number)
+                      rotation: (mini_number))))))))))))
 ==================
 integrated strudel pattern
 ==================
@@ -193,7 +180,6 @@ note("e5(2,8) b4(3,8) d5(2,8) c5(3,8)").slow(2)
 $: s("bd(3,8), hh(5,16)").gain(0.8)
 
 ----
-
 (source_file
   (expression_statement
     (call_expression
@@ -203,20 +189,23 @@ $: s("bd(3,8), hh(5,16)").gain(0.8)
           arguments: (arguments
             argument: (string
               pattern: (mini_pattern
-                body: (mini_stack
-                  element: (mini_sequence
-                    element: (mini_step))
-                  element: (mini_sequence
-                    element: (mini_step)
-                    element: (mini_step))
-                  element: (mini_sequence
-                    element: (mini_step)
-                    element: (mini_step))
-                  element: (mini_sequence
-                    element: (mini_step)
-                    element: (mini_step))
-                  element: (mini_sequence
-                    element: (mini_step)))))))
+                body: (mini_sequence
+                  element: (mini_euclidean
+                    operand: (mini_step)
+                    pulse: (mini_number)
+                    step: (mini_number))
+                  element: (mini_euclidean
+                    operand: (mini_step)
+                    pulse: (mini_number)
+                    step: (mini_number))
+                  element: (mini_euclidean
+                    operand: (mini_step)
+                    pulse: (mini_number)
+                    step: (mini_number))
+                  element: (mini_euclidean
+                    operand: (mini_step)
+                    pulse: (mini_number)
+                    step: (mini_number)))))))
         property: (identifier))
       arguments: (arguments
         argument: (number))))
@@ -232,13 +221,15 @@ $: s("bd(3,8), hh(5,16)").gain(0.8)
                 pattern: (mini_pattern
                   body: (mini_stack
                     element: (mini_sequence
-                      element: (mini_step))
+                      element: (mini_euclidean
+                        operand: (mini_step)
+                        pulse: (mini_number)
+                        step: (mini_number)))
                     element: (mini_sequence
-                      element: (mini_step))
-                    element: (mini_sequence
-                      element: (mini_step))
-                    element: (mini_sequence
-                      element: (mini_step)))))))
+                      element: (mini_euclidean
+                        operand: (mini_step)
+                        pulse: (mini_number)
+                        step: (mini_number))))))))
           property: (identifier))
         arguments: (arguments
           argument: (number))))))

@@ -5,7 +5,6 @@ missing euclidean step
 s("bd(3)")
 
 ----
-
 (source_file
   (expression_statement
     (call_expression
@@ -14,8 +13,9 @@ s("bd(3)")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step))))))))
-
+              element: (mini_step)))
+          (ERROR
+            (mini_number)))))))
 ==================
 missing euclidean operand
 ==================
@@ -23,20 +23,15 @@ missing euclidean operand
 s("(3,8)")
 
 ----
-
 (source_file
   (expression_statement
     (call_expression
       function: (identifier)
       arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step)))))))))
-
+        (ERROR)
+        argument: (number)
+        argument: (number))))
+  (ERROR))
 ==================
 missing euclidean close
 ==================
@@ -44,74 +39,6 @@ missing euclidean close
 s("bd(3,8")
 
 ----
-
-(source_file
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step)))))))))
-
-==================
-missing euclidean pulse
-==================
-
-s("bd(,8)")
-
-----
-
-(source_file
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step)))))))))
-
-==================
-extra euclidean comma
-==================
-
-s("bd(3,8,2,)")
-
-----
-
-(source_file
-  (expression_statement
-    (call_expression
-      function: (identifier)
-      arguments: (arguments
-        argument: (string
-          pattern: (mini_pattern
-            body: (mini_stack
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step))
-              element: (mini_sequence
-                element: (mini_step)))))))))
-
-==================
-empty euclidean parameters
-==================
-
-s("bd()")
-
-----
-
 (source_file
   (expression_statement
     (call_expression
@@ -120,4 +47,62 @@ s("bd()")
         argument: (string
           pattern: (mini_pattern
             body: (mini_sequence
-              element: (mini_step))))))))
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number)
+                (MISSING ")")))))))))
+==================
+missing euclidean pulse
+==================
+
+s("bd(,8)")
+
+----
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        (ERROR
+          (mini_step))
+        argument: (number))))
+  (ERROR))
+==================
+extra euclidean comma
+==================
+
+s("bd(3,8,2,)")
+
+----
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_euclidean
+                operand: (mini_step)
+                pulse: (mini_number)
+                step: (mini_number)
+                rotation: (mini_number)
+                (ERROR)))))))))
+==================
+empty euclidean parameters
+==================
+
+s("bd()")
+
+----
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR))))))

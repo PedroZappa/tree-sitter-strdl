@@ -27,11 +27,12 @@
  * precedence operator token lets a standalone `_2` modify a preceding slice.
  */
 const ESCAPED_CHARACTER = /\\./u;
-const STEP_CHARACTER = /[^\s\[\]"`$<>%,{}|@*\/!?\\]/u;
-const NON_DOT_STEP_CHARACTER = /[^\s\[\]"`$<>%,{}|.@*\/!?\\]/u;
+const STEP_CHARACTER = /[^\s\[\]"`$<>%,{}()|@*\/!?:\\]/u;
+const NON_DOT_STEP_CHARACTER = /[^\s\[\]"`$<>%,{}()|.@*\/!?:\\]/u;
 const DOT_STEP_START = /\.[0-9A-Za-z_~#^-]/u;
 const COMMENT_MARKER = choice("//", "/*", "*/");
 const FEET_SEPARATOR = token(prec(3, "."));
+const RANGE_OPERATOR = token(prec(4, ".."));
 const WEIGHT_OPERATOR = token(prec(4, "_"));
 
 module.exports = {
@@ -85,6 +86,9 @@ module.exports = {
       $.mini_degrade,
       $.mini_fast,
       $.mini_slow,
+      $.mini_euclidean,
+      $.mini_tail,
+      $.mini_range,
     ),
 
   mini_weight: ($) =>
@@ -178,16 +182,14 @@ module.exports = {
       ),
     ),
 
-  // Upstream `..` is a range operator. It is represented by two feet
-  // separators so whitespace controls whether dots stay in a step or form a
-  // range, matching upstream tokenization.
+  // Upstream `..` is a range operator. A dedicated token keeps it distinct
+  // from single-dot feet separators while periods inside steps remain opaque.
   mini_range: ($) =>
     prec.left(
       1,
       seq(
         field("operand", $._mini_operated_slice),
-        FEET_SEPARATOR,
-        FEET_SEPARATOR,
+        RANGE_OPERATOR,
         field("element", $._mini_operated_slice),
       ),
     ),

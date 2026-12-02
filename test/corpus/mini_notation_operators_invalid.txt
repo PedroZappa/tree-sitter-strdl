@@ -43,20 +43,13 @@ leading fast operator
 s("*2")
 
 ----
-
 (source_file
   (expression_statement
     (binary_expression
       left: (identifier)
       (ERROR)
       right: (number)))
-  (expression_statement
-    (string
-      pattern: (mini_pattern
-        body: (mini_sequence
-          element: (mini_step)))
-      (MISSING """))))
-
+  (ERROR))
 ==================
 double fast operator
 ==================
@@ -64,7 +57,6 @@ double fast operator
 s("bd**2")
 
 ----
-
 (source_file
   (expression_statement
     (call_expression

@@ -10,7 +10,6 @@ let m2 =
   ).fast(2)
 
 ----
-
 (source_file
   (variable_declaration
     declarator: (variable_declarator
@@ -68,7 +67,9 @@ let m2 =
                         argument: (string
                           pattern: (mini_pattern
                             body: (mini_sequence
-                              element: (mini_step))))))
+                              element: (mini_tail
+                                operand: (mini_step)
+                                element: (mini_step)))))))
                     property: (identifier))
                   arguments: (arguments
                     argument: (number))))
@@ -84,7 +85,9 @@ let m2 =
                         argument: (string
                           pattern: (mini_pattern
                             body: (mini_sequence
-                              element: (mini_step))))))
+                              element: (mini_tail
+                                operand: (mini_step)
+                                element: (mini_step)))))))
                     property: (identifier))
                   arguments: (arguments
                     argument: (number))))))
