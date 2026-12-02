@@ -1,0 +1,114 @@
+==================
+raw escapes stay opaque in strings
+==================
+
+s("bd\tsd")
+s("bd\nsd")
+s("a\\b")
+s("bd\"hh")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
+
+==================
+raw escapes stay opaque in templates
+==================
+
+s(`bd\`sd`)
+s(`a\\b`)
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          element: (mini_step)))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          element: (mini_step))))))
+
+==================
+escaped substitution remains literal
+==================
+
+s(`bd \${voice} sd`)
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (template_string
+          element: (mini_step)
+          element: (mini_polymeter
+            body: (mini_sequence
+              element: (mini_step)))
+          element: (mini_step))))))
+
+==================
+unicode and mixed escapes
+==================
+
+s("é")
+s("x\\y\\z")
+
+----
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))

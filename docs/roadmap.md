@@ -154,7 +154,7 @@ These are answered one at a time. An answer here records a review decision; it d
 
 **Deliverable:** safe behavior at JavaScript/mini boundaries and under editing.
 
-- [ ] Preserve raw escape sequences without decoding or rewriting.
+- [x] Preserve raw escape sequences without decoding or rewriting.
 - [ ] Fully parse substitution-free templates according to decision 6.
 - [ ] Handle `${...}` conservatively according to decision 6.
 - [ ] Localize unmatched delimiters, incomplete operators, and malformed patterns.
@@ -286,6 +286,7 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-12-01 — Phase 3 — advanced and edge syntax: added the research-inventory traceability table to `docs/mini-notation.md`, documenting implemented and deferred mini-notation constructs.
 - 2026-12-01 — Phase 3 — advanced and edge syntax: documented experimental and undocumented mini-notation rows as deferred, including the Haskellish parser, `cat[...]`, `setcps`, `setbpm`, `hush`, tagged `tidal` templates, mondo notation, and alias recognition. Statuses are recorded in the roadmap and `docs/mini-notation.md`.
 - 2026-12-01 — Phase 3 — advanced and edge syntax: added permanent regression coverage for discovered edge cases, including operator, Euclidean, tail, range, step-marker, and tokenization cases. `make test` passed with 222/222 corpus cases.
+- 2026-12-01 — Phase 4 — embedded-language robustness: verified raw escape sequences are preserved without decoding or rewriting in recognized strings and templates. Added `test/corpus/mini_notation_escapes.txt` covering tab, newline, backslash, quote, backtick, escaped-substitution, and unicode escapes. Confirmed node text retains literal backslash sequences (e.g. `bd\tsd`). `make test` passed with 226/226 corpus cases.
 
 ## Historical anchor compatibility
 
