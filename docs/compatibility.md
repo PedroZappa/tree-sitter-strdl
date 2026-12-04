@@ -101,7 +101,7 @@ Consumers should pin an exact grammar version and treat `node-types.json`, the g
 
 ## Package compatibility expectations
 
-The npm package is the primary distribution artifact. Its file contract is the `files` allowlist in `package.json`, and `make test-package` checks that allowlist for explicit grammar, generated-source, Node-binding, query, and Tree-sitter-metadata entries before checking the actual `npm pack --dry-run --json --ignore-scripts` output against that contract. At version `2.1.0`, the packed artifact contains 19 files: license and README, `binding.gyp`, Node binding sources and its test, `grammar.js`, `package.json`, both official queries, the committed generated parser artifacts and headers, and `tree-sitter.json`.
+The npm package is the primary distribution artifact. Its file contract is the `files` allowlist in `package.json`, and `make test-package` checks that allowlist for explicit grammar, generated-source, Node-binding, query, and Tree-sitter-metadata entries before checking the actual `npm pack --dry-run --json --ignore-scripts` output against that contract. At version `2.1.1`, the packed artifact contains 19 files: license and README, `binding.gyp`, Node binding sources and its test, `grammar.js`, `package.json`, both official queries, the committed generated parser artifacts and headers, and `tree-sitter.json`.
 
 Consumers can expect:
 
@@ -112,7 +112,7 @@ Consumers can expect:
 - `package-lock.json` is not published. Published dependency ranges are resolved by the consumer's package manager; `node-addon-api` and `node-gyp-build` are runtime dependencies.
 - The npm package contains no C, Go, Python, Rust, or Swift binding. Those integrations are distributed or consumed through the channels defined in the [binding support policy](#binding-support-policy).
 - `grammar.js` and the two official query files are packaged for editor/tooling consumers. Their presence is intentional, but consumers should prefer the committed generated artifacts at runtime.
-- Version `2.1.0` is aligned across the npm and Tree-sitter metadata and checked by `make check-version`. `make test-package` additionally requires the npm description, version, license, author, repository, scope, and file types to match the canonical `tree-sitter.json` metadata; official query registrations are checked separately by `make test-query-registration`. A version alone does not imply a different runtime floor; ABI and runtime compatibility are defined at the top of this document.
+- Version `2.1.1` is aligned across the npm and Tree-sitter metadata and checked by `make check-version`. `make test-package` additionally requires the npm description, version, license, author, repository, scope, and file types to match the canonical `tree-sitter.json` metadata; official query registrations are checked separately by `make test-query-registration`. A version alone does not imply a different runtime floor; ABI and runtime compatibility are defined at the top of this document.
 - `make test-tarball-install` packs tracked sources into a real npm tarball, installs it into a clean consumer without `tree-sitter-cli`, verifies that every packed file survives installation with unchanged generated artifacts, requires a freshly compiled native addon, installs the pinned `tree-sitter` runtime separately, and parses a representative tracked composition through the installed package.
 
 This section describes the expected package contract. A separate roadmap item covers final publication-content validation; that check is not implied by this documentation.
@@ -142,7 +142,7 @@ The Rust binding was audited on 2026-11-26. After approval, crates were fetched,
 
 The Swift binding was audited on 2026-11-26. After toolchain installation and local library compatibility setup, `swift build` and `swift test` passed in a clean tracked-source copy with both Swift 6.4.3 and the CI-pinned Swift 6.2.1. `make test-swift` now combines structural checks with those runtime commands; see the [Swift audit](binding-audit.md#swift-binding--audited-2026-11-26).
 
-Query gates now build the shared C library and pass it to the CLI with `--lib-path`, avoiding the stale global parser cache that caused an intermediate CI failure. Release metadata is aligned at `2.1.0`, and `make check-version` gates that alignment.
+Query gates now build the shared C library and pass it to the CLI with `--lib-path`, avoiding the stale global parser cache that caused an intermediate CI failure. Release metadata is aligned at `2.1.1`, and `make check-version` gates that alignment.
 
 The Python binding check removes `-Wl,-z,pack-relative-relocs` from the target interpreter's linker configuration because `ld.gold` rejects that flag; a forced `clang`/`ld.gold` reproduction now builds successfully. On Linux, the Rust gate appends GNU `ld.bfd` flags for Cargo compilation and doc tests; forced `ld.lld` configurations now pass.
 
