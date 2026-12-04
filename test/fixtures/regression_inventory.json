@@ -482,6 +482,44 @@
           "text": "installs the tarball in a clean consumer"
         }
       ]
+    },
+    {
+      "id": "BUG-017",
+      "summary": "The method-call highlight captured the whole member expression, overriding nested string and mini-notation captures.",
+      "category": "query",
+      "evidence": "user-provided test/fixtures/comment.strdl reproduction, headless Neovim capture inspection, and docs/query-audit.md method-call follow-up",
+      "fixed_in": "uncommitted working tree",
+      "regressions": [
+        {
+          "kind": "contains",
+          "path": "queries/highlights.scm",
+          "text": "property: (identifier) @function.method"
+        },
+        {
+          "kind": "contains",
+          "path": "queries/highlights.scm",
+          "text": "(#set! priority 110)"
+        },
+        {
+          "kind": "contains",
+          "path": "test/query/call_methods.scm",
+          "text": "property: (identifier) @call_method"
+        },
+        {
+          "kind": "contains",
+          "path": "Makefile",
+          "text": "test/query/call_methods.scm function.method"
+        },
+        {
+          "kind": "path",
+          "path": "test/fixtures/comment.strdl"
+        },
+        {
+          "kind": "contains",
+          "path": "Makefile",
+          "text": "test/fixtures/comment.strdl"
+        }
+      ]
     }
   ],
   "exclusions": [

@@ -129,9 +129,9 @@ Hardcoded Strudel API names were removed from `highlights.scm`. They are semanti
 
 ### Determinism rule
 
-A source range must receive at most one capture. Nested captures on different nodes remain valid because they describe different syntax nodes, but the same node must not be claimed by both a specific and a generic pattern.
+A source range must resolve to at most one capture. Nested captures on different nodes remain valid because they describe different syntax nodes. The same node must not be claimed by two captures with equal priority; it may be claimed by a specific and a generic pattern only when the query assigns them distinct priorities and the highest priority is unique.
 
-`scripts/check_query_determinism.py` parses `tree-sitter query` output and fails when a file/range pair has more than one capture. It is wired into `make test-query`, so the existing CI and local verification gates enforce determinism.
+`scripts/check_query_determinism.py` parses `tree-sitter query` output, associates each pattern index with its `#set! priority` settings, and fails when a file/range pair has an ambiguous capture set. It is wired into `make test-query`, so the existing CI and local verification gates enforce determinism.
 
 ### Before and after evidence
 
@@ -163,6 +163,26 @@ A later targeted probe found one latent overlap not present in the original fixt
 ### Limitations
 
 The two original fixtures still do not contain `?.` or `${`; those tokens are exercised by `test/query/determinism.strdl`. Capture-name meanings and breaking-change history are documented in [highlight captures](highlight-captures.md).
+
+## Method-call capture specificity follow-up
+
+### Problem
+
+`@function.method` captured the entire `(member_expression)` used as a call callee. In `note("c4 e4 g4").s(...)`, that range contained the inner string, so an editor that resolved the overlap in favour of the outer range styled the mini-notation as a method call. Changing only the capture priority could not fix it: raising the method priority kept the incorrect string styling, while lowering it removed the method highlight from the `.s` name.
+
+### Change
+
+- `@function.method` now captures only `property: (identifier)` inside `call_expression.function`.
+- The method pattern sets `#set! priority 110`, above the default priority 100, so it wins over the generic `@property` capture on the same identifier.
+- `test/query/call_methods.scm` now probes the property identifier rather than the whole member expression. The execution check fails if the capture regresses to the whole node.
+- `scripts/check_query_determinism.py` now accepts an overlap only when the competing patterns have distinct priorities and the highest priority is unique. Ambiguous duplicate ranges still fail.
+- `test/fixtures/comment.strdl` joined the query fixture set to cover the reported `note(...).s(...)` composition.
+
+### Evidence
+
+- `make test-query` — passed. The priority-aware determinism check reports 1,581 captures across 1,469 ranges with 112 priority-resolved overlaps. The execution check verifies `@function.method` on 112 method-name ranges and `@string` on the strings nested in the same chains.
+- A temporary negative-control query with two equal-priority captures on one range is still rejected. The accepted method/property overlap has a unique highest priority (`@function.method` at 110 versus the default 100).
+- Headless Neovim capture inspection of `test/fixtures/comment.strdl` shows the inner `note("c4 e4 g4")` string receiving only `@string`, while `.s` receives `@function.method`; the standalone `sound("bd").s` property still receives `@property`.
 
 ## Registration, packaging, and binding exports
 

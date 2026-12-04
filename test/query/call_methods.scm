@@ -1,2 +1,3 @@
 (call_expression
-  function: (member_expression) @call_method)
+  function: (member_expression
+    property: (identifier) @call_method))
