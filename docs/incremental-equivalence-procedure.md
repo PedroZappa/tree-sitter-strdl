@@ -10,12 +10,12 @@ The check is about tree equivalence only. It does not judge whether error recove
 
 ## Inputs
 
-| File                                                                                                                             | Role                                                         |
-| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| [`test/fixtures/incremental_sequences.json`](../test/fixtures/incremental_sequences.json)                                        | Authoritative catalog of sequences and edits.                |
-| [`test/fixtures/test.strdl`](../test/fixtures/test.strdl), [`test/fixtures/test-local.strdl`](../test/fixtures/test-local.strdl) | The source fixtures edited by the sequences.                 |
-| [`scripts/test_incremental.py`](../scripts/test_incremental.py)                                                                  | Harness that replays edits and compares trees.               |
-| [`Makefile`](../Makefile)                                                                                                        | `test-incremental` target and `INCREMENTAL_FILTER` variable. |
+| File                                                                                                                                                                                                          | Role                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| [`test/fixtures/incremental_sequences.json`](../test/fixtures/incremental_sequences.json)                                                                                                                     | Authoritative catalog of sequences and edits.                |
+| [`test/fixtures/test.strdl`](../test/fixtures/test.strdl), [`test/fixtures/test-local.strdl`](../test/fixtures/test-local.strdl), [`test/fixtures/mini-notation.strdl`](../test/fixtures/mini-notation.strdl) | The source fixtures edited by the sequences.                 |
+| [`scripts/test_incremental.py`](../scripts/test_incremental.py)                                                                                                                                               | Harness that replays edits and compares trees.               |
+| [`Makefile`](../Makefile)                                                                                                                                                                                     | `test-incremental` target and `INCREMENTAL_FILTER` variable. |
 
 The sequence catalog and fixtures are the sources of truth for what is tested. The harness is the source of truth for how the comparison is performed. See [incremental editing sequences](incremental-editing-sequences.md) for the catalog itself.
 
@@ -76,15 +76,15 @@ PASS malformed-call-repair (2 steps, 1 malformed)
 Failures include the failing step number and a unified diff of the fresh and incremental trees. The summary reports three things separately:
 
 ```text
-Incremental/fresh comparisons: 21/21 sequences, 29 steps, 5 malformed steps
-Final-source comparisons: 21/21 passed
+Incremental/fresh comparisons: 29/29 sequences, 39 steps, 7 malformed steps
+Final-source comparisons: 29/29 passed
 ```
 
 A run fails if any step's tree comparison fails or if either parse produces no CST. The command exits nonzero on failure and is wired into `make verify` and `make ci`, so it is a gating correctness check in local and CI runs.
 
 ## Current coverage
 
-The catalog currently contains 21 sequences totalling 29 compared steps, of which 5 steps are malformed intermediates. Coverage includes insertions, deletions, replacements, nested edits, and temporary malformed states through missing call parentheses, missing object braces, unterminated strings, and missing array brackets. All 21 final-source comparisons pass, and the harness additionally rejects any final source whose fresh tree contains `ERROR` or `MISSING`.
+The catalog currently contains 29 sequences totalling 39 compared steps, of which 7 steps are malformed intermediates. Coverage includes insertions, deletions, replacements, nested edits, and temporary malformed states through missing call parentheses, missing object braces, unterminated strings, missing array brackets, and mini-notation delimiters and operators. All 29 final-source comparisons pass, and the harness additionally rejects any final source whose fresh tree contains `ERROR` or `MISSING`.
 
 Before parsing, the harness also checks catalog invariants: sequence IDs are unique, each fixture key exists, and each sequence has at least one edit. A catalog violation is reported as `CATALOG PROBLEM` and makes the run fail even if every parse comparison passes.
 

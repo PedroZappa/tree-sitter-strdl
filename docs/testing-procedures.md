@@ -62,7 +62,7 @@ make test-query-execution
 make test-query-registration
 ```
 
-`make test-query` runs all query layers and builds the shared parser library used for execution. Query compilation rejects invalid node and field names; execution asserts every official capture name against grammar-derived roles; registration checks metadata, packaged query rules, and binding exports; invariant checks reject duplicate highlight captures and incorrect locals definitions. Query probes under `test/query/` are test inputs, not official queries.
+`make test-query` runs all query layers and builds the shared parser library used for execution. Query compilation rejects invalid node and field names; execution asserts every official capture name against grammar-derived roles; registration checks metadata, packaged query rules, and binding exports; invariant checks require deterministic highlight captures (same-range overlaps need a unique highest priority) and reject incorrect locals definitions. Query probes under `test/query/` are test inputs, not official queries.
 
 ### Bindings and packaging
 
@@ -94,15 +94,15 @@ CI runs `make ci` on Node.js 22 and 24. `make verify` includes generated-artifac
 
 ## Interpret a clean run
 
-Current clean-tree results, recorded on 2026-11-26 with CLI 0.27.2:
+Current clean-tree results, recorded on 2026-12-04 with CLI 0.27.2:
 
-| Command                 | Clean result                                                                                                                                                                                       |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `make test`             | 157/157 corpus cases; zero failed parses                                                                                                                                                           |
-| `make test-recovery`    | 86 recovery cases across the recovery corpus files                                                                                                                                                 |
-| `make test-incremental` | 21/21 sequences, 29 steps, 5 malformed intermediate steps, and 21/21 final-source comparisons                                                                                                      |
-| `make test-query`       | 2 official queries compiled; 2 compilation negative controls rejected; 25 capture assertions; 1,096 deterministic captures; 30 call-identifier and 23 object-key ranges without locals definitions |
-| `make test-node`        | 7/7 Node.js binding tests                                                                                                                                                                          |
+| Command                 | Clean result                                                                                                                                                                                                                                               |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make test`             | 248/248 corpus cases; zero failed parses                                                                                                                                                                                                                   |
+| `make test-recovery`    | 95 recovery cases across 14 recovery corpus files                                                                                                                                                                                                          |
+| `make test-incremental` | 29/29 sequences, 39 steps, 7 malformed intermediate steps, and 29/29 final-source comparisons                                                                                                                                                              |
+| `make test-query`       | 2 official queries compiled; 2 compilation negative controls rejected; 33 capture assertions; 1,581 deterministic captures across 1,469 ranges with 112 priority-resolved overlaps; 45 call-identifier and 23 object-key ranges without locals definitions |
+| `make test-node`        | 7/7 Node.js binding tests                                                                                                                                                                                                                                  |
 
 Counts are observations for this revision and can change when tests are added. Treat a nonzero exit status as failure even if most cases pass. The CLI may print slow-parse-rate warnings for small fixture inputs; those warnings do not fail the correctness gate. Performance comparisons are reported separately as [non-gating warnings](benchmarking.md#correctness-failures-versus-performance-warnings).
 

@@ -2,7 +2,7 @@
 
 **Project:** `tree-sitter-strudel`  
 **Component:** Mini-Notation Grammar  
-**Status:** Proposed — Implementation Specification  
+**Status:** Implemented — released in 2.1.0
 **Target:** Latest stable Strudel language syntax  
 **Parser technology:** Tree-sitter  
 **Implementation language:** Follow the existing repository's language and conventions  

@@ -30,4 +30,4 @@ The checker validates artifact identity and wiring. The behaviors themselves are
 
 ## Current audit
 
-The committed inventory records 15 bugs and 67 regression assertions, plus 3 documented exclusions. A negative control that renamed one corpus case in a temporary inventory failed with `exit=1` and identified the missing case. The clean inventory passes.
+The committed inventory records 17 bugs and 76 regression assertions, plus 3 documented exclusions. A negative control that renamed one corpus case in a temporary inventory failed with `exit=1` and identified the missing case. The clean inventory passes.

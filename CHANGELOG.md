@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- `@function.method` now captures only the property identifier of a method callee instead of the whole `(member_expression)`. Method names keep `@function.method` through priority 110 while the generic `@property` capture remains available, and nested strings in chains such as `note("c4 e4 g4").s("sawtooth")` keep their own `@string` and mini-notation captures.
+- The highlight determinism check now accepts a same-range overlap only when the competing patterns have a unique highest query priority; ambiguous equal-priority overlaps still fail.
+
 ## [2.1.0] - 2026-12-02
 
 ### Added

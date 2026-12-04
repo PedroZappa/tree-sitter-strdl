@@ -4,7 +4,7 @@
 
 A Tree-sitter grammar for the JavaScript subset used in Strudel compositions. It exposes a concrete syntax tree (CST) for editors, language servers, and other Tree-sitter consumers.
 
-The parser is syntax-only. Mini-notation stays opaque string content; semantic analysis, symbol resolution, runtime evaluation, and Strudel API metadata belong in downstream tools. See [grammar architecture](docs/grammar-architecture.md#scope).
+The parser is syntax-only. It recognizes mini-notation structure inside double-quoted strings and untagged template literals, but semantic analysis, symbol resolution, runtime evaluation, mini-notation evaluation, and Strudel API metadata belong in downstream tools. See [grammar architecture](docs/grammar-architecture.md#scope) and the [mini-notation contract](docs/mini-notation.md).
 
 ## Install
 
@@ -33,9 +33,9 @@ The registered scope is `source.strdl`, with file types `strdl` and `strudel`. O
 
 ## Coverage and limits
 
-Covers the evidenced Strudel JavaScript subset: declarations and assignments, calls and method chains, member access, arrow and named functions, arrays and objects, arithmetic and comparison expressions, template literals, imports and exports, blocks, and comments. Comments may use JavaScript `//` and `/* ... */` forms or Tidal-style `--` line comments.
+Covers the evidenced Strudel JavaScript subset: declarations and assignments, calls and method chains, member access, arrow and named functions, arrays and objects, arithmetic and comparison expressions, template literals, imports and exports, blocks, comments, and mini-notation structure inside double-quoted strings and untagged template literals. Comments may use JavaScript `//` and `/* ... */` forms or Tidal-style `--` line comments.
 
-This is not a complete ECMAScript parser. Mini-notation is not parsed, and current gaps include object shorthand, object destructuring, rest and spread arguments, default imports, logical operators, and nullish coalescing. See the [syntax coverage matrix](docs/syntax-coverage-matrix.md) for exact status.
+This is not a complete ECMAScript parser. Mini-notation is recognized structurally but never evaluated, and current gaps include object shorthand, object destructuring, rest and spread arguments, default imports, logical operators, and nullish coalescing. See the [syntax coverage matrix](docs/syntax-coverage-matrix.md) for exact status.
 
 The public CST API is documented in [grammar architecture](docs/grammar-architecture.md#public-syntax-tree-api). Node and field names are stable subject to the [breaking-change policy](docs/compatibility.md#breaking-change-policy-for-cst-and-queries); generated files under `src/` must not be hand-edited.
 
@@ -55,7 +55,7 @@ make ci
 - [Documentation index](docs/README.md) — full document inventory and ownership
 - [Contributing](CONTRIBUTING.md) — change workflow, validation, commits, and release boundaries
 - [Syntax evidence](docs/syntax-evidence.md) and [coverage matrix](docs/syntax-coverage-matrix.md)
-- [Grammar architecture](docs/grammar-architecture.md), [queries](docs/queries.md), and [compatibility](docs/compatibility.md)
+- [Grammar architecture](docs/grammar-architecture.md), [mini-notation](docs/mini-notation.md), [queries](docs/queries.md), and [compatibility](docs/compatibility.md)
 - [Build and generation](docs/build-and-generation.md), [testing procedures](docs/testing-procedures.md), and [benchmarking](docs/benchmarking.md)
 - [Development roadmap](docs/roadmap.md)
 

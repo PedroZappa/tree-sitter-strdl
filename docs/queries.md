@@ -14,7 +14,7 @@ There is no `queries/injections.scm` or `queries/tags.scm`. The `injection-regex
 ## Capture conventions
 
 - Highlight captures describe syntactic roles in the public concrete syntax tree. They follow Tree-sitter highlight naming conventions and do not identify Strudel API functions or infer runtime meaning.
-- A source range receives at most one capture from `highlights.scm`. Nested captures on different nodes are allowed, and consumers that highlight by byte range must apply their own priority policy.
+- Every source range must resolve to one deterministic capture from `highlights.scm`. Nested captures on different nodes are allowed. A same-range overlap is permitted only when the competing patterns carry distinct query priorities and one highest priority is unique; `scripts/check_query_determinism.py` rejects ambiguous overlaps. Consumers that highlight by byte range should apply query priorities, or the same documented rule, when resolving overlaps.
 - Locals captures use Tree-sitter's fixed `local.*` names for scopes, definitions, and references. A definition and a reference may legitimately overlap on the same identifier because the reference rule is deliberately broad.
 - Kabelsalat payloads and tagged-template bodies remain opaque literal or template content. Mini-notation uses a hybrid vocabulary: generic operator, delimiter, bracket, and number captures apply inside recognized patterns, and seven distinctive mini constructs have dedicated `@mini.*` captures. Queries still do not evaluate patterns or assign semantic meaning.
 - Queries must not depend on editor-specific concepts or hardcode Strudel API names.

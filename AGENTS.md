@@ -27,7 +27,6 @@ This repository must not implement:
 - Type inference.
 - Symbol resolution.
 - Strudel API metadata management.
-- Mini-notation parsing.
 - Runtime evaluation.
 - LSP functionality.
 - Editor-specific language intelligence.
@@ -83,7 +82,7 @@ This list establishes the desired coverage, not an instruction to implement ever
 
 ### Mini-notation
 
-Mini-notation is opaque string content.
+Mini-notation is recognized structurally inside double-quoted strings and substitution-free untagged template literals, while single-quoted strings, tagged templates, and embedded DSL bodies remain opaque.
 
 For example:
 
@@ -92,11 +91,9 @@ s("bd sd [hh hh] bd")
 note("c3 e3 g3")
 ```
 
-The grammar must parse these as ordinary JavaScript string literals and expose their surrounding expression structure.
+These remain ordinary JavaScript `string` nodes with their surrounding call structure, and recognized literals expose a `pattern: (mini_pattern)` field with dedicated `mini_*` nodes and documented fields. See [the mini-notation contract](docs/mini-notation.md).
 
-Do not implement mini-notation parsing or specialized mini-notation semantics.
-
-A future dedicated parser may consume the string nodes independently.
+The grammar recognizes syntax only. It must not evaluate mini-notation or assign runtime meaning. Strudel API names must not be hardcoded into grammar rules.
 
 ---
 

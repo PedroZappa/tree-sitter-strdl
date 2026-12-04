@@ -4,10 +4,11 @@ This document defines the editing sequences used for incremental-parsing equival
 
 ## Fixtures
 
-| Key              | File                                                                  | Role                                                                                                                                               |
-| ---------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `representative` | [`test/fixtures/test.strdl`](../test/fixtures/test.strdl)             | Full documented Strudel arrangement with declarations, method chains, arrows, objects, template literals, mini-notation strings, and nested calls. |
-| `compact`        | [`test/fixtures/test-local.strdl`](../test/fixtures/test-local.strdl) | Small composition probe used for short edit sequences.                                                                                             |
+| Key              | File                                                                        | Role                                                                                                                                               |
+| ---------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `representative` | [`test/fixtures/test.strdl`](../test/fixtures/test.strdl)                   | Full documented Strudel arrangement with declarations, method chains, arrows, objects, template literals, mini-notation strings, and nested calls. |
+| `compact`        | [`test/fixtures/test-local.strdl`](../test/fixtures/test-local.strdl)       | Small composition probe used for short edit sequences.                                                                                             |
+| `mini`           | [`test/fixtures/mini-notation.strdl`](../test/fixtures/mini-notation.strdl) | Representative mini-notation composition used for token, delimiter, operator, template, and substitution edits.                                    |
 
 ## Edit format
 
@@ -44,8 +45,16 @@ Using current-source matches rather than precomputed byte offsets keeps the sequ
 | `object-brace-repair`          | representative | malformed-state, repair, object-literal          | Delete and restore the closing `}` of an object literal.              |
 | `string-quote-repair`          | compact        | malformed-state, repair, string, compact-fixture | Delete and restore a closing `"` through an unterminated string.      |
 | `array-bracket-repair`         | representative | malformed-state, repair, array, nested-edit      | Delete and restore a closing `]` inside the `arrange` call.           |
+| `mini-token-edit`              | mini           | replacement, mini-token                          | Replace a step token inside a recognized mini pattern string.         |
+| `mini-delimiter-repair`        | mini           | malformed-state, repair, mini-delimiter          | Delete and restore the closing bracket of a nested mini subsequence.  |
+| `mini-operator-edit`           | mini           | replacement, mini-operator                       | Change the numeric amount of a fast operator on a nested group.       |
+| `mini-nested-group-edit`       | mini           | nested-edit, mini-group                          | Edit a step inside a subsequence nested in a slow sequence.           |
+| `surrounding-js-edit`          | mini           | replacement, surrounding-js                      | Change a JavaScript method argument beside a mini pattern.            |
+| `mini-malformed-intermediate`  | mini           | malformed-state, repair, mini-operator           | Delete and restore a fast-operator amount.                            |
+| `mini-template-token-edit`     | mini           | replacement, mini-template                       | Replace a step inside a substitution-free template pattern.           |
+| `mini-substitution-edit`       | mini           | replacement, mini-template, substitution         | Rename an identifier inside a template substitution.                  |
 
-These 21 sequences cover insertion, deletion, replacement, nested edits, and temporary malformed states. Deletion coverage spans whole declarations, labeled statements, chain methods, call arguments, and nested object properties. Replacement coverage spans string contents, template contents, binding identifiers, member-expression method names, and numeric literals. Nested-edit coverage spans object literals, nested call arguments, arrow-function bodies, and array elements inside `arrange`. Malformed-state coverage spans missing call parentheses, missing object braces, unterminated strings, and missing array brackets. Each sequence ends in a complete source, which the harness now enforces.
+These 29 sequences cover insertion, deletion, replacement, nested edits, and temporary malformed states. Deletion coverage spans whole declarations, labeled statements, chain methods, call arguments, and nested object properties. Replacement coverage spans string contents, template contents, binding identifiers, member-expression method names, numeric literals, and mini-notation tokens and operator amounts. Nested-edit coverage spans object literals, nested call arguments, arrow-function bodies, array elements inside `arrange`, and mini subsequences inside slow sequences. Malformed-state coverage spans missing call parentheses, missing object braces, unterminated strings, missing array brackets, and incomplete mini delimiters and operators. Each sequence ends in a complete source, which the harness now enforces.
 
 ## Running comparisons
 

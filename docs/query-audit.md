@@ -24,7 +24,7 @@ Because the committed query compiled successfully under the same compiler, every
 
 ## Result
 
-`queries/highlights.scm` contains 40 top-level patterns (indices 0–39). All compiled and executed. No stale JavaScript-only node names or invalid field names remain after the Phase 3 syntax-tree refactor.
+At the initial audit, `queries/highlights.scm` contained 40 top-level patterns (indices 0–39); the current query contains 60 after the mini-notation additions. All compiled and executed. No stale JavaScript-only node names or invalid field names remain after the Phase 3 syntax-tree refactor.
 
 ### Named nodes referenced
 
@@ -137,7 +137,7 @@ A source range must resolve to at most one capture. Nested captures on different
 
 Before the specificity changes, executing `highlights.scm` against `test/fixtures/test.strdl` and `test/fixtures/test-local.strdl` produced 1,099 capture events over 917 ranges, with 164 ranges receiving multiple captures. The dominant overlap was `property` plus `variable` (122 ranges); API-name aliases also overlapped `function.call` and `variable`.
 
-After the changes, the two original fixtures produce 901 captures across 901 ranges, with zero duplicate ranges. Final capture counts for those two fixtures are:
+After the changes, the two original fixtures produced 901 captures across 901 ranges, with zero duplicate ranges. Capture counts for those two fixtures at that stage were:
 
 | Capture                 | Matches |
 | ----------------------- | ------: |
@@ -158,7 +158,7 @@ After the changes, the two original fixtures produce 901 captures across 901 ran
 
 A temporary negative-control query containing `(identifier) @variable` and `(identifier) @function.call` was rejected by the determinism checker, confirming that the check detects duplicate captures.
 
-A later targeted probe found one latent overlap not present in the original fixtures: a bare identifier inside `${...}` matched both `@variable` and the wildcard `@expression` template pattern. The wildcard was replaced with an explicit list of template substitution expression types that do not already have a dedicated capture. `test/query/determinism.strdl` now exercises optional chaining, template interpolation, calls, members, objects, imports, parameter defaults, and control flow. The checker reports 1,096 captures across 1,096 ranges with zero duplicates across all three determinism fixtures.
+A later targeted probe found one latent overlap not present in the original fixtures: a bare identifier inside `${...}` matched both `@variable` and the wildcard `@expression` template pattern. The wildcard was replaced with an explicit list of template substitution expression types that do not already have a dedicated capture. `test/query/determinism.strdl` now exercises optional chaining, template interpolation, calls, members, objects, imports, parameter defaults, and control flow. At that stage, the checker reported 1,096 captures across 1,096 ranges with zero duplicates across all three determinism fixtures.
 
 ### Limitations
 
@@ -201,7 +201,7 @@ The Python binding exposes `HIGHLIGHTS_QUERY` and `LOCALS_QUERY` through `__geta
 - `make test-query` — passed after the specificity changes, including the new duplicate-capture check: 901 captures across 901 ranges for the two original fixtures.
 - Duplicate-capture negative control — rejected as expected with `exit=1`.
 - Template-substitution probe — exposed a `variable`/`expression` overlap, prompting the explicit template expression list; `tree-sitter parse test/query/determinism.strdl` now reports no `ERROR` or `MISSING` nodes.
-- Final `make test-query` — 1,096 captures across 1,096 ranges with zero duplicate captures across `test/fixtures/test.strdl`, `test/fixtures/test-local.strdl`, and `test/query/determinism.strdl`.
+- Then-current `make test-query` — 1,096 captures across 1,096 ranges with zero duplicate captures across `test/fixtures/test.strdl`, `test/fixtures/test-local.strdl`, and `test/query/determinism.strdl`.
 - `make test-query-compile` — automated the earlier negative controls: both official queries compile, and invalid node type and invalid field name queries are rejected for the expected reasons.
 - `make test-query-execution` — asserted expected highlight captures on nine grammar-derived roles: call identifiers, member-expression callees, declaration names, arrow parameters, identifier object keys, labels, substitution identifiers, strings, and numbers. A wrong expected capture on call identifiers failed with `exit=1`.
 - `make test-query-registration` — verified both official queries in `tree-sitter.json`, `package.json`, all query-carrying packaging rules, and the Python/Rust binding exports; absent injection and tag queries are not registered or exported.

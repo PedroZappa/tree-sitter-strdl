@@ -20,15 +20,16 @@ The refactor replaces the Phase 2 wrapper-heavy hierarchy with composable, JavaS
 
 ## Public syntax-tree API
 
-[src/node-types.json](../src/node-types.json) contains 40 named node types and 31 field names. Field names are part of the public syntax-tree API: queries such as `(call_expression function: (identifier) @callee)` depend on them.
+[src/node-types.json](../src/node-types.json) contains 60 named node types and 40 field names. Field names are part of the public syntax-tree API: queries such as `(call_expression function: (identifier) @callee)` depend on them.
 
-| Area                        | Named nodes                                                                                                                                                                                                        |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Root and statements         | `source_file`, `block`, `expression_statement`, `labeled_statement`, `return_statement`, `try_statement`, `comment`                                                                                                |
-| Declarations and parameters | `variable_declaration`, `variable_declarator`, `function_declaration`, `formal_parameters`, `import_declaration`, `named_imports`, `import_specifier`, `export_declaration`, `array_pattern`, `assignment_pattern` |
-| Calls and access            | `call_expression`, `arguments`, `member_expression`, `subscript_expression`, `new_expression`, `tagged_template_expression`                                                                                        |
-| Operators and control flow  | `assignment_expression`, `binary_expression`, `unary_expression`, `await_expression`, `conditional_expression`, `arrow_function`                                                                                   |
-| Values and containers       | `object`, `pair`, `computed_property_name`, `spread_element`, `array`, `string`, `template_string`, `template_substitution`, `number`, `identifier`, `parenthesized_expression`                                    |
+| Area                        | Named nodes                                                                                                                                                                                                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Root and statements         | `source_file`, `block`, `expression_statement`, `labeled_statement`, `return_statement`, `try_statement`, `comment`                                                                                                                                                                                    |
+| Declarations and parameters | `variable_declaration`, `variable_declarator`, `function_declaration`, `formal_parameters`, `import_declaration`, `named_imports`, `import_specifier`, `export_declaration`, `array_pattern`, `assignment_pattern`                                                                                     |
+| Calls and access            | `call_expression`, `arguments`, `member_expression`, `subscript_expression`, `new_expression`, `tagged_template_expression`                                                                                                                                                                            |
+| Operators and control flow  | `assignment_expression`, `binary_expression`, `unary_expression`, `await_expression`, `conditional_expression`, `arrow_function`                                                                                                                                                                       |
+| Values and containers       | `object`, `pair`, `computed_property_name`, `spread_element`, `array`, `string`, `template_string`, `template_chars`, `template_substitution`, `number`, `identifier`, `parenthesized_expression`                                                                                                      |
+| Mini-notation               | `mini_pattern`, `mini_sequence`, `mini_stack`, `mini_choice`, `mini_feet`, `mini_subsequence`, `mini_slow_sequence`, `mini_polymeter`, `mini_step`, `mini_rest`, `mini_number`, `mini_fast`, `mini_slow`, `mini_weight`, `mini_replicate`, `mini_degrade`, `mini_euclidean`, `mini_tail`, `mini_range` |
 
 ### Public fields
 
@@ -54,13 +55,35 @@ The table below is the complete node-to-field inventory. A trailing `?` marks an
 | `import_specifier`           | `name`, `alias?`                          |
 | `labeled_statement`          | `label`, `body`                           |
 | `member_expression`          | `object`, `property`                      |
+| `mini_choice`                | `element+`                                |
+| `mini_degrade`               | `operand`, `amount?`                      |
+| `mini_euclidean`             | `operand`, `pulse`, `step`, `rotation?`   |
+| `mini_fast`                  | `operand`, `amount`                       |
+| `mini_feet`                  | `element+`                                |
+| `mini_number`                | —                                         |
+| `mini_pattern`               | `body`                                    |
+| `mini_polymeter`             | `body+`, `steps?`                         |
+| `mini_range`                 | `operand`, `element`                      |
+| `mini_replicate`             | `operand`, `amount`                       |
+| `mini_rest`                  | —                                         |
+| `mini_sequence`              | `element+`, `step_marker?`                |
+| `mini_slow`                  | `operand`, `amount`                       |
+| `mini_slow_sequence`         | `body+`                                   |
+| `mini_stack`                 | `element+`                                |
+| `mini_step`                  | —                                         |
+| `mini_subsequence`           | `body`                                    |
+| `mini_tail`                  | `operand`, `element`                      |
+| `mini_weight`                | `operand`, `amount?`                      |
 | `new_expression`             | `constructor`, `arguments?`               |
 | `pair`                       | `key`, `value`                            |
 | `parenthesized_expression`   | `expression`                              |
 | `return_statement`           | `value?`                                  |
 | `spread_element`             | `value`                                   |
+| `string`                     | `pattern?`                                |
 | `subscript_expression`       | `object`, `index`                         |
 | `tagged_template_expression` | `tag`, `template`                         |
+| `template_chars`             | —                                         |
+| `template_string`            | `pattern?`, `substitution*`               |
 | `template_substitution`      | `expression`                              |
 | `try_statement`              | `body`, `parameter?`, `handler`           |
 | `unary_expression`           | `operator`, `argument`                    |
@@ -75,21 +98,35 @@ The table below is the complete node-to-field inventory. A trailing `?` marks an
 | `array.element*`                   | Ordered values in an array literal.                                               |
 | `array_pattern.element*`           | Ordered binding targets in an array destructuring pattern.                        |
 | `formal_parameters.parameter*`     | Ordered function or arrow parameters; defaults are `assignment_pattern` children. |
+| `mini_choice.element+`             | Ordered alternatives in a mini-notation choice.                                   |
+| `mini_feet.element+`               | Ordered feet groups.                                                              |
+| `mini_polymeter.body+`             | Ordered polymeter bodies.                                                         |
+| `mini_sequence.element+`           | Ordered steps in a mini-notation sequence.                                        |
+| `mini_slow_sequence.body+`         | Ordered steps in a slow sequence.                                                 |
+| `mini_stack.element+`              | Ordered elements in a mini-notation stack.                                        |
+| `template_string.substitution*`    | Ordered `${...}` substitutions in a template.                                     |
 | `variable_declaration.declarator+` | Ordered bindings declared by one `var`, `let`, or `const` keyword.                |
 
 Repeated fields produce one child per occurrence. Consumers should preserve their order; Tree-sitter does not sort them. The `+` suffix marks the one required repeatable field; `*` marks fields that may be absent.
 
 #### Optional singular fields
 
-| Field                             | Absent when                                                             |
-| --------------------------------- | ----------------------------------------------------------------------- |
-| `import_specifier.alias?`         | A named import keeps its original name.                                 |
-| `new_expression.arguments?`       | A constructor is called without an argument list, as in `new Synth`.    |
-| `export_declaration.declaration?` | The export uses `export default <expression>` instead of a declaration. |
-| `export_declaration.value?`       | The export wraps a declaration instead of a default expression.         |
-| `try_statement.parameter?`        | `catch` omits its binding, as in `catch {}`.                            |
-| `return_statement.value?`         | `return` has no operand.                                                |
-| `variable_declarator.value?`      | A binding has no initializer, as in `let pattern;`.                     |
+| Field                             | Absent when                                                                                        |
+| --------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `import_specifier.alias?`         | A named import keeps its original name.                                                            |
+| `mini_degrade.amount?`            | A bare `?` degradation has no amount.                                                              |
+| `mini_euclidean.rotation?`        | A Euclidean rhythm has no rotation operand.                                                        |
+| `mini_polymeter.steps?`           | A polymeter has no `%steps` value.                                                                 |
+| `mini_sequence.step_marker?`      | A sequence has no leading `^` marker.                                                              |
+| `mini_weight.amount?`             | A bare `@` or `_` weight has no amount.                                                            |
+| `new_expression.arguments?`       | A constructor is called without an argument list, as in `new Synth`.                               |
+| `export_declaration.declaration?` | The export uses `export default <expression>` instead of a declaration.                            |
+| `export_declaration.value?`       | The export wraps a declaration instead of a default expression.                                    |
+| `string.pattern?`                 | The string is not recognized mini-notation, such as a single-quoted, key, or module-source string. |
+| `template_string.pattern?`        | The template is tagged or contains substitutions, so no static mini pattern is exposed.            |
+| `try_statement.parameter?`        | `catch` omits its binding, as in `catch {}`.                                                       |
+| `return_statement.value?`         | `return` has no operand.                                                                           |
+| `variable_declarator.value?`      | A binding has no initializer, as in `let pattern;`.                                                |
 
 Only one of `export_declaration.declaration?` and `export_declaration.value?` is used by a supported export form. Optional fields are not failures: queries should match them only when the specific syntax is required.
 
@@ -315,7 +352,7 @@ Incremental/fresh equivalence is a tree-identity guarantee, not a recovery-quali
 
 ### Validation and change policy
 
-- `make test` runs the full corpus, including all recovery cases (162 cases at the time of writing). `make test-comments` reruns `comments.txt` as a focused local subset. `make test-recovery` reruns 13 corpus files matched by `RECOVERY_FILES`, including `valid_syntax_expansions.txt`, as a local subset (86 cases). `make verify` and `make ci` run the full corpus and the incremental harness; Node.js binding recovery assertions also run through `make test-node`.
+- `make test` runs the full corpus, including all recovery cases (248 cases at the time of writing). `make test-comments` reruns `comments.txt` as a focused local subset. `make test-recovery` reruns 14 corpus files matched by `RECOVERY_FILES`, including `valid_syntax_expansions.txt`, as a local subset (95 cases). `make verify` and `make ci` run the full corpus and the incremental harness; Node.js binding recovery assertions also run through `make test-node`.
 - Every discovered recovery bug or weakness gets a permanent corpus case. Expected trees containing `ERROR` or `MISSING` may need to be derived from parse probes because `tree-sitter test --update` refuses to auto-accept them.
 - Never promote a root-`ERROR` collapse into an expected-good tree; add it to the limitation fixture instead.
 - After any grammar change, regenerate with the pinned CLI, review `src/node-types.json`, run corpus and incremental tests, and update this section when recovery behavior changes.

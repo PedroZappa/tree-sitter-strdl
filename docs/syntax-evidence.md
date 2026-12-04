@@ -13,7 +13,7 @@ Only code presented as user-written Strudel/JavaScript was collected:
 - Example tunes in `website/src/examples.mjs`, which are the official "Show me some demos" fixtures.
 - User-facing snippets in package READMEs.
 
-MDX front matter, Astro imports, component props, and prose are documentation infrastructure and are **not** treated as Strudel user code. Mini-notation inside string literals is treated as opaque string content; the grammar must not infer structure from it.
+MDX front matter, Astro imports, component props, and prose are documentation infrastructure and are **not** treated as Strudel user code. Mini-notation inside string literals is collected as literal pattern text; the coverage matrix decides how much structure the grammar exposes. Single-quoted strings, tagged templates, and embedded DSL bodies remain opaque.
 
 ## Collected examples
 
@@ -119,7 +119,7 @@ This pass covers sources distinct from the documentation pages: the repository's
 
 ## Maintained community examples
 
-This pass adds evidence from community-maintained sources separate from `uzu/strudel`. Repository activity was checked with the GitHub API on 2026-11-25: `Coriou/strasbeat` was pushed 2026-11-17, `edcrub/edcrub.github.io` 2026-10-26, and `calvinw/strudel-llm-docs` 2026-04-27. The GoSuraj GSB post declares a 2026-02-04 publication date. Only user-facing pattern code and documented helper code are quoted; application source, generated JSON, and page infrastructure are excluded. Mini-notation remains opaque string content, and `...` marks omitted text.
+This pass adds evidence from community-maintained sources separate from `uzu/strudel`. Repository activity was checked with the GitHub API on 2026-11-25: `Coriou/strasbeat` was pushed 2026-11-17, `edcrub/edcrub.github.io` 2026-10-26, and `calvinw/strudel-llm-docs` 2026-04-27. The GoSuraj GSB post declares a 2026-02-04 publication date. Only user-facing pattern code and documented helper code are quoted; application source, generated JSON, and page infrastructure are excluded. Mini-notation is quoted only as literal pattern text, and `...` marks omitted text.
 
 | ID  | Constructs demonstrated                                                                                      | Example (verbatim excerpt)                                                                                                 | Community source                                                                                                                              |
 | --- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -147,8 +147,8 @@ These forms are written in the REPL but have a JavaScript-compatible surface sha
 
 - `$:`, `_$:`, and `S$:` are labels followed by an expression (D07, D25, S13, S14). The runtime rewrites every labeled statement to `.p('label')` (S02).
 - Top-level `await` appears in D21, D33, and S08, and is explicitly enabled by the runtime parser (S01).
-- Double-quoted strings are mini-notation in the REPL; single-quoted strings are ordinary strings (D05, S06). This is a semantic distinction, not a grammar rule.
-- Backtick strings carry multiline mini-notation (D09), template interpolation (S11), or a tagged DSL body (D33, S15, S16). Template content remains opaque to this grammar; `${...}` itself is ordinary JavaScript expression syntax.
+- Double-quoted strings are mini-notation in the REPL; single-quoted strings are ordinary strings (D05, S06). The grammar mirrors that delimiter-based distinction: double-quoted strings expose mini syntax, while single-quoted strings remain opaque.
+- Backtick strings carry multiline mini-notation (D09), template interpolation (S11), or a tagged DSL body (D33, S15, S16). Substitution-free untagged templates expose mini syntax; `${...}` substitutions are ordinary JavaScript expression syntax and split static mini chunks; tagged-template bodies remain opaque.
 - Comment directives `/* mini-off */` and `// mini-on` delimit regions where the runtime does not treat double-quoted or backtick strings as mini-notation (S12). These are still comments to the grammar.
 
 ## Observations for the next coverage steps

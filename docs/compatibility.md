@@ -62,12 +62,12 @@ Promoting Go to a first-class binding requires explicit approval for module meta
 
 The [syntax coverage matrix](syntax-coverage-matrix.md) is the source of truth for the syntax this grammar currently accepts. The [syntax evidence](syntax-evidence.md) records why each construct is in scope. This section defines what syntax consumers can rely on across releases. CST node names, fields, and query captures follow the separate [breaking-change policy](#breaking-change-policy-for-cst-and-queries).
 
-| Matrix status                 | Compatibility meaning                                                                                                                                                                                                                       |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Implemented                   | Supported syntax. A release that stops accepting it, downgrades it to `Partial` or `Missing`, or materially changes its concrete syntax tree is a breaking syntax change.                                                                   |
-| Partial                       | Only the forms explicitly described in the matrix are supported. Other variants of the same JavaScript construct are not guaranteed.                                                                                                        |
-| Missing                       | Not supported. Implementing it later is additive coverage, provided existing parses and trees remain unchanged.                                                                                                                             |
-| Intentionally opaque/excluded | Accepted only as literal content or deliberately outside this grammar. Mini-notation and embedded DSL bodies remain inside `string` or `template_string` nodes; Strudel API names and runtime conventions are not encoded as grammar rules. |
+| Matrix status                 | Compatibility meaning                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Implemented                   | Supported syntax. A release that stops accepting it, downgrades it to `Partial` or `Missing`, or materially changes its concrete syntax tree is a breaking syntax change.                                                                                                                                                                                                   |
+| Partial                       | Only the forms explicitly described in the matrix are supported. Other variants of the same JavaScript construct are not guaranteed.                                                                                                                                                                                                                                        |
+| Missing                       | Not supported. Implementing it later is additive coverage, provided existing parses and trees remain unchanged.                                                                                                                                                                                                                                                             |
+| Intentionally opaque/excluded | Accepted only as literal content or deliberately outside this grammar. Tagged-template and embedded DSL bodies remain inside `string` or `template_string` nodes; mini-notation is recognized structurally in double-quoted strings and untagged templates but its semantics are not evaluated. Strudel API names and runtime conventions are not encoded as grammar rules. |
 
 The grammar targets a Strudel-oriented JavaScript subset, not full ECMAScript compatibility. ES2020+ constructs are added only when relevant evidence exists and the matrix records them as `Implemented`. Unsupported constructs listed in the matrix remain outside the compatibility promise until an evidence-backed change updates the matrix and corpus tests.
 
@@ -77,7 +77,7 @@ Syntax additions are compatible when they accept previously unsupported input wi
 
 Error recovery is best-effort for actively edited and malformed input. The stable compatibility contract applies to valid source using constructs recorded as `Implemented`. Malformed-input trees may improve or change without being treated as a syntax compatibility break.
 
-Mini-notation remains opaque string content. This grammar exposes the surrounding JavaScript call and literal structure only; it does not parse pattern semantics, and no Strudel API function name is hardcoded into grammar rules.
+Mini-notation is recognized syntactically inside double-quoted strings and untagged template literals, but it is not evaluated. The grammar exposes pattern structure and the surrounding JavaScript call and literal structure; it does not parse pattern semantics, and no Strudel API function name is hardcoded into grammar rules. See the [mini-notation contract](mini-notation.md).
 
 ## Breaking-change policy for CST and queries
 
@@ -101,7 +101,7 @@ Consumers should pin an exact grammar version and treat `node-types.json`, the g
 
 ## Package compatibility expectations
 
-The npm package is the primary distribution artifact. Its file contract is the `files` allowlist in `package.json`, and `make test-package` checks that allowlist for explicit grammar, generated-source, Node-binding, query, and Tree-sitter-metadata entries before checking the actual `npm pack --dry-run --json --ignore-scripts` output against that contract. At version `1.5.0`, the packed artifact contains 18 files: license and README, `binding.gyp`, Node binding sources and its test, `grammar.js`, `package.json`, both official queries, the committed generated parser artifacts and headers, and `tree-sitter.json`.
+The npm package is the primary distribution artifact. Its file contract is the `files` allowlist in `package.json`, and `make test-package` checks that allowlist for explicit grammar, generated-source, Node-binding, query, and Tree-sitter-metadata entries before checking the actual `npm pack --dry-run --json --ignore-scripts` output against that contract. At version `2.1.0`, the packed artifact contains 19 files: license and README, `binding.gyp`, Node binding sources and its test, `grammar.js`, `package.json`, both official queries, the committed generated parser artifacts and headers, and `tree-sitter.json`.
 
 Consumers can expect:
 
@@ -112,7 +112,7 @@ Consumers can expect:
 - `package-lock.json` is not published. Published dependency ranges are resolved by the consumer's package manager; `node-addon-api` and `node-gyp-build` are runtime dependencies.
 - The npm package contains no C, Go, Python, Rust, or Swift binding. Those integrations are distributed or consumed through the channels defined in the [binding support policy](#binding-support-policy).
 - `grammar.js` and the two official query files are packaged for editor/tooling consumers. Their presence is intentional, but consumers should prefer the committed generated artifacts at runtime.
-- Version `1.5.0` is aligned across the npm and Tree-sitter metadata and checked by `make check-version`. `make test-package` additionally requires the npm description, version, license, author, repository, scope, and file types to match the canonical `tree-sitter.json` metadata; official query registrations are checked separately by `make test-query-registration`. A version alone does not imply a different runtime floor; ABI and runtime compatibility are defined at the top of this document.
+- Version `2.1.0` is aligned across the npm and Tree-sitter metadata and checked by `make check-version`. `make test-package` additionally requires the npm description, version, license, author, repository, scope, and file types to match the canonical `tree-sitter.json` metadata; official query registrations are checked separately by `make test-query-registration`. A version alone does not imply a different runtime floor; ABI and runtime compatibility are defined at the top of this document.
 - `make test-tarball-install` packs tracked sources into a real npm tarball, installs it into a clean consumer without `tree-sitter-cli`, verifies that every packed file survives installation with unchanged generated artifacts, requires a freshly compiled native addon, installs the pinned `tree-sitter` runtime separately, and parses a representative tracked composition through the installed package.
 
 This section describes the expected package contract. A separate roadmap item covers final publication-content validation; that check is not implied by this documentation.
@@ -142,7 +142,7 @@ The Rust binding was audited on 2026-11-26. After approval, crates were fetched,
 
 The Swift binding was audited on 2026-11-26. After toolchain installation and local library compatibility setup, `swift build` and `swift test` passed in a clean tracked-source copy with both Swift 6.4.3 and the CI-pinned Swift 6.2.1. `make test-swift` now combines structural checks with those runtime commands; see the [Swift audit](binding-audit.md#swift-binding--audited-2026-11-26).
 
-Query gates now build the shared C library and pass it to the CLI with `--lib-path`, avoiding the stale global parser cache that caused an intermediate CI failure. Release metadata is aligned at `1.5.0`, and `make check-version` gates that alignment.
+Query gates now build the shared C library and pass it to the CLI with `--lib-path`, avoiding the stale global parser cache that caused an intermediate CI failure. Release metadata is aligned at `2.1.0`, and `make check-version` gates that alignment.
 
 The Python binding check removes `-Wl,-z,pack-relative-relocs` from the target interpreter's linker configuration because `ld.gold` rejects that flag; a forced `clang`/`ld.gold` reproduction now builds successfully. On Linux, the Rust gate appends GNU `ld.bfd` flags for Cargo compilation and doc tests; forced `ld.lld` configurations now pass.
 
