@@ -2306,48 +2306,8 @@
             "type": "FIELD",
             "name": "pulse",
             "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "mini_number"
-                  },
-                  "named": true,
-                  "value": "mini_number"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_mini_operated_slice"
-                }
-              ]
-            }
-          },
-          {
-            "type": "STRING",
-            "value": ","
-          },
-          {
-            "type": "FIELD",
-            "name": "step",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "mini_number"
-                  },
-                  "named": true,
-                  "value": "mini_number"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_mini_operated_slice"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_mini_euclidean_argument"
             }
           },
           {
@@ -2364,26 +2324,80 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "FIELD",
-                        "name": "rotation",
-                        "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "ALIAS",
-                              "content": {
-                                "type": "SYMBOL",
-                                "name": "mini_number"
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SEQ",
+                            "members": [
+                              {
+                                "type": "FIELD",
+                                "name": "step",
+                                "content": {
+                                  "type": "SYMBOL",
+                                  "name": "_mini_euclidean_argument"
+                                }
                               },
-                              "named": true,
-                              "value": "mini_number"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "_mini_operated_slice"
-                            }
-                          ]
-                        }
+                              {
+                                "type": "CHOICE",
+                                "members": [
+                                  {
+                                    "type": "SEQ",
+                                    "members": [
+                                      {
+                                        "type": "STRING",
+                                        "value": ","
+                                      },
+                                      {
+                                        "type": "CHOICE",
+                                        "members": [
+                                          {
+                                            "type": "FIELD",
+                                            "name": "rotation",
+                                            "content": {
+                                              "type": "SYMBOL",
+                                              "name": "_mini_euclidean_argument"
+                                            }
+                                          },
+                                          {
+                                            "type": "BLANK"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "BLANK"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "SEQ",
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": ","
+                              },
+                              {
+                                "type": "CHOICE",
+                                "members": [
+                                  {
+                                    "type": "FIELD",
+                                    "name": "rotation",
+                                    "content": {
+                                      "type": "SYMBOL",
+                                      "name": "_mini_euclidean_argument"
+                                    }
+                                  },
+                                  {
+                                    "type": "BLANK"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
                       },
                       {
                         "type": "BLANK"
@@ -2400,6 +2414,70 @@
           {
             "type": "STRING",
             "value": ")"
+          }
+        ]
+      }
+    },
+    "_mini_euclidean_argument": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "mini_number"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_mini_operated_slice"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_mini_euclidean_sequence"
+          },
+          "named": true,
+          "value": "mini_sequence"
+        }
+      ]
+    },
+    "_mini_euclidean_sequence": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "element",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "mini_number"
+                  },
+                  "named": true,
+                  "value": "mini_step"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_mini_operated_slice"
+                }
+              ]
+            }
+          },
+          {
+            "type": "REPEAT1",
+            "content": {
+              "type": "FIELD",
+              "name": "element",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_mini_operated_slice"
+              }
+            }
           }
         ]
       }
@@ -3068,30 +3146,6 @@
     [
       "array_pattern",
       "array"
-    ],
-    [
-      "_mini_operated_slice",
-      "mini_degrade"
-    ],
-    [
-      "_mini_operated_slice",
-      "mini_replicate"
-    ],
-    [
-      "_mini_operated_slice",
-      "mini_weight"
-    ],
-    [
-      "_mini_operated_slice",
-      "mini_euclidean"
-    ],
-    [
-      "_mini_operated_slice",
-      "mini_tail"
-    ],
-    [
-      "_mini_operated_slice",
-      "mini_range"
     ]
   ],
   "precedences": [

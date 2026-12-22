@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-22
+
+### Added
+
+- Mini-notation now recognizes upstream seg and sequenced Euclidean forms: `mini_euclidean` accepts `(p)`, `(p,s)`, and `(p,s,r)` with optional commas and sequence-valued parameters such as `bd(3 5,8 16)`. Single-parameter `(p)` forms expose `pulse` with no `step` field, preserving a syntax-only CST rather than encoding upstream's `seg` runtime semantics.
+
+### Changed
+
+- Refreshed the pinned upstream `uzu/strudel` reference from `98b71bcb` to `5ae98ffd`. `src/node-types.json` now marks `mini_euclidean.step` optional and includes `mini_sequence` in the `pulse`, `step`, and `rotation` field unions.
+- Removed six mini-notation GLR conflict declarations that are no longer required after restructuring the Euclidean argument rule.
+- Aligned project license declarations from `AGPL-3.0-only` to `AGPL-3.0-or-later` to match the `LICENSE` text and upstream `@strudel/mini`.
+
 ## [2.1.1] - 2026-12-04
 
 ### Fixed

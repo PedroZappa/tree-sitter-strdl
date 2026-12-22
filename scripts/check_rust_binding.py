@@ -112,7 +112,7 @@ def check_manifest(check: Checker) -> None:
         return
 
     check.require(package.get("name") == "tree-sitter-strudel", "unexpected package name")
-    check.require(package.get("license") == "AGPL-3.0-only", "unexpected package license")
+    check.require(package.get("license") == "AGPL-3.0-or-later", "unexpected package license")
     check.require(package.get("edition") == "2021", "unexpected Rust edition")
     check.require(
         package.get("build") == "bindings/rust/build.rs",

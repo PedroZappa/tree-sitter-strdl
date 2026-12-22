@@ -1,9 +1,9 @@
 [package]
 name = "tree-sitter-strudel"
 description = "Parser for Strudel, a Tidal Cycles base live coding tool"
-version = "2.1.1"
+version = "2.2.0"
 authors = ["Zedro <45104292+PedroZappa@users.noreply.github.com >"]
-license = "AGPL-3.0-only"
+license = "AGPL-3.0-or-later"
 readme = "README.md"
 keywords = ["incremental", "parsing", "tree-sitter", "strudel"]
 categories = ["parser-implementations", "parsing", "text-editors"]

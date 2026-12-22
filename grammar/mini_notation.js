@@ -2,13 +2,14 @@
  * Mini-notation rules for Strudel.
  *
  * Syntax facts are derived from uzu/strudel at commit
- * 98b71bcb4d55fce58e562a4940494c23678cfa7a, specifically
- * packages/mini/krill.pegjs and the official mini-notation documentation.
+ * 5ae98ffd7643cfd28148e4712f7147e044999daa, specifically
+ * packages/mini/krill.pegjs, packages/mini/mini.mjs, upstream mini tests,
+ * and the official mini-notation documentation.
  * No upstream parser code is copied here.
  *
- * This phase covers steps, rests, sequences, nested subsequences, stacks,
- * choices, feet, slow sequences, polymeters, and numeric postfix operators.
- * Operator forms that require later Phase 2 or Phase 3 work remain deferred.
+ * This module covers recognized mini patterns: steps, rests, sequences,
+ * nested subsequences, stacks, choices, feet, slow sequences, polymeters,
+ * postfix operators, Euclidean and seg forms, tail/list, and range syntax.
  */
 
 /**
@@ -138,36 +139,64 @@ module.exports = {
       ),
     ),
 
+  // Upstream `op_bjorklund` accepts a sequence for each parameter and makes
+  // the comma, step, and rotation optional: `(p)`, `(p,s)`, and `(p,s,r)`.
+  // Upstream maps `(p)` to `seg`, while `(p,s)` and `(p,s,r)` map to
+  // `euclid`/`euclidRot`. Grammar nodes stay syntax-only, so all forms share
+  // `mini_euclidean` with an optional `step` field.
   mini_euclidean: ($) =>
     prec.left(
       1,
       seq(
         field("operand", $._mini_operated_slice),
         "(",
-        field(
-          "pulse",
-          choice(alias($.mini_number, $.mini_number), $._mini_operated_slice),
-        ),
-        ",",
-        field(
-          "step",
-          choice(alias($.mini_number, $.mini_number), $._mini_operated_slice),
-        ),
+        field("pulse", $._mini_euclidean_argument),
         optional(
           seq(
             ",",
             optional(
-              field(
-                "rotation",
-                choice(
-                  alias($.mini_number, $.mini_number),
-                  $._mini_operated_slice,
+              choice(
+                seq(
+                  field("step", $._mini_euclidean_argument),
+                  optional(
+                    seq(
+                      ",",
+                      optional(field("rotation", $._mini_euclidean_argument)),
+                    ),
+                  ),
+                ),
+                seq(
+                  ",",
+                  optional(field("rotation", $._mini_euclidean_argument)),
                 ),
               ),
             ),
           ),
         ),
         ")",
+      ),
+    ),
+
+  // Euclidean parameters are upstream `sequence` values: a single operated
+  // slice or a whitespace-separated sequence of slices. Requiring at least two
+  // elements for the sequence form avoids a conflict with single-slice
+  // parameters; aliasing a leading numeric token lets digit-started sequences
+  // such as `3 5` work despite `mini_number`'s higher lexical precedence.
+  _mini_euclidean_argument: ($) =>
+    choice(
+      $.mini_number,
+      $._mini_operated_slice,
+      alias($._mini_euclidean_sequence, $.mini_sequence),
+    ),
+
+  _mini_euclidean_sequence: ($) =>
+    prec.right(
+      seq(
+        field(
+          "element",
+          choice(alias($.mini_number, $.mini_step), $._mini_operated_slice),
+        ),
+        repeat1(field("element", $._mini_operated_slice)),
       ),
     ),
 

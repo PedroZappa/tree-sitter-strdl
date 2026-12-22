@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tree-sitter-strudel"
 description = "Parser for Strudel, a Tidal Cycles base live coding tool"
-version = "2.1.1"
+version = "2.2.0"
 keywords = ["incremental", "parsing", "tree-sitter", "strudel"]
 classifiers = [
   "Intended Audience :: Developers",
@@ -15,7 +15,7 @@ classifiers = [
 ]
 authors = [{ name = "Zedro", email = "45104292+PedroZappa@users.noreply.github.com " }]
 requires-python = ">=3.10"
-license.text = "AGPL-3.0-only"
+license.text = "AGPL-3.0-or-later"
 readme = "README.md"
 
 [project.urls]

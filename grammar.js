@@ -1,7 +1,7 @@
 /**
  * @file Parser for Strudel, a Tidal Cycles base live coding tool
  * @author Zedro <45104292@PedroZappa@users.noreply.github.com >
- * @license AGPL-3.0-only
+ * @license AGPL-3.0-or-later
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -42,12 +42,6 @@ module.exports = grammar({
     [$._new_constructor, $._primary_expression],
     [$._expression, $._new_constructor],
     [$.array_pattern, $.array],
-    [$._mini_operated_slice, $.mini_degrade],
-    [$._mini_operated_slice, $.mini_replicate],
-    [$._mini_operated_slice, $.mini_weight],
-    [$._mini_operated_slice, $.mini_euclidean],
-    [$._mini_operated_slice, $.mini_tail],
-    [$._mini_operated_slice, $.mini_range],
   ],
 
   rules: {
