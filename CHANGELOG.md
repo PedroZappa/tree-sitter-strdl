@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-22
+
+### Fixed
+
+- Regenerated `src/tree_sitter/array.h` with Tree-sitter CLI 0.27.3 and pinned `tree-sitter-cli` to 0.27.3 so `tree-sitter generate` in the crates publication workflow no longer leaves an uncommitted header change that blocks `cargo publish`.
+
 ## [2.2.0] - 2026-12-22
 
 ### Added

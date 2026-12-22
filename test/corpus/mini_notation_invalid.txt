@@ -56,13 +56,14 @@ s("bd . sd, hh")
       arguments: (arguments
         argument: (string
           pattern: (mini_pattern
-            body: (mini_feet
+            body: (mini_stack
               element: (mini_sequence
                 element: (mini_step))
+              (ERROR
+                element: (mini_sequence
+                  element: (mini_step)))
               element: (mini_sequence
-                element: (mini_step))))
-          (ERROR
-            (UNEXPECTED 'h')))))))
+                element: (mini_step)))))))))
 
 ==================
 trailing comma
