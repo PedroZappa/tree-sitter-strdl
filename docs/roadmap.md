@@ -217,7 +217,7 @@ These are answered one at a time. An answer here records a review decision; it d
 - [x] Verify package contents and installed-package parsing.
 - [x] Review licensing and provenance.
 - [x] Prepare release notes and changelog entries.
-- [ ] Obtain explicit release authorization before publishing.
+- [x] Obtain explicit release authorization before publishing.
 
 ### Phase 7 acceptance criteria
 
@@ -303,6 +303,7 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-12-04 — release 2.1.1 — explicit release authorization received for the method-highlighting fix. Bumped tracked version metadata from 2.1.0 to 2.1.1, regenerated parser artifacts, and moved the `@function.method` specificity and priority-aware determinism fixes from `Unreleased` into a dated 2.1.1 changelog section.
 - 2026-12-22 — upstream alignment — refreshed the pinned upstream `uzu/strudel` reference from `98b71bcb` to `5ae98ffd` (2026-12-21) after auditing upstream mini-notation changes (`b270992b04`, `94f94615f7`). Extended `mini_euclidean` so `step` and `rotation` are optional and parameters accept `mini_sequence` values, covering upstream `(p)` seg syntax and sequenced parameters such as `bd(3 5,8 16)` without adding a semantic `mini_seg` node. Removed the six now-unnecessary mini GLR conflicts from `grammar.js`. Updated corpus cases and recovery expectations, regenerated artifacts (`src/node-types.json`: `mini_euclidean.step` optional, `mini_sequence` added to parameter field unions), and refreshed `docs/mini-notation.md`, `docs/roadmap.md`, `grammar/mini_notation.js`, and `CHANGELOG.md`.
 - 2026-12-22 — release 2.2.0 preparation — bumped version metadata from 2.1.1 to 2.2.0 across all aligned sources, moved the upstream mini-notation changes and license-alignment declaration update into a dated `2.2.0` changelog section, and refreshed current-version statements in `docs/compatibility.md`. No tag was created and nothing was published; explicit release authorization remains outstanding.
+- 2026-12-22 — release 2.2.0 — explicit release authorization received. Marked the Phase 7 authorization gate complete and prepared annotated tag `v2.2.0` to trigger `.github/workflows/publish.yml`.
 
 ## Historical anchor compatibility
 
