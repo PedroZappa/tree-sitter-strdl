@@ -167,16 +167,16 @@ jobs:
           code="$(curl -sS -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/tree-sitter-strudel/${version}/json")"
           echo "status=$code" >> "$GITHUB_OUTPUT"
 
-      - name: Build source distribution and wheel
+      - name: Build source distribution
         if: steps.registry.outputs.status == '404'
         run: |
           python3 -m venv /tmp/pypi-publish-venv
           /tmp/pypi-publish-venv/bin/pip install build twine
-          /tmp/pypi-publish-venv/bin/python -m build
+          /tmp/pypi-publish-venv/bin/python -m build --sdist
 
       - name: Publish to PyPI
         if: steps.registry.outputs.status == '404'
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{secrets.PYPI_API_TOKEN}}
-        run: /tmp/pypi-publish-venv/bin/python -m twine upload --verbose dist/*
+        run: /tmp/pypi-publish-venv/bin/python -m twine upload --verbose dist/*.tar.gz
