@@ -3,6 +3,7 @@ name: Publish packages
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,12 +21,16 @@ jobs:
 
       - name: Assert vMAJOR.MINOR.PATCH tag matches package.json
         run: |
-          tag="${GITHUB_REF_NAME}"
-          if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "Release tags must have the form vMAJOR.MINOR.PATCH: $tag" >&2
-            exit 1
-          fi
           pkg_version="$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            tag="${GITHUB_REF_NAME}"
+            if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "Release tags must have the form vMAJOR.MINOR.PATCH: $tag" >&2
+              exit 1
+            fi
+          else
+            tag="v${pkg_version}"
+          fi
           if [ "$tag" != "v${pkg_version}" ]; then
             echo "Tag $tag does not match package.json version $pkg_version" >&2
             exit 1
@@ -165,14 +170,13 @@ jobs:
       - name: Build source distribution and wheel
         if: steps.registry.outputs.status == '404'
         run: |
-          python3 -m pip install --user build
-          python3 -m build
+          python3 -m venv /tmp/pypi-publish-venv
+          /tmp/pypi-publish-venv/bin/pip install build twine
+          /tmp/pypi-publish-venv/bin/python -m build
 
       - name: Publish to PyPI
         if: steps.registry.outputs.status == '404'
         env:
           TWINE_USERNAME: __token__
           TWINE_PASSWORD: ${{secrets.PYPI_API_TOKEN}}
-        run: |
-          python3 -m pip install --user twine
-          python3 -m twine upload dist/*
+        run: /tmp/pypi-publish-venv/bin/python -m twine upload --verbose dist/*
