@@ -35,7 +35,8 @@ Pinned upstream reference: `uzu/strudel` `main`, commit `5ae98ffd7643cfd28148e47
 - Recognition/transpilation: `packages/transpiler/plugin-mini.mjs` and `packages/transpiler/test/transpiler.test.mjs`.
 - Core string-parser hook: `packages/core/pattern.mjs`.
 - `@strudel/mini` version at the pinned commit: `1.2.6`.
-- Local tooling baseline: Tree-sitter CLI `0.27.2`, runtime `tree-sitter@^0.25.0`, parser ABI 15.
+- Local tooling baseline: Tree-sitter CLI `0.27.3` (pinned for `2.2.1`),
+  runtime `tree-sitter@^0.25.0`, parser ABI 15.
 
 All upstream URLs are rooted at:
 
@@ -226,6 +227,41 @@ These are answered one at a time. An answer here records a review decision; it d
 - [x] All acceptance criteria above pass.
 - [x] Release is versioned and explicitly authorized.
 
+## Active work (opened 2026-12-28)
+
+Proposed from a cross-project status review. Phases 0–7 remain complete. The
+`v2.2.1` publication is confirmed for crates.io, npm and PyPI (T-1). The
+2.2.0 publish run had failed jobs, recorded above.
+
+- [x] **T-1 (P0): record v2.2.1 publication evidence (verified 2026-12-28).**
+      The local `v2.2.1` tag is present. The crates.io versions API lists `2.2.1`
+      published 2026-12-22T09:11:40Z; npm lists `2.2.1`; PyPI lists `2.2.1`. The
+      GitHub release state was not checked.
+- [x] **T-2 (P1): close the `%` and `??` expression gaps (verified 2026-12-28).**
+      Grammar support was explicitly authorized. Added `%`, `&&`, `||`, `??`,
+      compound assignments (`+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `||=`, `??=`),
+      optional calls (`fn?.(...)`), and Unicode identifiers in host JavaScript
+      expressions. Added `test/corpus/host_expression_operators.txt` (14 cases),
+      regenerated artifacts with pinned CLI `0.27.3`, reviewed `src/node-types.json`
+      (no new named nodes; `assignment_expression.operator` field added and
+      `binary_expression.operator` token union widened), updated queries and
+      documentation, and recorded the syntax-tree change in `CHANGELOG.md`.
+      Unparenthesized `??`/`||` and `??`/`&&` mixtures remain permissively
+      accepted; this limitation is documented.
+- [x] **T-3 (P1): upstream drift check (verified 2026-12-28).** Read-only
+      comparison of `packages/mini/krill.pegjs` and
+      `packages/mini/test/mini.test.mjs` between pinned commit `5ae98ffd`
+      (2026-12-21) and current `uzu/strudel` `main` (`b65e4024`, 2026-12-26)
+      found both files byte-identical. Latest upstream commit touching
+      `packages/mini` is `94f94615` (2026-12-15), already an ancestor of the pin.
+      No mini-notation alignment needed.
+- [x] **T-4 (P2): consumer version check (verified 2026-12-28).**
+      `strudel-lsp-server@1.8.0`, `strudel-formatter@0.2.0` and `strudel-mcp`
+      each resolve a single `tree-sitter-strudel@2.2.1` in their lockfiles with
+      identical integrity hash (`sha512-t1GhgoyQ...`), matching the published
+      syntax-tree contract documented here. Recheck after the next server
+      release and after a new grammar release are separate future triggers.
+
 ## Deferred work
 
 Use this section for worthwhile improvements that are intentionally postponed.
@@ -305,6 +341,10 @@ Use this section for worthwhile improvements that are intentionally postponed.
 - 2026-12-22 — release 2.2.0 preparation — bumped version metadata from 2.1.1 to 2.2.0 across all aligned sources, moved the upstream mini-notation changes and license-alignment declaration update into a dated `2.2.0` changelog section, and refreshed current-version statements in `docs/compatibility.md`. No tag was created and nothing was published; explicit release authorization remains outstanding.
 - 2026-12-22 — release 2.2.0 — explicit release authorization received. Marked the Phase 7 authorization gate complete and prepared annotated tag `v2.2.0` to trigger `.github/workflows/publish.yml`.
 - 2026-12-22 — release 2.2.1 — `v2.2.0` created the GitHub release, but the crates publish job failed because `tree-sitter/workflows@main` regenerates parser headers with CLI 0.27.3 while `src/tree_sitter/array.h` was generated with 0.27.2; two macos-15 matrix jobs also failed before npm/PyPI publishes ran. Regenerated with CLI 0.27.3, pinned `tree-sitter-cli` to 0.27.3, bumped version metadata to 2.2.1, and prepared annotated tag `v2.2.1` under the existing release authorization.
+- 2026-12-28 — publication evidence — read-only registry checks confirmed `2.2.1` on crates.io (2026-12-22T09:11:40Z), npm and PyPI; local tag `v2.2.1` is present.
+- 2026-12-28 — T-2 — host-expression operator and identifier gaps: under explicit authorization, added `%`, `&&`, `||`, `??`, compound assignments (`=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `||=`, `??=`), optional calls (`arguments` accepts `?.(`), and Unicode `identifier` regex (`\p{ID_Start}`/`\p{ID_Continue}` with `$`, `_`, ZWNJ, ZWJ) to `grammar.js`; added `logical_and` and `logical_or` precedence levels. Regenerated `src/parser.c`, `src/grammar.json`, and `src/node-types.json` with Tree-sitter CLI `0.27.3` and reviewed the public syntax-tree delta (60 named node types and 40 fields unchanged; `assignment_expression.operator` added; `binary_expression.operator` gains `%`, `&&`, `??`, `||`; anonymous token list extended). Added 14 corpus cases in `test/corpus/host_expression_operators.txt`, extended `queries/highlights.scm` and `test/query/operators.scm` `@operator` captures, and updated `CHANGELOG.md`, `README.md`, `docs/grammar-architecture.md`, `docs/highlight-captures.md`, `docs/mini-notation.md`, and `docs/syntax-coverage-matrix.md`. Core verification gate passed with pinned CLI `0.27.3`: formatting, static checks, 263/263 corpus cases, incremental equivalence (29/29), query compilation/execution/determinism, regression coverage (17 bugs, 76 assertions), benchmark fixtures, baseline reproduction (82 cases), and budgets. Note: local `node_modules/.bin/tree-sitter` was 0.27.2 while `array.h` and committed parser were generated with 0.27.3; a pinned 0.27.3 binary was used in `/tmp/opencode` without changing project dependencies.
+- 2026-12-28 — T-3 — upstream drift check: read-only network comparison of `uzu/strudel` `packages/mini/krill.pegjs` and `packages/mini/test/mini.test.mjs` at pinned commit `5ae98ffd7643cfd28148e4712f7147e044999daa` against current `main` (`b65e402426a1`, 2026-12-26) found both files byte-identical (21,314 and 14,097 bytes). The latest upstream commit touching `packages/mini` is `94f94615f77c` (2026-12-15), already included in the pin. No alignment needed; any future grammar change remains a separate decision.
+- 2026-12-28 — T-4 — consumer version check: read-only inspection of local consumer lockfiles confirmed a single `tree-sitter-strudel@2.2.1` resolution with identical npm integrity (`sha512-t1GhgoyQPShLK0emqig5SdhCXmnWBccZ1Zwuhh5Ol8k+B2i80oBmlzwcSfLVVEQAAf+uss2soo6y+0qbCvwTWA==`) in `strudel-lsp-server@1.8.0` (direct), `strudel-formatter@0.2.0` (direct), and `strudel-mcp` (transitive via both). All match the published 2.2.1 syntax-tree contract; recheck after the next server release.
 
 ## Historical anchor compatibility
 

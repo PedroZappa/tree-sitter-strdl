@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Host JavaScript expressions now support `%` modulo, `&&` logical AND, `||` logical OR, `??` nullish coalescing, compound assignment operators (`=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `||=`, `??=`), optional calls (`fn?.(...)`), and Unicode identifiers (`ID_Start`/`ID_Continue`, including `$`, `_`, ZWNJ and ZWJ). Operator precedence follows ECMAScript (`* / %` > `+ -` > comparison > `&&` > `||`/`??` > ternary > assignment), with left associativity.
+
+### Changed
+
+- Public syntax-tree API change in `src/node-types.json`: `assignment_expression` now exposes an `operator` field; `binary_expression.operator` adds `%`, `&&`, `??` and `||`; and the anonymous token list adds the logical, nullish, modulo and compound-assignment operators. No named node types were added.
+- Official highlight queries capture the new operators with `@operator`.
+
 ## [2.2.1] - 2026-12-22
 
 ### Fixed

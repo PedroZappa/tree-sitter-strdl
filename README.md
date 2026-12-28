@@ -35,7 +35,7 @@ The registered scope is `source.strdl`, with file types `strdl` and `strudel`. O
 
 Covers the evidenced Strudel JavaScript subset: declarations and assignments, calls and method chains, member access, arrow and named functions, arrays and objects, arithmetic and comparison expressions, template literals, imports and exports, blocks, comments, and mini-notation structure inside double-quoted strings and untagged template literals. Comments may use JavaScript `//` and `/* ... */` forms or Tidal-style `--` line comments.
 
-This is not a complete ECMAScript parser. Mini-notation is recognized structurally but never evaluated, and current gaps include object shorthand, object destructuring, rest and spread arguments, default imports, logical operators, and nullish coalescing. See the [syntax coverage matrix](docs/syntax-coverage-matrix.md) for exact status.
+This is not a complete ECMAScript parser. Mini-notation is recognized structurally but never evaluated, and current gaps include object shorthand, object destructuring, rest and spread arguments, and default imports. Host expressions support arithmetic (including `%`), logical (`&&`, `||`), nullish coalescing (`??`), compound assignments, optional chaining/calls, and Unicode identifiers. See the [syntax coverage matrix](docs/syntax-coverage-matrix.md) for exact status.
 
 The public CST API is documented in [grammar architecture](docs/grammar-architecture.md#public-syntax-tree-api). Node and field names are stable subject to the [breaking-change policy](docs/compatibility.md#breaking-change-policy-for-cst-and-queries); generated files under `src/` must not be hand-edited.
 

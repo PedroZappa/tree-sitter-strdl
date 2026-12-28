@@ -1,0 +1,313 @@
+==================
+modulo in host expression
+==================
+
+const steps = 7 % 3;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (number)
+        right: (number)))))
+
+==================
+modulo precedence and left associativity
+==================
+
+a * b % c + d % e % f;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (binary_expression
+          left: (identifier)
+          right: (identifier))
+        right: (identifier))
+      right: (binary_expression
+        left: (binary_expression
+          left: (identifier)
+          right: (identifier))
+        right: (identifier)))))
+
+==================
+nullish coalescing
+==================
+
+const gain = level ?? 0.5;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (identifier)
+        right: (number)))))
+
+==================
+nullish coalescing precedence and associativity
+==================
+
+a ?? b ?? c + d;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (identifier)
+        right: (identifier))
+      right: (binary_expression
+        left: (identifier)
+        right: (identifier)))))
+
+==================
+logical and or precedence
+==================
+
+a || b && c;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (identifier)
+      right: (binary_expression
+        left: (identifier)
+        right: (identifier)))))
+
+==================
+logical associativity with ternary
+==================
+
+a && b || c ? d : e;
+
+---
+
+(source_file
+  (expression_statement
+    (conditional_expression
+      condition: (binary_expression
+        left: (binary_expression
+          left: (identifier)
+          right: (identifier))
+        right: (identifier))
+      consequence: (identifier)
+      alternative: (identifier))))
+
+==================
+parenthesized nullish and logical mix
+==================
+
+(a ?? b) || c;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (parenthesized_expression
+        expression: (binary_expression
+          left: (identifier)
+          right: (identifier)))
+      right: (identifier))))
+
+==================
+compound assignment operators
+==================
+
+let x = 1;
+x %= 2;
+x ??= 3;
+x &&= 4;
+x ||= 5;
+x += 6;
+x -= 7;
+x *= 8;
+x /= 9;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number))))
+
+==================
+optional call and chained optional access
+==================
+
+const v = fn?.(1)?.prop?.[2];
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (subscript_expression
+        object: (member_expression
+          object: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (number)))
+          property: (identifier))
+        index: (number)))))
+
+==================
+optional chaining with nullish fallback
+==================
+
+const v = obj?.a?.[0] ?? "bd";
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (subscript_expression
+          object: (member_expression
+            object: (identifier)
+            property: (identifier))
+          index: (number))
+        right: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step))))))))
+
+==================
+non-ASCII identifiers in declaration and arrow
+==================
+
+const café = (λ) => 名前 + π;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (arrow_function
+        parameters: (formal_parameters
+          parameter: (identifier))
+        body: (binary_expression
+          left: (identifier)
+          right: (identifier))))))
+
+==================
+non-ASCII identifier with Strudel call
+==================
+
+const patrón = s("bd sd").gain(0.5);
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (call_expression
+        function: (member_expression
+          object: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step))))))
+          property: (identifier))
+        arguments: (arguments
+          argument: (number))))))
+
+==================
+modulo beside mini polymeter steps
+==================
+
+stack("{bd sd}%4", n(7 % 3));
+
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_polymeter
+                body: (mini_sequence
+                  element: (mini_step)
+                  element: (mini_step))
+                steps: (mini_step)))))
+        argument: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (binary_expression
+              left: (number)
+              right: (number))))))))
+
+==================
+logical condition with optional member
+==================
+
+a && b ? c?.d : e;
+
+---
+
+(source_file
+  (expression_statement
+    (conditional_expression
+      condition: (binary_expression
+        left: (identifier)
+        right: (identifier))
+      consequence: (member_expression
+        object: (identifier)
+        property: (identifier))
+      alternative: (identifier))))

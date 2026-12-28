@@ -134,13 +134,14 @@ Only one of `export_declaration.declaration?` and `export_declaration.value?` is
 
 Most field values are named nodes. The exact type union for each field is recorded in [src/node-types.json](../src/node-types.json); the full expression union is intentionally broad so consumers do not need to normalize one expression node per operator.
 
-Three fields contain anonymous tokens rather than named nodes:
+Four fields contain anonymous tokens rather than named nodes:
 
-| Field                        | Allowed tokens                                                     |
-| ---------------------------- | ------------------------------------------------------------------ |
-| `variable_declaration.kind`  | `var`, `let`, `const`                                              |
-| `binary_expression.operator` | `!=`, `!==`, `*`, `+`, `-`, `/`, `<`, `<=`, `==`, `===`, `>`, `>=` |
-| `unary_expression.operator`  | `!`, `-`                                                           |
+| Field                            | Allowed tokens                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------- |
+| `variable_declaration.kind`      | `var`, `let`, `const`                                                                       |
+| `assignment_expression.operator` | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `                                                 |     | =`, `??=` |
+| `binary_expression.operator`     | `!=`, `!==`, `%`, `&&`, `*`, `+`, `-`, `/`, `<`, `<=`, `==`, `===`, `>`, `>=`, `??`, `\|\|` |
+| `unary_expression.operator`      | `!`, `-`                                                                                    |
 
 Query those values as quoted token patterns, for example `(variable_declaration kind: "const") @declaration`.
 
@@ -173,18 +174,18 @@ The complete inventory is above. The entries below explain the nodes downstream 
 
 #### Calls, access, and operators
 
-| Node type                              | Example                         | Role                                                                                                                                                                                                              |
-| -------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `call_expression`, `arguments`         | `s("bd sd")`                    | `function` is the callee expression and `arguments` is the parenthesized argument node. Individual arguments use repeated `argument` fields. The callee may be an identifier, member expression, or another call. |
-| `member_expression`                    | `s("bd").gain`, `pattern?.gain` | `object` is the receiver and `property` is an `identifier`. The `.` or `?.` token is anonymous. Method chains appear as nested `call_expression` and `member_expression` nodes.                                   |
-| `subscript_expression`                 | `items[0]`, `pattern?.["gain"]` | `object` is the receiver and `index` is an expression. Optional subscript access uses the anonymous `?.` token before `[`.                                                                                        |
-| `new_expression`                       | `new Synth(1)`                  | `constructor` is restricted to identifiers, member/subscript expressions, and nested `new_expression` nodes; `arguments` is optional.                                                                             |
-| `assignment_expression`                | `pattern = s("hh")`             | `left` may be an `identifier`, `member_expression`, or `subscript_expression`; `right` is any expression.                                                                                                         |
-| `binary_expression`                    | `a + b * 2`, `x === y`          | `left`, `operator`, and `right` fields expose arithmetic, comparison, and equality operators. Precedence and associativity are described in [Precedence and associativity](#precedence-and-associativity).        |
-| `unary_expression`, `await_expression` | `!ready`, `-1`, `await pattern` | `operator` applies to an `argument` for unary expressions; `await_expression` has only `argument`.                                                                                                                |
-| `conditional_expression`               | `enabled ? pattern : silence`   | Exposes `condition`, `consequence`, and `alternative` as expression fields.                                                                                                                                       |
-| `arrow_function`                       | `x => x * 2`, `(a, b) => a + b` | `parameters` may be an `identifier`, `formal_parameters`, or `array_pattern`; `body` is an expression or `block`.                                                                                                 |
-| `tagged_template_expression`           | `` tag`bd sd` ``                | `tag` is the tagged expression and `template` is a `template_string`. Backtick content remains opaque except for `${...}` substitutions.                                                                          |
+| Node type                              | Example                         | Role                                                                                                                                                                                                                         |
+| -------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `call_expression`, `arguments`         | `s("bd sd")`                    | `function` is the callee expression and `arguments` is the parenthesized argument node. Individual arguments use repeated `argument` fields. The callee may be an identifier, member expression, or another call.            |
+| `member_expression`                    | `s("bd").gain`, `pattern?.gain` | `object` is the receiver and `property` is an `identifier`. The `.` or `?.` token is anonymous. Method chains appear as nested `call_expression` and `member_expression` nodes.                                              |
+| `subscript_expression`                 | `items[0]`, `pattern?.["gain"]` | `object` is the receiver and `index` is an expression. Optional subscript access uses the anonymous `?.` token before `[`.                                                                                                   |
+| `new_expression`                       | `new Synth(1)`                  | `constructor` is restricted to identifiers, member/subscript expressions, and nested `new_expression` nodes; `arguments` is optional.                                                                                        |
+| `assignment_expression`                | `pattern = s("hh")`             | `left` may be an `identifier`, `member_expression`, or `subscript_expression`; `right` is any expression.                                                                                                                    |
+| `binary_expression`                    | `a + b * 2`, `x ?? y`           | `left`, `operator`, and `right` fields expose arithmetic, comparison, equality, logical, and nullish operators. Precedence and associativity are described in [Precedence and associativity](#precedence-and-associativity). |
+| `unary_expression`, `await_expression` | `!ready`, `-1`, `await pattern` | `operator` applies to an `argument` for unary expressions; `await_expression` has only `argument`.                                                                                                                           |
+| `conditional_expression`               | `enabled ? pattern : silence`   | Exposes `condition`, `consequence`, and `alternative` as expression fields.                                                                                                                                                  |
+| `arrow_function`                       | `x => x * 2`, `(a, b) => a + b` | `parameters` may be an `identifier`, `formal_parameters`, or `array_pattern`; `body` is an expression or `block`.                                                                                                            |
+| `tagged_template_expression`           | `` tag`bd sd` ``                | `tag` is the tagged expression and `template` is a `template_string`. Backtick content remains opaque except for `${...}` substitutions.                                                                                     |
 
 #### Values and containers
 
@@ -257,7 +258,7 @@ Named precedence levels are declared in [grammar.js](../grammar.js) from highest
 
 ```text
 member > call > new > unary > multiplicative > additive
-       > comparison > ternary > assignment
+       > comparison > logical_and > logical_or > ternary > assignment
 ```
 
 An earlier declaration used ascending order, which inverted mixed-operator trees. The corrected order makes `a + b * c` parse as `a + (b * c)` and `a > b ? c : d` parse as a conditional expression with a comparison condition.
@@ -268,11 +269,15 @@ An earlier declaration used ascending order, which inverted mixed-operator trees
 | `call`           | `call_expression`, `tagged_template_expression`           | Argument lists and tagged templates bind tighter than `new` and unary forms.   |
 | `new`            | `new_expression`                                          | Right-associative; supports nested `new` and member access on a `new` result.  |
 | `unary`          | `unary_expression`, `await_expression`                    | Operands use `_unary_expression`, so postfix chains remain inside the operand. |
-| `multiplicative` | `binary_expression` with `*` or `/`                       | Left-associative.                                                              |
+| `multiplicative` | `binary_expression` with `*`, `/` or `%`                  | Left-associative.                                                              |
 | `additive`       | `binary_expression` with `+` or `-`                       | Left-associative.                                                              |
 | `comparison`     | `binary_expression` with comparison or equality operators | Left-associative.                                                              |
+| `logical_and`    | `binary_expression` with `&&`                             | Left-associative.                                                              |
+| `logical_or`     | `binary_expression` with `\|\|` or `??`                   | Left-associative; `??` and `\|\|` share a level.                               |
 | `ternary`        | `conditional_expression`                                  | Right-associative.                                                             |
 | `assignment`     | `assignment_expression`                                   | Right-associative and lowest named level.                                      |
+
+The grammar assigns `??` and `||` the same `logical_or` level and does not enforce ECMAScript's requirement to parenthesize unparenthesized `??`/`||` or `??`/`&&` mixtures; such mixtures parse as nested `binary_expression` nodes rather than producing a syntax error, keeping error recovery permissive for editor input.
 
 Two numeric precedence values are separate from the named levels. `prec.right(-1, ...)` on `expression_statement`, `return_statement`, `variable_declarator`, `export default`, and `_arrow_body` prefers postfix continuation over reducing a surrounding statement or body. `prec(1, ...)` on `block` prefers a block over an empty object literal in statement position. `prec.right("new", ...)` is included in the named-level table because it participates in the declared ordering.
 
@@ -286,12 +291,14 @@ Representative trees checked with the current binding confirm the intended shape
 | `a - b - c`         | `(a - b) - c`         |
 | `a = b = c`         | `a = (b = c)`         |
 | `a ? b : c ? d : e` | `a ? b : (c ? d : e)` |
+| `a * b % c`         | `(a * b) % c`         |
+| `a \|\| b && c`     | `a \|\| (b && c)`     |
 | `!x(1)`             | `!(x(1))`             |
 | `f()()`             | `(f())()`             |
 | `new Foo().bar`     | `(new Foo()).bar`     |
 | `new new Foo()`     | `new (new Foo())`     |
 
-These shapes are covered by [test/corpus/precedence.txt](../test/corpus/precedence.txt), [test/corpus/operators.txt](../test/corpus/operators.txt), [test/corpus/modules.txt](../test/corpus/modules.txt), [test/corpus/nested_expressions_and_method_chains.txt](../test/corpus/nested_expressions_and_method_chains.txt), the ternary interpolation regression in [test/corpus/valid_syntax_expansions.txt](../test/corpus/valid_syntax_expansions.txt), and the right-nested ternary case in [test/corpus/modern_javascript_constructs.txt](../test/corpus/modern_javascript_constructs.txt).
+These shapes are covered by [test/corpus/precedence.txt](../test/corpus/precedence.txt), [test/corpus/operators.txt](../test/corpus/operators.txt), [test/corpus/host_expression_operators.txt](../test/corpus/host_expression_operators.txt), [test/corpus/modules.txt](../test/corpus/modules.txt), [test/corpus/nested_expressions_and_method_chains.txt](../test/corpus/nested_expressions_and_method_chains.txt), the ternary interpolation regression in [test/corpus/valid_syntax_expansions.txt](../test/corpus/valid_syntax_expansions.txt), and the right-nested ternary case in [test/corpus/modern_javascript_constructs.txt](../test/corpus/modern_javascript_constructs.txt).
 
 ## Conflict policy
 
@@ -352,7 +359,7 @@ Incremental/fresh equivalence is a tree-identity guarantee, not a recovery-quali
 
 ### Validation and change policy
 
-- `make test` runs the full corpus, including all recovery cases (248 cases at the time of writing). `make test-comments` reruns `comments.txt` as a focused local subset. `make test-recovery` reruns 14 corpus files matched by `RECOVERY_FILES`, including `valid_syntax_expansions.txt`, as a local subset (95 cases). `make verify` and `make ci` run the full corpus and the incremental harness; Node.js binding recovery assertions also run through `make test-node`.
+- `make test` runs the full corpus, including all recovery cases (263 cases at the time of writing). `make test-comments` reruns `comments.txt` as a focused local subset. `make test-recovery` reruns 14 corpus files matched by `RECOVERY_FILES`, including `valid_syntax_expansions.txt`, as a local subset (95 cases). `make verify` and `make ci` run the full corpus and the incremental harness; Node.js binding recovery assertions also run through `make test-node`.
 - Every discovered recovery bug or weakness gets a permanent corpus case. Expected trees containing `ERROR` or `MISSING` may need to be derived from parse probes because `tree-sitter test --update` refuses to auto-accept them.
 - Never promote a root-`ERROR` collapse into an expected-good tree; add it to the limitation fixture instead.
 - After any grammar change, regenerate with the pinned CLI, review `src/node-types.json`, run corpus and incremental tests, and update this section when recovery behavior changes.

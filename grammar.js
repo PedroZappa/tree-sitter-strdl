@@ -26,6 +26,8 @@ module.exports = grammar({
       "multiplicative",
       "additive",
       "comparison",
+      "logical_and",
+      "logical_or",
       "ternary",
       "assignment",
     ],
@@ -194,7 +196,10 @@ module.exports = grammar({
         "assignment",
         seq(
           field("left", $._assignment_target),
-          "=",
+          field(
+            "operator",
+            choice("=", "+=", "-=", "*=", "/=", "%=", "&&=", "||=", "??="),
+          ),
           field("right", $._expression),
         ),
       ),
@@ -239,7 +244,23 @@ module.exports = grammar({
           "multiplicative",
           seq(
             field("left", $._expression),
-            field("operator", choice("*", "/")),
+            field("operator", choice("*", "/", "%")),
+            field("right", $._expression),
+          ),
+        ),
+        prec.left(
+          "logical_and",
+          seq(
+            field("left", $._expression),
+            field("operator", "&&"),
+            field("right", $._expression),
+          ),
+        ),
+        prec.left(
+          "logical_or",
+          seq(
+            field("left", $._expression),
+            field("operator", choice("||", "??")),
             field("right", $._expression),
           ),
         ),
@@ -304,7 +325,11 @@ module.exports = grammar({
       ),
 
     arguments: ($) =>
-      seq("(", commaSepTrailing(field("argument", $._expression)), ")"),
+      seq(
+        choice("(", seq("?.", "(")),
+        commaSepTrailing(field("argument", $._expression)),
+        ")",
+      ),
 
     member_expression: ($) =>
       prec(
@@ -381,7 +406,7 @@ module.exports = grammar({
 
     number: () => token(choice(/0[xX][0-9a-fA-F]+/, /\d*\.\d+/, /\d+/)),
 
-    identifier: () => /[A-Za-z_$][\w$]*/,
+    identifier: () => /[\p{ID_Start}_$][\p{ID_Continue}$\u200c\u200d]*/u,
 
     comment: () =>
       token(
