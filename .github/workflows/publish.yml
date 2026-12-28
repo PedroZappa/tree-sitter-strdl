@@ -139,6 +139,28 @@ jobs:
           npm ci
           make check-version test-package
 
+      - name: Assemble prebuilds from matrix artifacts
+        if: steps.registry.outputs.status == '404'
+        env:
+          GH_TOKEN: ${{github.token}}
+        run: |
+          mkdir -p prebuilds
+          gh run download "${{github.run_id}}" --repo "${{github.repository}}" \
+            --dir /tmp/npm-prebuilds --pattern 'prebuilds-*' || true
+          if [ -d /tmp/npm-prebuilds ]; then
+            for entry in /tmp/npm-prebuilds/prebuilds-*/*; do
+              if [ -d "$entry" ]; then
+                platform="$(basename "$entry")"
+                mkdir -p "prebuilds/$platform"
+                cp -a "$entry/." "prebuilds/$platform/"
+              fi
+            done
+          fi
+          if [ ! -f prebuilds/linux-x64/tree-sitter-strudel.node ]; then
+            npx prebuildify --napi
+          fi
+          find prebuilds -type f | sort
+
       - name: Publish to npm
         if: steps.registry.outputs.status == '404'
         run: npm publish --access public

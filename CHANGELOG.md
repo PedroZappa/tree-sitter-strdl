@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-28
+
+### Fixed
+
+- npm publication reliability: the direct npm fallback job now assembles platform prebuilds from the workflow's matrix artifacts (generating a local N-API prebuild when needed) so `tree-sitter-strudel@3.0.2` ships native prebuilds for `--ignore-scripts` consumers. No parser, CST, query, or ABI changes relative to `3.0.0`.
+
 ## [3.0.1] - 2026-12-28
 
 ### Fixed

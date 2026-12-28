@@ -17,7 +17,7 @@ endif
 # Project metadata
 LANGUAGE_NAME := tree-sitter-strudel
 HOMEPAGE_URL := https://github.com/pedrozappa/tree-sitter-strdl
-VERSION := 3.0.1
+VERSION := 3.0.2
 DESCRIPTION := Parser for Strudel, a Tidal Cycles based live coding tool
 
 # Directories
