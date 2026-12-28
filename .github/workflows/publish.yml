@@ -94,3 +94,85 @@ jobs:
     with:
       package-name: tree-sitter-strudel
       generate: false
+
+  # Direct registry publication when GitHub-hosted macos-15 runner acquisition
+  # fails in the upstream reusable binary matrices. Guarded by a registry
+  # check so it is a no-op when the upstream publish jobs succeeded.
+  publish-npm-direct:
+    name: Publish npm package directly (fallback)
+    needs: [verify-tag, verify-release]
+    if: always() && needs.verify-tag.result == 'success' && needs.verify-release.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/tree-sitter-strudel
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Check whether this version is already published
+        id: registry
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/tree-sitter-strudel/${version}")"
+          echo "status=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        if: steps.registry.outputs.status == '404'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org/
+
+      - name: Install dependencies and check package
+        if: steps.registry.outputs.status == '404'
+        run: |
+          npm ci
+          make check-version test-package
+
+      - name: Publish to npm
+        if: steps.registry.outputs.status == '404'
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
+
+  publish-pypi-direct:
+    name: Publish PyPI package directly (fallback)
+    needs: [verify-tag, verify-release]
+    if: always() && needs.verify-tag.result == 'success' && needs.verify-release.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    environment:
+      name: pypi
+      url: https://pypi.org/project/tree-sitter-strudel/
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Check whether this version is already published
+        id: registry
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/tree-sitter-strudel/${version}/json")"
+          echo "status=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Build source distribution and wheel
+        if: steps.registry.outputs.status == '404'
+        run: |
+          python3 -m pip install --user build
+          python3 -m build
+
+      - name: Publish to PyPI
+        if: steps.registry.outputs.status == '404'
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{secrets.PYPI_API_TOKEN}}
+        run: |
+          python3 -m pip install --user twine
+          python3 -m twine upload dist/*

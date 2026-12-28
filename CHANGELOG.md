@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-28
+
+### Fixed
+
+- Publication reliability: added direct npm and PyPI fallback publish jobs to `.github/workflows/publish.yml` for GitHub-hosted `macos-15` runner acquisition failures that blocked the upstream `tree-sitter/workflows` binary matrices. No parser, CST, query, or ABI changes relative to `3.0.0`.
+
 ## [3.0.0] - 2026-12-28
 
 ### Added
