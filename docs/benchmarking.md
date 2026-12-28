@@ -29,23 +29,23 @@ Use this map to choose a workflow; the later sections own the detailed commands 
 
 ## Benchmark environment
 
-This environment was recorded on 2026-11-26 (UTC) at repository commit `362d5fd`, after the Phase 6 measurement work. It applies to the latency and memory observations in this document; the grammar, generated parser, and package metadata were unchanged across those measurement commits. The observations were taken under normal desktop load with no CPU affinity, frequency-governor locking, or workload isolation. The load average at capture was `1.79 1.60 1.54`; it is informational, not a controlled benchmark condition.
+This environment was recorded on 2026-12-28 (UTC) at repository commit `e335d03`, after the 3.0.0 host-expression release preparation and baseline refresh. It applies to the latency and memory observations in this document. The observations were taken under normal desktop load with no CPU affinity, frequency-governor locking, or workload isolation. The load average at capture was `0.72 0.85 0.98`; it is informational, not a controlled benchmark condition.
 
-| Field                    | Recorded value                                                                                                | Source                                     |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| Operating system         | Omarchy 4.5.0 (`ID=omarchy`)                                                                                  | `/etc/os-release`                          |
-| Kernel                   | `Linux 7.2.15-1-omarchy`                                                                                      | `uname -sr`                                |
-| Machine architecture     | `x86_64`                                                                                                      | `uname -m`                                 |
-| CPU model                | `12th Gen Intel(R) Core(TM) i9-12900KF`                                                                       | `lscpu`, `os.cpus()`                       |
-| CPU topology             | 1 socket, 16 cores per socket, 2 threads per core, 24 logical CPUs                                            | `lscpu`, `os.cpus()`                       |
-| CPU maximum frequency    | 5,200.0000 MHz; not a guaranteed sustained frequency                                                          | `lscpu`                                    |
-| Memory                   | 32,654,224 kB (`/proc/meminfo`); 33,437,925,376 bytes (`os.totalmem()`)                                       | `/proc/meminfo`, benchmark reports         |
-| Node.js                  | `v26.13.1`; V8 `14.6.202.34-node.40`; OpenSSL `3.5.9`                                                         | `node --version`, `process.versions`       |
-| npm                      | `11.20.0`                                                                                                     | `npm --version`                            |
-| Tree-sitter CLI          | `0.27.2` via `node_modules/.bin/tree-sitter` selected by the Makefile; `0.26.9` was on `PATH` at capture time | `$(TS) --version`, `tree-sitter --version` |
-| Tree-sitter Node runtime | `0.25.1`                                                                                                      | `tree-sitter/package.json`                 |
-| Package version          | `1.5.0`                                                                                                       | `package.json`                             |
-| Repository commit        | `362d5fd`                                                                                                     | `git rev-parse --short HEAD`               |
+| Field                    | Recorded value                                                          | Source                               |
+| ------------------------ | ----------------------------------------------------------------------- | ------------------------------------ |
+| Operating system         | Omarchy 4.6.3 (`ID=omarchy`)                                            | `/etc/os-release`                    |
+| Kernel                   | `Linux 7.3.9-arch1-1`                                                   | `uname -sr`                          |
+| Machine architecture     | `x86_64`                                                                | `uname -m`                           |
+| CPU model                | `12th Gen Intel(R) Core(TM) i9-12900KF`                                 | `lscpu`, `os.cpus()`                 |
+| CPU topology             | 1 socket, 16 cores per socket, 2 threads per core, 24 logical CPUs      | `lscpu`, `os.cpus()`                 |
+| CPU maximum frequency    | 5,200.0000 MHz; not a guaranteed sustained frequency                    | `lscpu`                              |
+| Memory                   | 32,659,604 kB (`/proc/meminfo`); 33,443,434,496 bytes (`os.totalmem()`) | `/proc/meminfo`, benchmark reports   |
+| Node.js                  | `v26.15.1`; V8 `14.6.202.34-node.59`; OpenSSL `3.5.10`                  | `node --version`, `process.versions` |
+| npm                      | `11.21.3`                                                               | `npm --version`                      |
+| Tree-sitter CLI          | `0.27.3` via `node_modules/.bin/tree-sitter` selected by the Makefile   | `$(TS) --version`                    |
+| Tree-sitter Node runtime | `0.25.1`                                                                | `tree-sitter/package.json`           |
+| Package version          | `3.0.0`                                                                 | `package.json`                       |
+| Repository commit        | `e335d03`                                                               | `git rev-parse --short HEAD`         |
 
 Reproduce the runtime subset from a generated report and the remaining values with these commands:
 
@@ -178,7 +178,7 @@ The following values were recorded from one default run with 15 measured samples
 
 ## Baseline results
 
-The committed baseline is [baseline.json](../benchmarks/results/baseline.json). It stores one coherent measurement session from 2026-12-02 at repository commit `4d3a3af`: 15 measured samples and 2 warmup samples per case, covering all 12 fixtures, all 29 incremental sequences, 39 edit steps, and fresh/incremental parse-tree memory. The baseline was deliberately refreshed after the mini-notation fixture and incremental-catalog expansion made the previous baseline structurally invalid; Node.js was `v26.14.0` in this session. The raw latency sample arrays and full memory result objects are included so later comparisons can recompute statistics. Source report names and timestamps are provenance labels; the committed baseline is self-contained and contains no machine-specific paths. The exact source reports are committed under [`benchmarks/results/baseline-sources/`](../benchmarks/results/baseline-sources/) so the artifact can be reproduced from a clean checkout.
+The committed baseline is [baseline.json](../benchmarks/results/baseline.json). It stores one coherent measurement session from 2026-12-28 at repository commit `e335d03`: 15 measured samples and 2 warmup samples per case, covering all 13 fixtures, all 34 incremental sequences, 52 edit steps, and fresh/incremental parse-tree memory. The baseline was deliberately refreshed after the 3.0.0 host-expression and Unicode-identifier grammar changes and the CLI 0.27.3 pin made the previous `4d3a3af` / Node `v26.14.0` measurements non-comparable; Node.js was `v26.15.1` in this session. The raw latency sample arrays and full memory result objects are included so later comparisons can recompute statistics. Source report names and timestamps are provenance labels; the committed baseline is self-contained and contains no machine-specific paths. The exact source reports are committed under [`benchmarks/results/baseline-sources/`](../benchmarks/results/baseline-sources/) so the artifact can be reproduced from a clean checkout.
 
 The artifact is version 1 and records `kind: baseline`, repository commit, purpose, environment, environment-record reference, configuration, source metadata, and results for fresh latency, incremental replay latency, and memory. `scripts/baseline_results.js build` derives it from three complete JSON reports; `scripts/baseline_results.js check` validates the version, schema, coverage against the committed manifest and edit catalog, sample/statistic agreement, source environment agreement, and memory invariants. `scripts/baseline_results.js reproduce` rebuilds from the committed source reports and requires exact structural equality with the committed baseline, using the baseline's recorded commit and generation timestamp.
 
@@ -312,20 +312,21 @@ make performance-report PERF_REPORT_FORMAT=terminal PERF_REPORT_JSON_OUTPUT=/tmp
 
 ## Validation performed
 
-- All four `expected_clean: true` fixtures parse with `tree-sitter parse --quiet` and exit 0 using CLI 0.27.2.
+- All four `expected_clean: true` fixtures parse with `tree-sitter parse --quiet` and exit 0 using CLI 0.27.3.
 - The two representative compositions are the canonical fixtures already used by query execution (`Makefile` `FIXTURES`) and the incremental catalog (`test/fixtures/incremental_sequences.json`), so they are reused rather than duplicated.
 - A temporary manifest negative control that changed the `representative-main` SHA-256 failed with exit 1; the clean manifest passes.
 - The synthetic large fixture is 95,393 bytes, contains exactly 2,000 generated declarations, and parses cleanly with `tree-sitter parse --quiet`.
 - A temporary manifest negative control that changed the synthetic declaration count to 1,999 failed with exit 1 because the committed fixture no longer regenerated from the manifest parameters.
 - The deeply nested fixture is 1,639 bytes and contains a 512-level `s(` call chain around `note("c3")`; it parses cleanly with `tree-sitter parse --quiet`.
 - A temporary manifest negative control that changed the nested depth to 511 failed with exit 1 because the committed fixture no longer regenerated from the manifest parameters.
-- The pathological fixture is 7,447 bytes, contains exactly 300 malformed blocks, exits nonzero, and produces an `ERROR` root under CLI 0.27.2, as intended for stress testing. Error-node counts vary with the traversal API and are not part of the fixture contract.
+- The pathological fixture is 7,447 bytes, contains exactly 300 malformed blocks, exits nonzero, and produces an `ERROR` root under CLI 0.27.3, as intended for stress testing. Error-node counts vary with the traversal API and are not part of the fixture contract.
 - A temporary manifest negative control that changed the pathological block count to 299 failed with exit 1 because the committed fixture no longer regenerated from the manifest parameters.
 - A negative control appended a newline to `deeply-nested.strdl`; the checker failed with exit 1 on size, SHA-256, and regeneration mismatch, then passed after restoration.
 - The committed set contains 12 fixtures (9 generated, 3 representative) and 126,164 bytes in total; `make check-benchmark-fixtures` verifies all hashes and exact regeneration.
 - Phase 6 added six mini fixture variants generated from manifest parameters. `tree-sitter parse` reported no `ERROR`/`MISSING` nodes in the clean variants and `ERROR` nodes in `mini-malformed`, matching each manifest `expected_clean` value. `make performance-report` produced an informational comparison: 287 metrics, 31 above-envelope warnings, 0 non-comparable sessions. Warnings remain non-gating hardware-variance candidates, not confirmed regressions.
 - The baseline and observed-envelope budgets were rebuilt on 2026-12-02 from three complete default-configuration sessions after the fixture and catalog expansion: `make check-benchmark-baseline`, `make reproduce-benchmark-baseline`, and `make check-benchmark-budgets` all passed.
-- `make bench-fresh` with 15 measured and 2 warmup parses ran on Node v26.13.1, tree-sitter runtime 0.25.1, linux/x64 with 24 logical CPUs. P50/P95/P99 in milliseconds were: representative-main 0.492108/0.534366/0.549940, representative-local 0.017792/0.026397/0.039735, synthetic-large 10.310601/10.421912/10.427943, deeply-nested 0.372424/0.406146/0.415580, and pathological 1.995324/2.033064/2.034242.
+- `make bench-fresh` with 15 measured and 2 warmup parses ran on Node v26.13.1, tree-sitter runtime 0.25.1, linux/x64 with 24 logical CPUs. P50/P95/P99 in milliseconds were: representative-main 0.492108/0.534366/0.549940, representative-local 0.017792/0.026397/0.039735, synthetic-large 10.310601/10.421912/10.427943, deeply-nested 0.372424/0.406146/0.415580, and pathological 1.995324/2.033064/2.034242. These 2026-11-26 Phase 6 observations are historical; the current committed baseline below supersedes them.
+- 2026-12-28 baseline and budget refresh at commit `e335d03` (Node `v26.15.1`, CLI `0.27.3`): three complete default-configuration sessions (15 measured, 2 warmups, all 13 fixtures and 34 sequences) rebuilt `benchmarks/results/baseline.json`, `benchmarks/results/baseline-sources/`, and `benchmarks/results/budgets.json` (4 sessions, 94 cases) with `make build-benchmark-baseline` and `make build-benchmark-budgets`. Fresh P50/P95/P99 in milliseconds for the baseline session were: representative-main 0.406269/0.422132/0.427008, representative-local 0.020927/0.029619/0.035853, representative-host-operators 0.041232/0.247949/0.578199, synthetic-large 13.111850/13.189207/13.242605, deeply-nested 0.436923/0.462268/0.467783, and pathological 35.681840/35.996953/36.045154. `make check-benchmark-baseline`, `make reproduce-benchmark-baseline`, `make check-benchmark-budgets`, and `make performance-report` passed; the report evaluated 329 comparable metrics with 37 above-envelope warnings and 0 non-comparable sessions (informational, non-gating).
 - A temporary manifest negative control that changed `synthetic-large` SHA-256 failed with exit 1 before timing any fixture.
 - A temporary manifest negative control that marked the pathological fixture `expected_clean: true` failed with exit 1 because its parse still contained an `ERROR` node.
 - A filtered JSON-report control wrote a one-fixture report with `mode: fresh`, two samples, and finite P99; `node --check` passed.

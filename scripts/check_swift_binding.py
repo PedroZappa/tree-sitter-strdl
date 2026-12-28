@@ -25,10 +25,10 @@ REQUIRED_FILES = (
     "tree-sitter.json",
 )
 PACKAGE_SNIPPETS = (
-    "// swift-tools-version:5.3",
+    "// swift-tools-version:5.9",
     'name: "TreeSitterStrudel"',
     '.library(name: "TreeSitterStrudel", targets: ["TreeSitterStrudel"])',
-    '.package(name: "SwiftTreeSitter", url: "https://github.com/tree-sitter/swift-tree-sitter", from: "0.10.0")',
+    '.package(url: "https://github.com/tree-sitter/swift-tree-sitter", exact: "0.10.0")',
     'sources = ["src/parser.c"]',
     'sources.append("src/scanner.c")',
     '.copy("queries")',

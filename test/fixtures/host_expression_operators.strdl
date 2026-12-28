@@ -1,0 +1,15 @@
+const café = (λ) => {
+  let x = 7 % 3;
+  x += 1;
+  x -= 1;
+  x *= 2;
+  x /= 2;
+  x %= 2;
+  x &&= true;
+  x ||= false;
+  x ??= 0;
+  const y = a && b || c ?? d;
+  const z = fn?.(x)?.prop?.[0] ?? "bd";
+  const t = `${fn?.() ?? "bd"} ${x % 4} ${a && b || c}`;
+  return s("{bd sd}%4").gain(y ? 1 : 0);
+};

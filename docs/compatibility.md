@@ -36,7 +36,7 @@ tree-sitter generate
 | Python  | optional extra `tree-sitter~=0.25.0`                                                  | `tree-sitter` 0.25.2 previously; Python 3.15.2 and 3.14.10                     | Passed `test_binding.py` and `make test-python`                   |
 | Rust    | dev-dependency `tree-sitter = "0.25.8"`                                               | `cargo`/`rustc` 1.100.0; `cargo test --locked`                                 | Passed load and doc tests; `Cargo.lock` pins dependencies         |
 | Go      | `github.com/tree-sitter/go-tree-sitter` v0.25.0 resolved by the temporary test module | Go 1.27.4                                                                      | Passed `go test` in a temporary copy; retained source-only        |
-| Swift   | `SwiftTreeSitter` `from: "0.10.0"`                                                    | Swift 6.2.1 and 6.4.3; resolved SwiftTreeSitter 0.25.0 and tree-sitter 0.25.10 | Passed `swift build` and `swift test`; gated by `make test-swift` |
+| Swift   | `SwiftTreeSitter` `exact: "0.10.0"`                                                   | Swift 6.2.1 and 6.4.3; resolved SwiftTreeSitter 0.10.0 and tree-sitter 0.25.10 | Passed `swift build` and `swift test`; gated by `make test-swift` |
 | C       | No Tree-sitter runtime dependency declared                                            | C11 with GCC 16.2.1; CMake 4.5.1                                               | Passed `make build`, CMake build/install, and C symbol check      |
 
 GitHub Actions validates the Node.js binding on Node.js 22 and 24 and the Swift binding on Swift 6.2.1 on pinned Ubuntu 24.04 runners for pull requests and pushes to `main`; see [CI](ci.md).
@@ -101,7 +101,7 @@ Consumers should pin an exact grammar version and treat `node-types.json`, the g
 
 ## Package compatibility expectations
 
-The npm package is the primary distribution artifact. Its file contract is the `files` allowlist in `package.json`, and `make test-package` checks that allowlist for explicit grammar, generated-source, Node-binding, query, and Tree-sitter-metadata entries before checking the actual `npm pack --dry-run --json --ignore-scripts` output against that contract. At version `3.0.0`, the packed artifact contains 19 files: license and README, `binding.gyp`, Node binding sources and its test, `grammar.js`, `package.json`, both official queries, the committed generated parser artifacts and headers, and `tree-sitter.json`.
+The npm package is the primary distribution artifact. Its file contract is the `files` allowlist in `package.json`, and `make test-package` checks that allowlist for explicit grammar, generated-source, Node-binding, query, and Tree-sitter-metadata entries before checking the actual `npm pack --dry-run --json --ignore-scripts` output against that contract. At version `3.0.0`, the packed artifact contains 20 files: `LICENSE`, `README.md`, `THIRD-PARTY-NOTICES`, `binding.gyp`, Node binding sources and its test, `grammar.js`, `package.json`, both official queries, the committed generated parser artifacts and headers, and `tree-sitter.json`.
 
 Consumers can expect:
 
@@ -157,7 +157,7 @@ On 2026-11-26, the committed generated parser was exercised through every curren
 | C                          | C11 with GCC 16.2.1; ABI 15 `tree_sitter_strudel()` symbol linked and loaded                                                                | Passed; C has no separate runtime dependency                                |
 | Python                     | Python 3.14.10 extension build, language capsule validation, and official query export check                                                | Passed; this path does not import the optional Python `tree-sitter` runtime |
 | Rust                       | Cargo 1.100.0 with `Cargo.lock` resolving `tree-sitter` 0.25.10; locked load and doc tests                                                  | Passed                                                                      |
-| Swift                      | Swift 6.4.3 and the CI-pinned Swift 6.2.1, resolving `SwiftTreeSitter` 0.25.0 and `tree-sitter` 0.25.10; SwiftPM build and XCTest load test | Passed on both toolchains                                                   |
+| Swift                      | Swift 6.4.3 and the CI-pinned Swift 6.2.1, resolving `SwiftTreeSitter` 0.10.0 and `tree-sitter` 0.25.10; SwiftPM build and XCTest load test | Passed on both toolchains                                                   |
 
 Go remains source-only: its earlier Go 1.27.4 / `go-tree-sitter` v0.25.0 temporary-module test is retained as evidence, but no Go gate or module metadata exists in this repository. The exact minimum `tree-sitter` 0.25.0 runtime is not separately installed in this environment; the tested paths use 0.25.1 or newer runtimes and the documented ABI 15 floor. GitHub Actions continues to validate the primary Node.js path on Node.js 22 and 24 and Swift on 6.2.1 using pinned Ubuntu 24.04 runners.
 
@@ -165,7 +165,7 @@ Go remains source-only: its earlier Go 1.27.4 / `go-tree-sitter` v0.25.0 tempora
 
 - npm 11 in this environment blocks dependency install scripts for `tree-sitter` and `tree-sitter-cli` by default; the project's own install script still compiled the addon, and the clean build's `npm test` run loaded the runtime successfully.
 - The Rust gate needs network access on the first uncached run to fetch crates.io dependencies; subsequent runs use the locked graph and local cache.
-- `Package.resolved` is ignored and untracked, so SwiftPM dependency resolution is not reproducibly pinned even though CI pins the Swift toolchain.
+- `Package.resolved` is ignored and untracked; `Package.swift` pins `SwiftTreeSitter` with `exact: "0.10.0"`, while the transitive `tree-sitter` C dependency remains resolved by SwiftPM within that tag's version range.
 - `npm install` emitted script-allowlist warnings, but the pinned local CLI was executable and was used for the final regeneration check.
 
 ## Policy

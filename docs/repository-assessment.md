@@ -442,7 +442,7 @@ Captured on 2026-11-25 from tracked manifests, `package-lock.json`, generated he
 
 `src/parser.c`, `src/grammar.json`, and `src/node-types.json` are generated from this repository's `grammar.js`; the generated tables contain no separate upstream copyright notice. Record the pinned generator version and keep them synchronized rather than hand-editing them.
 
-MIT components can coexist with the project's AGPL-3.0-or-later code because MIT permits inclusion in a larger work when notices are retained. The current attribution gap is that no separate third-party notices file or copyright headers were found in binding sources or generated files. A notices file should be added before release to preserve the Tree-sitter MIT notices; this does not change the authoritative project license. No license uncertainty currently blocks retaining the verified components once notices are preserved. Future substantial reuse is blocked until the upstream URL, author, commit/version, and license are recorded.
+MIT components can coexist with the project's AGPL-3.0-or-later code because MIT permits inclusion in a larger work when notices are retained. The attribution gap identified in this assessment was resolved by adding `THIRD-PARTY-NOTICES` (shipped in npm and crates.io packages) with the Tree-sitter MIT copyright and permission text for the runtime headers, CLI templates, and `commaSep1` idiom; this does not change the authoritative project license. No license uncertainty currently blocks retaining the verified components once notices are preserved. Future substantial reuse is blocked until the upstream URL, author, commit/version, and license are recorded.
 
 ### Licensing decision
 

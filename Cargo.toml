@@ -19,6 +19,7 @@ include = [
   "src/*",
   "tree-sitter.json",
   "LICENSE",
+  "THIRD-PARTY-NOTICES",
 ]
 
 [lib]

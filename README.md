@@ -61,4 +61,4 @@ make ci
 
 ## License
 
-AGPL-3.0-or-later. See [LICENSE](LICENSE).
+AGPL-3.0-or-later. See [LICENSE](LICENSE). Reused MIT-licensed Tree-sitter runtime headers, templates, and grammar idiom are attributed in [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).

@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INVENTORY = "test/fixtures/regression_inventory.json"
 REGRESSION_KINDS = {"corpus_case", "node_test", "path", "contains", "absent"}
 HEADER = re.compile(r"^=+$")
+SEPARATOR = re.compile(r"^-{3,}$")
+ANSI_ESCAPE = re.compile(r"\x1b\[")
 NODE_TEST = re.compile(r"""\btest\(\s*(['"])(.*?)\1""")
 
 
@@ -62,17 +64,47 @@ def resolve_artifact(raw: object, where: str, check: Checker) -> Path | None:
     return path
 
 
-def corpus_case_names(path: Path) -> list[str]:
-    lines = path.read_text(encoding="utf-8").splitlines()
+def corpus_case_names(path: Path, where: str = "", check: Checker | None = None) -> list[str]:
+    """Return names of structurally valid Tree-sitter corpus cases.
+
+    A case must have header/name/header, an input body, a ``---`` separator,
+    and an expected tree. Header triples without a separator are dead cases
+    that ``tree-sitter test`` never executes.
+    """
+    text = path.read_text(encoding="utf-8")
+    if check is not None:
+        check.require(ANSI_ESCAPE.search(text) is None, f"{where} contains ANSI escape codes")
+    lines = text.splitlines()
     names: list[str] = []
-    for index in range(len(lines) - 2):
+    index = 0
+    while index < len(lines) - 2:
         name = lines[index + 1].strip()
-        if (
+        if not (
             name
             and HEADER.fullmatch(lines[index].strip())
             and HEADER.fullmatch(lines[index + 2].strip())
         ):
+            index += 1
+            continue
+        cursor = index + 3
+        while cursor < len(lines) and not (
+            HEADER.fullmatch(lines[cursor].strip()) or SEPARATOR.fullmatch(lines[cursor].strip())
+        ):
+            cursor += 1
+        valid = cursor < len(lines) and SEPARATOR.fullmatch(lines[cursor].strip())
+        if check is not None:
+            check.require(valid, f"{where} corpus case {name!r} lacks a '---' separator")
+        if valid:
             names.append(name)
+            expectation = "\n".join(lines[cursor + 1 :]).strip()
+            if check is not None:
+                check.require(
+                    bool(expectation) and expectation.startswith("("),
+                    f"{where} corpus case {name!r} has no expected tree",
+                )
+            index = cursor + 1
+        else:
+            index += 3
     return names
 
 
@@ -106,7 +138,7 @@ def check_regression(regression: object, where: str, check: Checker) -> None:
         if not path.is_file():
             check.require(False, f"{where} corpus file is not a file: {raw_path}")
             return
-        names = corpus_case_names(path)
+        names = corpus_case_names(path, raw_path, check)
         check.require(
             names.count(name) == 1,
             f"{where} corpus case {name!r} occurs {names.count(name)} times in {raw_path}",

@@ -58,6 +58,7 @@ dkms.conf
 node_modules/
 .venv/
 build/
+.build/
 
 # Artifacts
 *.wasm

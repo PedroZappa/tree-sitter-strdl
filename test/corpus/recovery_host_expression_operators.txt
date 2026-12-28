@@ -1,0 +1,213 @@
+==================
+malformed invalid compound assignment target
+==================
+a + b %= 2; 1 %= 2; f() ??= 1;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (identifier)
+      right: (assignment_expression
+        left: (identifier)
+        right: (number))))
+  (expression_statement
+    (binary_expression
+      left: (number)
+      (ERROR)
+      right: (number)))
+  (expression_statement
+    (binary_expression
+      left: (call_expression
+        function: (identifier)
+        arguments: (arguments))
+      (ERROR)
+      right: (number))))
+
+==================
+recovery trailing new operators before declaration
+==================
+a &&
+const b = 2;
+a ??
+const b = 2;
+x %=
+let y = 3;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (identifier)
+      right: (identifier)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (binary_expression
+      left: (identifier)
+      right: (identifier)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (identifier)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (number))))
+
+==================
+recovery incomplete optional call and chain
+==================
+fn?.(1
+const b = 2;
+a?.b?.(1)?.[2
+const z = 3;
+
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (number)
+        (MISSING ")"))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
+  (expression_statement
+    (subscript_expression
+      object: (call_expression
+        function: (member_expression
+          object: (identifier)
+          property: (identifier))
+        arguments: (arguments
+          argument: (number)))
+      index: (number)
+      (MISSING "]")))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+recovery duplicate and dangling new operators
+==================
+a % % b; a && b || ;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (identifier)
+        right: (MISSING number))
+      right: (identifier)))
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (identifier)
+        right: (identifier))
+      right: (MISSING number))))
+
+==================
+malformed new operators inside mini strings
+==================
+s("bd && sd"); s("bd ?? sd"); s("bd || sd"); s("bd %= 2");
+
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)
+              element: (mini_step)
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_degrade
+                operand: (mini_degrade
+                  operand: (mini_step)))
+              element: (mini_step)))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_choice
+              element: (mini_sequence
+                element: (mini_step))
+              (ERROR)
+              element: (mini_sequence
+                element: (mini_step))))))))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (ERROR
+            (number)))))))
+
+==================
+invalid Unicode identifier starts
+==================
+const ́a = 1; const ‌b = 2; const 🎵 = 3;
+
+---
+
+(source_file
+  (ERROR
+    (UNEXPECTED 769))
+  (expression_statement
+    (number))
+  (ERROR
+    (UNEXPECTED 8204))
+  (expression_statement
+    (number))
+  (ERROR
+    (UNEXPECTED 127925))
+  (expression_statement
+    (number)))
+
+==================
+unicode escape in identifier (out of scope)
+==================
+const e\u0301 = 1;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)))
+  (ERROR
+    (UNEXPECTED '\'))
+  (expression_statement
+    (number))
+  (ERROR)
+  (expression_statement
+    (number)))

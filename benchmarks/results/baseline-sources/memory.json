@@ -1,14 +1,14 @@
 {
   "mode": "memory",
-  "generatedAt": "2026-12-02T10:45:35.111Z",
+  "generatedAt": "2026-12-28T14:22:05.952Z",
   "environment": {
-    "node": "v26.14.0",
+    "node": "v26.15.1",
     "treeSitterRuntime": "0.25.1",
     "platform": "linux",
     "arch": "x64",
     "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
     "cpuCount": 24,
-    "totalMemoryBytes": 33437945856,
+    "totalMemoryBytes": 33443434496,
     "gcAvailable": true,
     "nodeFlags": [
       "--expose-gc"
@@ -23,8 +23,8 @@
     "fixtureFilter": null,
     "sequenceFilter": null,
     "categoryFilter": null,
-    "fixtureCount": 12,
-    "sequenceCount": 29
+    "fixtureCount": 13,
+    "sequenceCount": 34
   },
   "fresh": [
     {
@@ -43,13 +43,13 @@
         "heapTotalBytes": 0,
         "externalBytes": 40,
         "arrayBuffersBytes": 0,
-        "rssBytes": 2162688,
+        "rssBytes": 1769472,
         "heapUsedBytesPerTree": 856,
-        "rssBytesPerTree": 144179.2
+        "rssBytesPerTree": 117964.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 43160,
-        "rssDeltaBytes": 2162688
+        "heapDeltaBytes": 43144,
+        "rssDeltaBytes": 1769472
       }
     },
     {
@@ -73,7 +73,7 @@
         "rssBytesPerTree": 0
       },
       "sampledPeak": {
-        "heapDeltaBytes": 340504,
+        "heapDeltaBytes": 218328,
         "rssDeltaBytes": 0
       }
     },
@@ -93,13 +93,38 @@
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 68616192,
+        "rssBytes": 68812800,
         "heapUsedBytesPerTree": 198.4,
-        "rssBytesPerTree": 4574412.8
+        "rssBytesPerTree": 4587520
       },
       "sampledPeak": {
-        "heapDeltaBytes": 24840,
+        "heapDeltaBytes": 24856,
         "rssDeltaBytes": 68616192
+      }
+    },
+    {
+      "mode": "fresh",
+      "id": "representative-host-operators",
+      "kind": "representative",
+      "role": "representative-composition",
+      "path": "test/fixtures/host_expression_operators.strdl",
+      "bytes": 302,
+      "expectedClean": true,
+      "iterations": 15,
+      "rootChildChecksum": 15,
+      "retainedTrees": 15,
+      "retained": {
+        "heapUsedBytes": 2840,
+        "heapTotalBytes": 0,
+        "externalBytes": 0,
+        "arrayBuffersBytes": 0,
+        "rssBytes": 196608,
+        "heapUsedBytesPerTree": 189.333333,
+        "rssBytesPerTree": 13107.2
+      },
+      "sampledPeak": {
+        "heapDeltaBytes": 22904,
+        "rssDeltaBytes": 196608
       }
     },
     {
@@ -114,17 +139,17 @@
       "rootChildChecksum": 60,
       "retainedTrees": 15,
       "retained": {
-        "heapUsedBytes": 2840,
+        "heapUsedBytes": 2752,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 2752512,
-        "heapUsedBytesPerTree": 189.333333,
+        "heapUsedBytesPerTree": 183.466667,
         "rssBytesPerTree": 183500.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 22888,
-        "rssDeltaBytes": 2555904
+        "heapDeltaBytes": 22816,
+        "rssDeltaBytes": 2752512
       }
     },
     {
@@ -143,13 +168,13 @@
         "heapTotalBytes": 2359296,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 12468224,
+        "rssBytes": 12316672,
         "heapUsedBytesPerTree": 183.466667,
-        "rssBytesPerTree": 831214.933333
+        "rssBytesPerTree": 821111.466667
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1867176,
-        "rssDeltaBytes": 12468224
+        "heapDeltaBytes": 1867192,
+        "rssDeltaBytes": 12316672
       }
     },
     {
@@ -173,7 +198,7 @@
         "rssBytesPerTree": 0
       },
       "sampledPeak": {
-        "heapDeltaBytes": 22800,
+        "heapDeltaBytes": 22816,
         "rssDeltaBytes": 0
       }
     },
@@ -198,7 +223,7 @@
         "rssBytesPerTree": 0
       },
       "sampledPeak": {
-        "heapDeltaBytes": 22800,
+        "heapDeltaBytes": 22816,
         "rssDeltaBytes": 0
       }
     },
@@ -223,8 +248,8 @@
         "rssBytesPerTree": 91750.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 22800,
-        "rssDeltaBytes": 1179648
+        "heapDeltaBytes": 22816,
+        "rssDeltaBytes": 1376256
       }
     },
     {
@@ -243,12 +268,12 @@
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 1376256,
+        "rssBytes": 1179648,
         "heapUsedBytesPerTree": 183.466667,
-        "rssBytesPerTree": 91750.4
+        "rssBytesPerTree": 78643.2
       },
       "sampledPeak": {
-        "heapDeltaBytes": 22800,
+        "heapDeltaBytes": 22816,
         "rssDeltaBytes": 1179648
       }
     },
@@ -273,7 +298,7 @@
         "rssBytesPerTree": 26214.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 22800,
+        "heapDeltaBytes": 22816,
         "rssDeltaBytes": 393216
       }
     },
@@ -298,7 +323,7 @@
         "rssBytesPerTree": 327680
       },
       "sampledPeak": {
-        "heapDeltaBytes": 719688,
+        "heapDeltaBytes": 718624,
         "rssDeltaBytes": 4915200
       }
     },
@@ -323,7 +348,7 @@
         "rssBytesPerTree": 720896
       },
       "sampledPeak": {
-        "heapDeltaBytes": 23880,
+        "heapDeltaBytes": 22816,
         "rssDeltaBytes": 10813440
       }
     }
@@ -348,17 +373,17 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 64720,
+        "heapUsedBytes": 62112,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 4718592,
-        "heapUsedBytesPerTree": 2157.333333,
+        "heapUsedBytesPerTree": 2070.4,
         "rssBytesPerTree": 157286.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1096888,
-        "rssDeltaBytes": 4521984
+        "heapDeltaBytes": 1093200,
+        "rssDeltaBytes": 4718592
       }
     },
     {
@@ -384,12 +409,12 @@
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 7077888,
+        "rssBytes": 7274496,
         "heapUsedBytesPerTree": 2173.155556,
-        "rssBytesPerTree": 157286.4
+        "rssBytesPerTree": 161655.466667
       },
       "sampledPeak": {
-        "heapDeltaBytes": 2097456,
+        "heapDeltaBytes": 2096296,
         "rssDeltaBytes": 7077888
       }
     },
@@ -412,16 +437,16 @@
       "rootChildChecksum": 465,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49408,
+        "heapUsedBytes": 48720,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 4521984,
-        "heapUsedBytesPerTree": 1646.933333,
+        "heapUsedBytesPerTree": 1624,
         "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1110112,
+        "heapDeltaBytes": 1108416,
         "rssDeltaBytes": 4521984
       }
     },
@@ -444,17 +469,17 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 96592,
+        "heapUsedBytes": 94392,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 6684672,
-        "heapUsedBytesPerTree": 2146.488889,
-        "rssBytesPerTree": 148548.266667
+        "rssBytes": 6881280,
+        "heapUsedBytesPerTree": 2097.6,
+        "rssBytesPerTree": 152917.333333
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1971896,
-        "rssDeltaBytes": 6684672
+        "heapDeltaBytes": 1968856,
+        "rssDeltaBytes": 6881280
       }
     },
     {
@@ -477,16 +502,16 @@
       "rootChildChecksum": 705,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 101296,
-        "heapTotalBytes": 0,
+        "heapUsedBytes": 99848,
+        "heapTotalBytes": 262144,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 6881280,
-        "heapUsedBytesPerTree": 2251.022222,
+        "heapUsedBytesPerTree": 2218.844444,
         "rssBytesPerTree": 152917.333333
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1971752,
+        "heapDeltaBytes": 1969248,
         "rssDeltaBytes": 6881280
       }
     },
@@ -518,7 +543,7 @@
         "rssBytesPerTree": 157286.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1111400,
+        "heapDeltaBytes": 1110544,
         "rssDeltaBytes": 4718592
       }
     },
@@ -541,16 +566,16 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 96968,
+        "heapUsedBytes": 96496,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 6881280,
-        "heapUsedBytesPerTree": 2154.844444,
+        "heapUsedBytesPerTree": 2144.355556,
         "rssBytesPerTree": 152917.333333
       },
       "sampledPeak": {
-        "heapDeltaBytes": 2002848,
+        "heapDeltaBytes": 2001624,
         "rssDeltaBytes": 6881280
       }
     },
@@ -582,8 +607,8 @@
         "rssBytesPerTree": 157286.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1080792,
-        "rssDeltaBytes": 4521984
+        "heapDeltaBytes": 1079520,
+        "rssDeltaBytes": 4718592
       }
     },
     {
@@ -605,16 +630,16 @@
       "rootChildChecksum": 495,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49424,
+        "heapUsedBytes": 49632,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 4718592,
-        "heapUsedBytesPerTree": 1647.466667,
+        "heapUsedBytesPerTree": 1654.4,
         "rssBytesPerTree": 157286.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1154976,
+        "heapDeltaBytes": 1153880,
         "rssDeltaBytes": 4521984
       }
     },
@@ -637,17 +662,17 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49184,
+        "heapUsedBytes": 49392,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 4521984,
-        "heapUsedBytesPerTree": 1639.466667,
-        "rssBytesPerTree": 150732.8
+        "rssBytes": 4718592,
+        "heapUsedBytesPerTree": 1646.4,
+        "rssBytesPerTree": 157286.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1110392,
-        "rssDeltaBytes": 4521984
+        "heapDeltaBytes": 1109328,
+        "rssDeltaBytes": 4718592
       }
     },
     {
@@ -669,16 +694,16 @@
       "rootChildChecksum": 150,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 9072,
+        "heapUsedBytes": 9760,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 196608,
-        "heapUsedBytesPerTree": 302.4,
-        "rssBytesPerTree": 6553.6
+        "rssBytes": 393216,
+        "heapUsedBytesPerTree": 325.333333,
+        "rssBytesPerTree": 13107.2
       },
       "sampledPeak": {
-        "heapDeltaBytes": 114192,
+        "heapDeltaBytes": 113336,
         "rssDeltaBytes": 196608
       }
     },
@@ -701,16 +726,16 @@
       "rootChildChecksum": 135,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 9160,
+        "heapUsedBytes": 8472,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 196608,
-        "heapUsedBytesPerTree": 305.333333,
+        "heapUsedBytesPerTree": 282.4,
         "rssBytesPerTree": 6553.6
       },
       "sampledPeak": {
-        "heapDeltaBytes": 104080,
+        "heapDeltaBytes": 101848,
         "rssDeltaBytes": 196608
       }
     },
@@ -734,17 +759,17 @@
       "rootChildChecksum": 225,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 17976,
+        "heapUsedBytes": 18056,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 393216,
-        "heapUsedBytesPerTree": 399.466667,
-        "rssBytesPerTree": 8738.133333
+        "rssBytes": 589824,
+        "heapUsedBytesPerTree": 401.244444,
+        "rssBytesPerTree": 13107.2
       },
       "sampledPeak": {
-        "heapDeltaBytes": 220400,
-        "rssDeltaBytes": 196608
+        "heapDeltaBytes": 218520,
+        "rssDeltaBytes": 589824
       }
     },
     {
@@ -767,16 +792,16 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49184,
+        "heapUsedBytes": 49392,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 4521984,
-        "heapUsedBytesPerTree": 1639.466667,
+        "heapUsedBytesPerTree": 1646.4,
         "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1050176,
+        "heapDeltaBytes": 1046128,
         "rssDeltaBytes": 4521984
       }
     },
@@ -800,16 +825,16 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49320,
+        "heapUsedBytes": 49272,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 4718592,
-        "heapUsedBytesPerTree": 1644,
+        "heapUsedBytesPerTree": 1642.4,
         "rssBytesPerTree": 157286.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1080664,
+        "heapDeltaBytes": 1079600,
         "rssDeltaBytes": 4521984
       }
     },
@@ -833,16 +858,16 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49184,
+        "heapUsedBytes": 49392,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 4521984,
-        "heapUsedBytesPerTree": 1639.466667,
+        "heapUsedBytesPerTree": 1646.4,
         "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1080704,
+        "heapDeltaBytes": 1079640,
         "rssDeltaBytes": 4521984
       }
     },
@@ -866,16 +891,16 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49184,
+        "heapUsedBytes": 49392,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 4521984,
-        "heapUsedBytesPerTree": 1639.466667,
+        "heapUsedBytesPerTree": 1646.4,
         "rssBytesPerTree": 150732.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1110392,
+        "heapDeltaBytes": 1109328,
         "rssDeltaBytes": 4521984
       }
     },
@@ -898,16 +923,16 @@
       "rootChildChecksum": 480,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 49464,
+        "heapUsedBytes": 54584,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 4718592,
-        "heapUsedBytesPerTree": 1648.8,
+        "heapUsedBytesPerTree": 1819.466667,
         "rssBytesPerTree": 157286.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1080704,
+        "heapDeltaBytes": 1084008,
         "rssDeltaBytes": 4718592
       }
     },
@@ -931,16 +956,16 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 99640,
+        "heapUsedBytes": 94464,
         "heapTotalBytes": 262144,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 7274496,
-        "heapUsedBytesPerTree": 2214.222222,
+        "heapUsedBytesPerTree": 2099.2,
         "rssBytesPerTree": 161655.466667
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1973352,
+        "heapDeltaBytes": 1967728,
         "rssDeltaBytes": 7274496
       }
     },
@@ -965,17 +990,17 @@
       "rootChildChecksum": 225,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 14488,
+        "heapUsedBytes": 14784,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 589824,
-        "heapUsedBytesPerTree": 321.955556,
+        "heapUsedBytesPerTree": 328.533333,
         "rssBytesPerTree": 13107.2
       },
       "sampledPeak": {
-        "heapDeltaBytes": 216952,
-        "rssDeltaBytes": 393216
+        "heapDeltaBytes": 214720,
+        "rssDeltaBytes": 589824
       }
     },
     {
@@ -999,17 +1024,17 @@
       "rootChildChecksum": 720,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 94320,
+        "heapUsedBytes": 94528,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 7077888,
-        "heapUsedBytesPerTree": 2096,
-        "rssBytesPerTree": 157286.4
+        "rssBytes": 6881280,
+        "heapUsedBytesPerTree": 2100.622222,
+        "rssBytesPerTree": 152917.333333
       },
       "sampledPeak": {
-        "heapDeltaBytes": 1969144,
-        "rssDeltaBytes": 7077888
+        "heapDeltaBytes": 1967992,
+        "rssDeltaBytes": 6881280
       }
     },
     {
@@ -1031,16 +1056,16 @@
       "rootChildChecksum": 240,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 10992,
+        "heapUsedBytes": 12640,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 786432,
-        "heapUsedBytesPerTree": 366.4,
-        "rssBytesPerTree": 26214.4
+        "rssBytes": 589824,
+        "heapUsedBytesPerTree": 421.333333,
+        "rssBytesPerTree": 19660.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 163032,
+        "heapDeltaBytes": 161984,
         "rssDeltaBytes": 589824
       }
     },
@@ -1064,17 +1089,17 @@
       "rootChildChecksum": 360,
       "retainedTrees": 45,
       "retained": {
-        "heapUsedBytes": 20272,
+        "heapUsedBytes": 18624,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 983040,
-        "heapUsedBytesPerTree": 450.488889,
-        "rssBytesPerTree": 21845.333333
+        "rssBytes": 786432,
+        "heapUsedBytesPerTree": 413.866667,
+        "rssBytesPerTree": 17476.266667
       },
       "sampledPeak": {
-        "heapDeltaBytes": 311432,
-        "rssDeltaBytes": 983040
+        "heapDeltaBytes": 308608,
+        "rssDeltaBytes": 786432
       }
     },
     {
@@ -1105,7 +1130,7 @@
         "rssBytesPerTree": 19660.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 166728,
+        "heapDeltaBytes": 165184,
         "rssDeltaBytes": 589824
       }
     },
@@ -1128,17 +1153,17 @@
       "rootChildChecksum": 240,
       "retainedTrees": 30,
       "retained": {
-        "heapUsedBytes": 10992,
+        "heapUsedBytes": 12768,
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
         "rssBytes": 786432,
-        "heapUsedBytesPerTree": 366.4,
+        "heapUsedBytesPerTree": 425.6,
         "rssBytesPerTree": 26214.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 164928,
-        "rssDeltaBytes": 786432
+        "heapDeltaBytes": 165216,
+        "rssDeltaBytes": 589824
       }
     },
     {
@@ -1169,7 +1194,7 @@
         "rssBytesPerTree": 19660.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 161688,
+        "heapDeltaBytes": 160144,
         "rssDeltaBytes": 589824
       }
     },
@@ -1202,7 +1227,7 @@
         "rssBytesPerTree": 26214.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 313656,
+        "heapDeltaBytes": 312464,
         "rssDeltaBytes": 1179648
       }
     },
@@ -1229,13 +1254,13 @@
         "heapTotalBytes": 0,
         "externalBytes": 0,
         "arrayBuffersBytes": 0,
-        "rssBytes": 589824,
+        "rssBytes": 786432,
         "heapUsedBytesPerTree": 366.4,
-        "rssBytesPerTree": 19660.8
+        "rssBytesPerTree": 26214.4
       },
       "sampledPeak": {
-        "heapDeltaBytes": 168528,
-        "rssDeltaBytes": 393216
+        "heapDeltaBytes": 166984,
+        "rssDeltaBytes": 589824
       }
     },
     {
@@ -1267,7 +1292,170 @@
         "rssBytesPerTree": 19660.8
       },
       "sampledPeak": {
-        "heapDeltaBytes": 170328,
+        "heapDeltaBytes": 168784,
+        "rssDeltaBytes": 589824
+      }
+    },
+    {
+      "mode": "incremental",
+      "id": "host-operator-buildup",
+      "description": null,
+      "fixture": "representative-host-operators",
+      "fixturePath": "test/fixtures/host_expression_operators.strdl",
+      "initialBytes": 302,
+      "finalBytes": 318,
+      "categories": [
+        "insertion",
+        "operators"
+      ],
+      "editCount": 4,
+      "treesPerReplay": 5,
+      "iterations": 15,
+      "freshComparisons": 60,
+      "rootChildChecksum": 75,
+      "retainedTrees": 75,
+      "retained": {
+        "heapUsedBytes": 57192,
+        "heapTotalBytes": 0,
+        "externalBytes": 0,
+        "arrayBuffersBytes": 0,
+        "rssBytes": 1179648,
+        "heapUsedBytesPerTree": 762.56,
+        "rssBytesPerTree": 15728.64
+      },
+      "sampledPeak": {
+        "heapDeltaBytes": 549312,
+        "rssDeltaBytes": 1179648
+      }
+    },
+    {
+      "mode": "incremental",
+      "id": "compound-assignment-repair",
+      "description": null,
+      "fixture": "representative-host-operators",
+      "fixturePath": "test/fixtures/host_expression_operators.strdl",
+      "initialBytes": 302,
+      "finalBytes": 303,
+      "categories": [
+        "replacement",
+        "malformed-intermediate",
+        "assignment"
+      ],
+      "editCount": 2,
+      "treesPerReplay": 3,
+      "iterations": 15,
+      "freshComparisons": 30,
+      "rootChildChecksum": 45,
+      "retainedTrees": 45,
+      "retained": {
+        "heapUsedBytes": 28344,
+        "heapTotalBytes": 0,
+        "externalBytes": 0,
+        "arrayBuffersBytes": 0,
+        "rssBytes": 589824,
+        "heapUsedBytesPerTree": 629.866667,
+        "rssBytesPerTree": 13107.2
+      },
+      "sampledPeak": {
+        "heapDeltaBytes": 295792,
+        "rssDeltaBytes": 589824
+      }
+    },
+    {
+      "mode": "incremental",
+      "id": "optional-call-chain-repair",
+      "description": null,
+      "fixture": "representative-host-operators",
+      "fixturePath": "test/fixtures/host_expression_operators.strdl",
+      "initialBytes": 302,
+      "finalBytes": 302,
+      "categories": [
+        "deletion",
+        "repair",
+        "optional-chain"
+      ],
+      "editCount": 2,
+      "treesPerReplay": 3,
+      "iterations": 15,
+      "freshComparisons": 30,
+      "rootChildChecksum": 45,
+      "retainedTrees": 45,
+      "retained": {
+        "heapUsedBytes": 28104,
+        "heapTotalBytes": 0,
+        "externalBytes": 0,
+        "arrayBuffersBytes": 0,
+        "rssBytes": 786432,
+        "heapUsedBytesPerTree": 624.533333,
+        "rssBytesPerTree": 17476.266667
+      },
+      "sampledPeak": {
+        "heapDeltaBytes": 312152,
+        "rssDeltaBytes": 589824
+      }
+    },
+    {
+      "mode": "incremental",
+      "id": "unicode-identifier-edits",
+      "description": null,
+      "fixture": "representative-host-operators",
+      "fixturePath": "test/fixtures/host_expression_operators.strdl",
+      "initialBytes": 302,
+      "finalBytes": 309,
+      "categories": [
+        "replacement",
+        "unicode"
+      ],
+      "editCount": 3,
+      "treesPerReplay": 4,
+      "iterations": 15,
+      "freshComparisons": 45,
+      "rootChildChecksum": 60,
+      "retainedTrees": 60,
+      "retained": {
+        "heapUsedBytes": 40584,
+        "heapTotalBytes": 0,
+        "externalBytes": 0,
+        "arrayBuffersBytes": 0,
+        "rssBytes": 983040,
+        "heapUsedBytesPerTree": 676.4,
+        "rssBytesPerTree": 16384
+      },
+      "sampledPeak": {
+        "heapDeltaBytes": 398464,
+        "rssDeltaBytes": 983040
+      }
+    },
+    {
+      "mode": "incremental",
+      "id": "template-new-operator-edit",
+      "description": null,
+      "fixture": "representative-host-operators",
+      "fixturePath": "test/fixtures/host_expression_operators.strdl",
+      "initialBytes": 302,
+      "finalBytes": 302,
+      "categories": [
+        "replacement",
+        "substitution",
+        "operators"
+      ],
+      "editCount": 2,
+      "treesPerReplay": 3,
+      "iterations": 15,
+      "freshComparisons": 30,
+      "rootChildChecksum": 45,
+      "retainedTrees": 45,
+      "retained": {
+        "heapUsedBytes": 28104,
+        "heapTotalBytes": 0,
+        "externalBytes": 0,
+        "arrayBuffersBytes": 0,
+        "rssBytes": 786432,
+        "heapUsedBytesPerTree": 624.533333,
+        "rssBytesPerTree": 17476.266667
+      },
+      "sampledPeak": {
+        "heapDeltaBytes": 315256,
         "rssDeltaBytes": 589824
       }
     }

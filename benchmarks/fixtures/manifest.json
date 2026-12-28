@@ -36,6 +36,16 @@
       "sha256": "66eba064a6a307a76b0a5288672e18e358330c3f08469b63b8fe300dcdadffcc"
     },
     {
+      "id": "representative-host-operators",
+      "kind": "representative",
+      "role": "representative-composition",
+      "description": "Committed host-expression operator, optional-call, and Unicode-identifier fixture used by query, incremental, and benchmark harnesses.",
+      "path": "test/fixtures/host_expression_operators.strdl",
+      "expected_clean": true,
+      "bytes": 302,
+      "sha256": "2b5b5e6345add4593f2d299d2e01bd215f2b62c66abcecd4fd08aa1ac156f6bf"
+    },
+    {
       "id": "deeply-nested",
       "kind": "deeply-nested",
       "role": "deeply-nested-expression",

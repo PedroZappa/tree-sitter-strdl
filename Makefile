@@ -54,7 +54,7 @@ PARSER := $(SRC_DIR)/parser.c
 EXTRAS := $(filter-out $(PARSER),$(wildcard $(SRC_DIR)/*.c))
 OBJS := $(patsubst %.c,%.o,$(PARSER) $(EXTRAS))
 QUERIES := $(wildcard $(QUERY_DIR)/*.scm)
-FIXTURES := test/fixtures/test.strdl test/fixtures/test-local.strdl test/fixtures/comments.strdl test/fixtures/comment.strdl test/fixtures/mini-notation.strdl
+FIXTURES := test/fixtures/test.strdl test/fixtures/test-local.strdl test/fixtures/comments.strdl test/fixtures/comment.strdl test/fixtures/mini-notation.strdl test/fixtures/host_expression_operators.strdl
 QUERY_DETERMINISM_FIXTURES := test/query/determinism.strdl
 QUERY_EXECUTION_FIXTURES := $(FIXTURES) $(QUERY_DETERMINISM_FIXTURES)
 REGRESSION_INVENTORY := test/fixtures/regression_inventory.json
@@ -227,6 +227,7 @@ test-query-execution: lib$(LANGUAGE_NAME).$(SOEXT)	## Assert query captures on r
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/punctuation_delimiters.scm punctuation.delimiter "punctuation delimiters" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/punctuation_brackets.scm punctuation.bracket "punctuation brackets" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/operators.scm operator "operators" $(QUERY_EXECUTION_FIXTURES)
+	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/operator_fields.scm operator "operator field tokens" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/comments.scm comment "comments" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/function_declaration_names.scm function.declaration "function declaration names" $(QUERY_EXECUTION_FIXTURES)
 	@$(PYTHON) scripts/check_query_captures.py $(TS) $(QUERY_DIR)/highlights.scm test/query/member_properties.scm property "member properties" $(QUERY_EXECUTION_FIXTURES)

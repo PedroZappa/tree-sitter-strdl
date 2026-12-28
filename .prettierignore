@@ -2,6 +2,7 @@ node_modules/
 .venv/
 AGENTS.md
 build/
+.build/
 src/
 bindings/c/tree_sitter/
 bindings/python/tree_sitter_strudel/binding.c

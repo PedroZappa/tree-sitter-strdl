@@ -1,28 +1,28 @@
 {
   "version": 1,
   "kind": "budgets",
-  "generatedAt": "2026-12-02T10:46:00.859Z",
+  "generatedAt": "2026-12-28T14:22:13.155Z",
   "baseline": {
-    "generatedAt": "2026-12-02T10:45:41.234Z",
-    "repositoryCommit": "4d3a3af",
+    "generatedAt": "2026-12-28T14:22:13.087Z",
+    "repositoryCommit": "e335d03",
     "config": {
       "manifest": "benchmarks/fixtures/manifest.json",
       "catalog": "test/fixtures/incremental_sequences.json",
       "iterations": 15,
       "warmup": 2,
-      "fixtureCount": 12,
-      "sequenceCount": 29,
+      "fixtureCount": 13,
+      "sequenceCount": 34,
       "resultsPath": "benchmarks/results/baseline.json"
     }
   },
   "environment": {
-    "node": "v26.14.0",
+    "node": "v26.15.1",
     "treeSitterRuntime": "0.25.1",
     "platform": "linux",
     "arch": "x64",
     "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
     "cpuCount": 24,
-    "totalMemoryBytes": 33437945856,
+    "totalMemoryBytes": 33443434496,
     "gcAvailable": true,
     "nodeFlags": [
       "--expose-gc"
@@ -31,26 +31,26 @@
   "methodology": {
     "rule": "observed-envelope",
     "minimumSessions": 3,
-    "sessionCount": 3,
+    "sessionCount": 4,
     "percentileRule": "P50 and P95 use the highest session percentile; P99 uses the highest single observed sample.",
     "normalization": "No hardware normalization, safety factor, or arbitrary multiplier is applied."
   },
   "sessions": [
     {
-      "generatedAt": "2026-12-02T10:45:49.175Z",
+      "generatedAt": "2026-12-28T14:22:03.532Z",
       "reports": {
         "fresh": "fresh.json",
         "incremental": "incremental.json",
         "memory": "memory.json"
       },
       "environment": {
-        "node": "v26.14.0",
+        "node": "v26.15.1",
         "treeSitterRuntime": "0.25.1",
         "platform": "linux",
         "arch": "x64",
         "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
         "cpuCount": 24,
-        "totalMemoryBytes": 33437945856,
+        "totalMemoryBytes": 33443434496,
         "gcAvailable": true,
         "nodeFlags": [
           "--expose-gc"
@@ -61,25 +61,25 @@
         "catalog": "test/fixtures/incremental_sequences.json",
         "iterations": 15,
         "warmup": 2,
-        "fixtureCount": 12,
-        "sequenceCount": 29
+        "fixtureCount": 13,
+        "sequenceCount": 34
       }
     },
     {
-      "generatedAt": "2026-12-02T10:45:52.171Z",
+      "generatedAt": "2026-12-28T14:22:07.025Z",
       "reports": {
         "fresh": "fresh.json",
         "incremental": "incremental.json",
         "memory": "memory.json"
       },
       "environment": {
-        "node": "v26.14.0",
+        "node": "v26.15.1",
         "treeSitterRuntime": "0.25.1",
         "platform": "linux",
         "arch": "x64",
         "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
         "cpuCount": 24,
-        "totalMemoryBytes": 33437945856,
+        "totalMemoryBytes": 33443434496,
         "gcAvailable": true,
         "nodeFlags": [
           "--expose-gc"
@@ -90,8 +90,37 @@
         "catalog": "test/fixtures/incremental_sequences.json",
         "iterations": 15,
         "warmup": 2,
-        "fixtureCount": 12,
-        "sequenceCount": 29
+        "fixtureCount": 13,
+        "sequenceCount": 34
+      }
+    },
+    {
+      "generatedAt": "2026-12-28T14:22:10.532Z",
+      "reports": {
+        "fresh": "fresh.json",
+        "incremental": "incremental.json",
+        "memory": "memory.json"
+      },
+      "environment": {
+        "node": "v26.15.1",
+        "treeSitterRuntime": "0.25.1",
+        "platform": "linux",
+        "arch": "x64",
+        "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900KF",
+        "cpuCount": 24,
+        "totalMemoryBytes": 33443434496,
+        "gcAvailable": true,
+        "nodeFlags": [
+          "--expose-gc"
+        ]
+      },
+      "config": {
+        "manifest": "benchmarks/fixtures/manifest.json",
+        "catalog": "test/fixtures/incremental_sequences.json",
+        "iterations": 15,
+        "warmup": 2,
+        "fixtureCount": 13,
+        "sequenceCount": 34
       }
     }
   ],
@@ -103,30 +132,33 @@
         "id": "representative-main",
         "metrics": {
           "p50Ms": {
-            "budget": 0.358807,
-            "source": "session-1",
+            "budget": 0.406269,
+            "source": "baseline",
             "observations": [
-              0.342369,
-              0.358807,
-              0.348514
+              0.406269,
+              0.406269,
+              0.404205,
+              0.403097
             ]
           },
           "p95Ms": {
-            "budget": 0.387175,
-            "source": "session-1",
+            "budget": 0.426832,
+            "source": "session-2",
             "observations": [
-              0.376828,
-              0.387175,
-              0.381656
+              0.422132,
+              0.422132,
+              0.426832,
+              0.42133
             ]
           },
           "p99Ms": {
-            "budget": 0.397994,
-            "source": "session-1",
+            "budget": 0.439473,
+            "source": "session-2",
             "observations": [
-              0.383038,
-              0.397994,
-              0.394084
+              0.428227,
+              0.428227,
+              0.439473,
+              0.422995
             ]
           }
         }
@@ -137,30 +169,33 @@
         "id": "representative-local",
         "metrics": {
           "p50Ms": {
-            "budget": 0.018279,
-            "source": "baseline",
+            "budget": 0.020953,
+            "source": "session-2",
             "observations": [
-              0.018279,
-              0.018232,
-              0.017862
+              0.020203,
+              0.020203,
+              0.020953,
+              0.020177
             ]
           },
           "p95Ms": {
-            "budget": 0.036703,
-            "source": "baseline",
+            "budget": 0.028875,
+            "source": "session-2",
             "observations": [
-              0.036703,
-              0.027133,
-              0.025677
+              0.027505,
+              0.027505,
+              0.028875,
+              0.026822
             ]
           },
           "p99Ms": {
-            "budget": 0.044001,
-            "source": "baseline",
+            "budget": 0.036618,
+            "source": "session-3",
             "observations": [
-              0.044001,
-              0.034725,
-              0.032195
+              0.036034,
+              0.036034,
+              0.036612,
+              0.036618
             ]
           }
         }
@@ -171,30 +206,70 @@
         "id": "synthetic-large",
         "metrics": {
           "p50Ms": {
-            "budget": 11.182636,
-            "source": "session-2",
+            "budget": 13.11185,
+            "source": "baseline",
             "observations": [
-              11.149213,
-              10.98738,
-              11.182636
+              13.11185,
+              13.11185,
+              12.951186,
+              13.07527
             ]
           },
           "p95Ms": {
-            "budget": 11.420808,
-            "source": "baseline",
+            "budget": 13.954061,
+            "source": "session-3",
             "observations": [
-              11.420808,
-              11.253494,
-              11.344903
+              13.189207,
+              13.189207,
+              13.2408,
+              13.954061
             ]
           },
           "p99Ms": {
-            "budget": 11.443417,
+            "budget": 14.35976,
+            "source": "session-3",
+            "observations": [
+              13.255955,
+              13.255955,
+              13.356872,
+              14.35976
+            ]
+          }
+        }
+      },
+      {
+        "kind": "representative",
+        "role": "representative-composition",
+        "id": "representative-host-operators",
+        "metrics": {
+          "p50Ms": {
+            "budget": 0.041232,
             "source": "baseline",
             "observations": [
-              11.443417,
-              11.308476,
-              11.373861
+              0.041232,
+              0.041232,
+              0.040744,
+              0.041097
+            ]
+          },
+          "p95Ms": {
+            "budget": 0.247949,
+            "source": "baseline",
+            "observations": [
+              0.247949,
+              0.247949,
+              0.057081,
+              0.055359
+            ]
+          },
+          "p99Ms": {
+            "budget": 0.660762,
+            "source": "baseline",
+            "observations": [
+              0.660762,
+              0.660762,
+              0.061767,
+              0.057711
             ]
           }
         }
@@ -205,30 +280,33 @@
         "id": "deeply-nested",
         "metrics": {
           "p50Ms": {
-            "budget": 0.392778,
+            "budget": 0.441344,
             "source": "baseline",
             "observations": [
-              0.392778,
-              0.38712,
-              0.392221
+              0.441344,
+              0.441344,
+              0.434071,
+              0.437346
             ]
           },
           "p95Ms": {
-            "budget": 0.417533,
-            "source": "baseline",
+            "budget": 0.604367,
+            "source": "session-3",
             "observations": [
-              0.417533,
-              0.414062,
-              0.39735
+              0.457878,
+              0.457878,
+              0.472339,
+              0.604367
             ]
           },
           "p99Ms": {
-            "budget": 0.42185,
-            "source": "baseline",
+            "budget": 0.873253,
+            "source": "session-3",
             "observations": [
-              0.42185,
-              0.418385,
-              0.400275
+              0.460796,
+              0.460796,
+              0.48623,
+              0.873253
             ]
           }
         }
@@ -239,30 +317,33 @@
         "id": "pathological",
         "metrics": {
           "p50Ms": {
-            "budget": 36.772887,
-            "source": "baseline",
+            "budget": 36.198956,
+            "source": "session-3",
             "observations": [
-              36.772887,
-              31.878776,
-              31.630496
+              35.68184,
+              35.68184,
+              35.869715,
+              36.198956
             ]
           },
           "p95Ms": {
-            "budget": 37.214461,
-            "source": "baseline",
+            "budget": 37.319198,
+            "source": "session-3",
             "observations": [
-              37.214461,
-              32.124262,
-              32.233986
+              35.996953,
+              35.996953,
+              36.308468,
+              37.319198
             ]
           },
           "p99Ms": {
-            "budget": 37.593987,
-            "source": "baseline",
+            "budget": 38.188973,
+            "source": "session-3",
             "observations": [
-              37.593987,
-              32.16025,
-              32.244453
+              36.057204,
+              36.057204,
+              36.311566,
+              38.188973
             ]
           }
         }
@@ -273,30 +354,33 @@
         "id": "representative-mini",
         "metrics": {
           "p50Ms": {
-            "budget": 0.039387,
-            "source": "session-2",
+            "budget": 0.046474,
+            "source": "session-3",
             "observations": [
-              0.038401,
-              0.038469,
-              0.039387
+              0.044504,
+              0.044504,
+              0.046347,
+              0.046474
             ]
           },
           "p95Ms": {
-            "budget": 0.058949,
+            "budget": 0.062566,
             "source": "session-2",
             "observations": [
-              0.047917,
-              0.045216,
-              0.058949
+              0.052909,
+              0.052909,
+              0.062566,
+              0.055395
             ]
           },
           "p99Ms": {
-            "budget": 0.061638,
-            "source": "baseline",
+            "budget": 0.066992,
+            "source": "session-2",
             "observations": [
-              0.061638,
-              0.053722,
-              0.061383
+              0.057889,
+              0.057889,
+              0.066992,
+              0.061783
             ]
           }
         }
@@ -307,30 +391,33 @@
         "id": "mini-short",
         "metrics": {
           "p50Ms": {
-            "budget": 0.006096,
-            "source": "baseline",
+            "budget": 0.007798,
+            "source": "session-2",
             "observations": [
-              0.006096,
-              0.005749,
-              0.005913
+              0.00637,
+              0.00637,
+              0.007798,
+              0.006303
             ]
           },
           "p95Ms": {
-            "budget": 0.012836,
-            "source": "baseline",
+            "budget": 0.016226,
+            "source": "session-3",
             "observations": [
-              0.012836,
-              0.012741,
-              0.011842
+              0.013284,
+              0.013284,
+              0.013667,
+              0.016226
             ]
           },
           "p99Ms": {
-            "budget": 0.02455,
-            "source": "baseline",
+            "budget": 0.028382,
+            "source": "session-3",
             "observations": [
-              0.02455,
-              0.021258,
-              0.021913
+              0.025355,
+              0.025355,
+              0.02404,
+              0.028382
             ]
           }
         }
@@ -341,30 +428,33 @@
         "id": "mini-long",
         "metrics": {
           "p50Ms": {
-            "budget": 0.176775,
-            "source": "session-1",
+            "budget": 0.185957,
+            "source": "session-3",
             "observations": [
-              0.176016,
-              0.176775,
-              0.175923
+              0.176331,
+              0.176331,
+              0.176206,
+              0.185957
             ]
           },
           "p95Ms": {
-            "budget": 0.236539,
-            "source": "session-1",
+            "budget": 0.200226,
+            "source": "session-3",
             "observations": [
-              0.188774,
-              0.236539,
-              0.185841
+              0.180491,
+              0.180491,
+              0.186836,
+              0.200226
             ]
           },
           "p99Ms": {
-            "budget": 0.367504,
-            "source": "session-1",
+            "budget": 0.212817,
+            "source": "session-3",
             "observations": [
-              0.202736,
-              0.367504,
-              0.196104
+              0.181146,
+              0.181146,
+              0.191487,
+              0.212817
             ]
           }
         }
@@ -375,30 +465,33 @@
         "id": "mini-operator-dense",
         "metrics": {
           "p50Ms": {
-            "budget": 0.209751,
-            "source": "baseline",
+            "budget": 0.231578,
+            "source": "session-2",
             "observations": [
-              0.209751,
-              0.200505,
-              0.202465
+              0.223564,
+              0.223564,
+              0.231578,
+              0.22832
             ]
           },
           "p95Ms": {
-            "budget": 0.23679,
-            "source": "baseline",
+            "budget": 0.240393,
+            "source": "session-2",
             "observations": [
-              0.23679,
-              0.210391,
-              0.214212
+              0.229033,
+              0.229033,
+              0.240393,
+              0.234953
             ]
           },
           "p99Ms": {
-            "budget": 0.243998,
-            "source": "baseline",
+            "budget": 0.252094,
+            "source": "session-2",
             "observations": [
-              0.243998,
-              0.223657,
-              0.226362
+              0.229295,
+              0.229295,
+              0.252094,
+              0.235899
             ]
           }
         }
@@ -409,30 +502,33 @@
         "id": "mini-deeply-nested",
         "metrics": {
           "p50Ms": {
-            "budget": 0.050035,
+            "budget": 0.054368,
             "source": "session-2",
             "observations": [
-              0.048943,
-              0.049661,
-              0.050035
+              0.053171,
+              0.053171,
+              0.054368,
+              0.053677
             ]
           },
           "p95Ms": {
-            "budget": 0.058714,
+            "budget": 0.064285,
             "source": "session-2",
             "observations": [
-              0.052288,
-              0.058626,
-              0.058714
+              0.059153,
+              0.059153,
+              0.064285,
+              0.05953
             ]
           },
           "p99Ms": {
-            "budget": 0.073575,
-            "source": "session-1",
+            "budget": 0.073904,
+            "source": "session-2",
             "observations": [
-              0.052338,
-              0.073575,
-              0.071473
+              0.064454,
+              0.064454,
+              0.073904,
+              0.068025
             ]
           }
         }
@@ -443,30 +539,33 @@
         "id": "mini-malformed",
         "metrics": {
           "p50Ms": {
-            "budget": 3.152353,
-            "source": "baseline",
+            "budget": 3.398473,
+            "source": "session-2",
             "observations": [
-              3.152353,
-              2.964681,
-              2.957611
+              3.341365,
+              3.341365,
+              3.398473,
+              3.355124
             ]
           },
           "p95Ms": {
-            "budget": 3.207321,
-            "source": "baseline",
+            "budget": 3.424965,
+            "source": "session-2",
             "observations": [
-              3.207321,
-              2.995038,
-              2.995635
+              3.372293,
+              3.372293,
+              3.424965,
+              3.421474
             ]
           },
           "p99Ms": {
-            "budget": 3.211617,
-            "source": "baseline",
+            "budget": 3.448544,
+            "source": "session-3",
             "observations": [
-              3.211617,
-              3.002088,
-              3.002023
+              3.376359,
+              3.376359,
+              3.425809,
+              3.448544
             ]
           }
         }
@@ -477,30 +576,33 @@
         "id": "mini-multi-pattern",
         "metrics": {
           "p50Ms": {
-            "budget": 1.557117,
-            "source": "session-2",
+            "budget": 1.738131,
+            "source": "session-3",
             "observations": [
-              1.523673,
-              1.540397,
-              1.557117
+              1.729791,
+              1.729791,
+              1.734572,
+              1.738131
             ]
           },
           "p95Ms": {
-            "budget": 1.613997,
-            "source": "session-1",
+            "budget": 1.945356,
+            "source": "session-3",
             "observations": [
-              1.610841,
-              1.613997,
-              1.589979
+              1.794911,
+              1.794911,
+              1.786421,
+              1.945356
             ]
           },
           "p99Ms": {
-            "budget": 1.736533,
-            "source": "session-1",
+            "budget": 1.97848,
+            "source": "session-3",
             "observations": [
-              1.640866,
-              1.736533,
-              1.595288
+              1.839095,
+              1.839095,
+              1.807714,
+              1.97848
             ]
           }
         }
@@ -512,30 +614,33 @@
         "id": "method-chain-insertion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.055577,
+            "budget": 0.057337,
             "source": "baseline",
             "observations": [
-              0.055577,
-              0.054012,
-              0.053704
+              0.057337,
+              0.057337,
+              0.055788,
+              0.057049
             ]
           },
           "p95Ms": {
-            "budget": 0.113564,
-            "source": "baseline",
+            "budget": 0.079212,
+            "source": "session-3",
             "observations": [
-              0.113564,
-              0.062263,
-              0.070273
+              0.066547,
+              0.066547,
+              0.070813,
+              0.079212
             ]
           },
           "p99Ms": {
-            "budget": 0.141246,
-            "source": "baseline",
+            "budget": 0.105907,
+            "source": "session-3",
             "observations": [
-              0.141246,
-              0.06427,
-              0.079442
+              0.075011,
+              0.075011,
+              0.082467,
+              0.105907
             ]
           }
         }
@@ -545,30 +650,33 @@
         "id": "pattern-string-replacement",
         "metrics": {
           "p50Ms": {
-            "budget": 0.111637,
-            "source": "session-1",
+            "budget": 0.120525,
+            "source": "session-3",
             "observations": [
-              0.111534,
-              0.111637,
-              0.110431
+              0.111768,
+              0.111768,
+              0.114333,
+              0.120525
             ]
           },
           "p95Ms": {
-            "budget": 0.178036,
-            "source": "session-1",
+            "budget": 0.151598,
+            "source": "baseline",
             "observations": [
-              0.145688,
-              0.178036,
-              0.129858
+              0.151598,
+              0.151598,
+              0.134461,
+              0.144772
             ]
           },
           "p99Ms": {
-            "budget": 0.310302,
-            "source": "session-1",
+            "budget": 0.15655,
+            "source": "baseline",
             "observations": [
-              0.168569,
-              0.310302,
-              0.13267
+              0.15655,
+              0.15655,
+              0.155304,
+              0.147858
             ]
           }
         }
@@ -578,30 +686,33 @@
         "id": "declaration-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.040086,
-            "source": "session-2",
+            "budget": 0.040633,
+            "source": "session-3",
             "observations": [
-              0.039645,
-              0.040024,
-              0.040086
+              0.040015,
+              0.040015,
+              0.039547,
+              0.040633
             ]
           },
           "p95Ms": {
-            "budget": 0.057345,
-            "source": "session-1",
+            "budget": 0.066939,
+            "source": "baseline",
             "observations": [
-              0.044405,
-              0.057345,
-              0.047811
+              0.066939,
+              0.066939,
+              0.045716,
+              0.052609
             ]
           },
           "p99Ms": {
-            "budget": 0.068102,
-            "source": "session-1",
+            "budget": 0.113392,
+            "source": "baseline",
             "observations": [
-              0.046623,
-              0.068102,
-              0.058739
+              0.113392,
+              0.113392,
+              0.047262,
+              0.05751
             ]
           }
         }
@@ -611,30 +722,33 @@
         "id": "nested-object-edits",
         "metrics": {
           "p50Ms": {
-            "budget": 0.078739,
-            "source": "session-2",
+            "budget": 0.079404,
+            "source": "baseline",
             "observations": [
-              0.073974,
-              0.07331,
-              0.078739
+              0.079404,
+              0.079404,
+              0.078083,
+              0.07842
             ]
           },
           "p95Ms": {
-            "budget": 0.151781,
-            "source": "baseline",
+            "budget": 0.124697,
+            "source": "session-3",
             "observations": [
-              0.151781,
-              0.085492,
-              0.103493
+              0.095313,
+              0.095313,
+              0.090521,
+              0.124697
             ]
           },
           "p99Ms": {
-            "budget": 0.259025,
-            "source": "baseline",
+            "budget": 0.173094,
+            "source": "session-3",
             "observations": [
-              0.259025,
-              0.10893,
-              0.104813
+              0.103949,
+              0.103949,
+              0.090797,
+              0.173094
             ]
           }
         }
@@ -644,30 +758,33 @@
         "id": "malformed-call-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.117177,
-            "source": "session-1",
+            "budget": 0.124237,
+            "source": "session-3",
             "observations": [
-              0.115888,
-              0.117177,
-              0.115812
+              0.123272,
+              0.123272,
+              0.123595,
+              0.124237
             ]
           },
           "p95Ms": {
-            "budget": 0.134809,
-            "source": "session-2",
+            "budget": 0.149238,
+            "source": "baseline",
             "observations": [
-              0.132579,
-              0.128395,
-              0.134809
+              0.149238,
+              0.149238,
+              0.140309,
+              0.146195
             ]
           },
           "p99Ms": {
-            "budget": 0.147254,
-            "source": "session-2",
+            "budget": 0.166719,
+            "source": "baseline",
             "observations": [
-              0.135651,
-              0.142603,
-              0.147254
+              0.166719,
+              0.166719,
+              0.14209,
+              0.164062
             ]
           }
         }
@@ -677,30 +794,33 @@
         "id": "declaration-insertion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.044036,
-            "source": "session-1",
+            "budget": 0.047846,
+            "source": "baseline",
             "observations": [
-              0.043825,
-              0.044036,
-              0.043839
+              0.047846,
+              0.047846,
+              0.046594,
+              0.046446
             ]
           },
           "p95Ms": {
-            "budget": 0.054665,
-            "source": "session-2",
+            "budget": 0.061939,
+            "source": "baseline",
             "observations": [
-              0.051476,
-              0.04699,
-              0.054665
+              0.061939,
+              0.061939,
+              0.052707,
+              0.059751
             ]
           },
           "p99Ms": {
-            "budget": 0.059678,
-            "source": "session-2",
+            "budget": 0.06779,
+            "source": "baseline",
             "observations": [
-              0.056016,
-              0.048953,
-              0.059678
+              0.06779,
+              0.06779,
+              0.05278,
+              0.067686
             ]
           }
         }
@@ -710,30 +830,33 @@
         "id": "arrow-parameter-rename",
         "metrics": {
           "p50Ms": {
-            "budget": 0.074928,
-            "source": "session-1",
+            "budget": 0.0809,
+            "source": "session-2",
             "observations": [
-              0.07456,
-              0.074928,
-              0.074024
+              0.079606,
+              0.079606,
+              0.0809,
+              0.080201
             ]
           },
           "p95Ms": {
-            "budget": 0.155515,
-            "source": "baseline",
+            "budget": 0.126391,
+            "source": "session-3",
             "observations": [
-              0.155515,
-              0.141699,
-              0.081348
+              0.091569,
+              0.091569,
+              0.099547,
+              0.126391
             ]
           },
           "p99Ms": {
-            "budget": 0.255422,
-            "source": "baseline",
+            "budget": 0.129115,
+            "source": "session-3",
             "observations": [
-              0.255422,
-              0.205694,
-              0.084373
+              0.098309,
+              0.098309,
+              0.104124,
+              0.129115
             ]
           }
         }
@@ -743,30 +866,33 @@
         "id": "method-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.048027,
-            "source": "session-1",
+            "budget": 0.0493,
+            "source": "session-3",
             "observations": [
-              0.04599,
-              0.048027,
-              0.046445
+              0.048982,
+              0.048982,
+              0.047468,
+              0.0493
             ]
           },
           "p95Ms": {
-            "budget": 0.068097,
+            "budget": 0.065174,
             "source": "baseline",
             "observations": [
-              0.068097,
-              0.063466,
-              0.051059
+              0.065174,
+              0.065174,
+              0.060775,
+              0.060052
             ]
           },
           "p99Ms": {
-            "budget": 0.075477,
-            "source": "session-1",
+            "budget": 0.080023,
+            "source": "baseline",
             "observations": [
-              0.070765,
-              0.075477,
-              0.056663
+              0.080023,
+              0.080023,
+              0.07357,
+              0.069182
             ]
           }
         }
@@ -776,30 +902,33 @@
         "id": "call-statement-insertion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.045492,
-            "source": "session-2",
+            "budget": 0.0495,
+            "source": "session-3",
             "observations": [
-              0.045008,
-              0.045222,
-              0.045492
+              0.048688,
+              0.048688,
+              0.048369,
+              0.0495
             ]
           },
           "p95Ms": {
-            "budget": 0.095265,
-            "source": "session-1",
+            "budget": 0.122061,
+            "source": "baseline",
             "observations": [
-              0.055488,
-              0.095265,
-              0.047097
+              0.122061,
+              0.122061,
+              0.053418,
+              0.057467
             ]
           },
           "p99Ms": {
-            "budget": 0.149389,
-            "source": "session-1",
+            "budget": 0.281242,
+            "source": "baseline",
             "observations": [
-              0.068682,
-              0.149389,
-              0.047969
+              0.281242,
+              0.281242,
+              0.05442,
+              0.063437
             ]
           }
         }
@@ -809,30 +938,33 @@
         "id": "template-content-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.054192,
-            "source": "session-2",
+            "budget": 0.056258,
+            "source": "session-3",
             "observations": [
-              0.052939,
-              0.053416,
-              0.054192
+              0.055102,
+              0.055102,
+              0.055312,
+              0.056258
             ]
           },
           "p95Ms": {
-            "budget": 0.109457,
+            "budget": 0.069887,
             "source": "session-2",
             "observations": [
-              0.067909,
-              0.056284,
-              0.109457
+              0.059022,
+              0.059022,
+              0.069887,
+              0.063261
             ]
           },
           "p99Ms": {
-            "budget": 0.234315,
+            "budget": 0.079224,
             "source": "session-2",
             "observations": [
-              0.080435,
-              0.057672,
-              0.234315
+              0.059753,
+              0.059753,
+              0.079224,
+              0.072594
             ]
           }
         }
@@ -842,30 +974,33 @@
         "id": "compact-set-cps",
         "metrics": {
           "p50Ms": {
-            "budget": 0.010794,
-            "source": "session-1",
+            "budget": 0.011004,
+            "source": "baseline",
             "observations": [
-              0.010567,
-              0.010794,
-              0.010711
+              0.011004,
+              0.011004,
+              0.010943,
+              0.010981
             ]
           },
           "p95Ms": {
-            "budget": 0.016219,
-            "source": "baseline",
+            "budget": 0.019359,
+            "source": "session-2",
             "observations": [
-              0.016219,
-              0.014026,
-              0.016012
+              0.016402,
+              0.016402,
+              0.019359,
+              0.016653
             ]
           },
           "p99Ms": {
-            "budget": 0.027188,
+            "budget": 0.037528,
             "source": "session-2",
             "observations": [
-              0.025575,
-              0.014302,
-              0.027188
+              0.027594,
+              0.027594,
+              0.037528,
+              0.028274
             ]
           }
         }
@@ -875,30 +1010,33 @@
         "id": "compact-declaration-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.011563,
-            "source": "session-1",
+            "budget": 0.009792,
+            "source": "session-3",
             "observations": [
-              0.011387,
-              0.011563,
-              0.011503
+              0.009737,
+              0.009737,
+              0.009634,
+              0.009792
             ]
           },
           "p95Ms": {
-            "budget": 0.027037,
-            "source": "session-2",
+            "budget": 0.029863,
+            "source": "session-3",
             "observations": [
-              0.019947,
-              0.01747,
-              0.027037
+              0.02549,
+              0.02549,
+              0.026079,
+              0.029863
             ]
           },
           "p99Ms": {
-            "budget": 0.02773,
-            "source": "session-1",
+            "budget": 0.035143,
+            "source": "session-3",
             "observations": [
-              0.024991,
-              0.02773,
-              0.027729
+              0.027222,
+              0.027222,
+              0.026984,
+              0.035143
             ]
           }
         }
@@ -908,30 +1046,33 @@
         "id": "compact-malformed-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.030496,
-            "source": "baseline",
+            "budget": 0.038006,
+            "source": "session-3",
             "observations": [
-              0.030496,
-              0.030157,
-              0.030186
+              0.03797,
+              0.03797,
+              0.036924,
+              0.038006
             ]
           },
           "p95Ms": {
-            "budget": 0.048403,
-            "source": "session-1",
+            "budget": 0.057766,
+            "source": "baseline",
             "observations": [
-              0.04698,
-              0.048403,
-              0.046417
+              0.057766,
+              0.057766,
+              0.055526,
+              0.057038
             ]
           },
           "p99Ms": {
-            "budget": 0.05099,
-            "source": "session-1",
+            "budget": 0.058933,
+            "source": "baseline",
             "observations": [
-              0.047862,
-              0.05099,
-              0.046492
+              0.058933,
+              0.058933,
+              0.056514,
+              0.057314
             ]
           }
         }
@@ -941,30 +1082,33 @@
         "id": "argument-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.036039,
+            "budget": 0.03875,
             "source": "session-2",
             "observations": [
-              0.035749,
-              0.034542,
-              0.036039
+              0.037791,
+              0.037791,
+              0.03875,
+              0.037307
             ]
           },
           "p95Ms": {
-            "budget": 0.069044,
+            "budget": 0.050339,
             "source": "session-2",
             "observations": [
-              0.038906,
-              0.036959,
-              0.069044
+              0.040894,
+              0.040894,
+              0.050339,
+              0.041641
             ]
           },
           "p99Ms": {
-            "budget": 0.133879,
+            "budget": 0.055061,
             "source": "session-2",
             "observations": [
-              0.040342,
-              0.037788,
-              0.133879
+              0.040905,
+              0.040905,
+              0.055061,
+              0.042783
             ]
           }
         }
@@ -974,30 +1118,33 @@
         "id": "object-property-deletion",
         "metrics": {
           "p50Ms": {
-            "budget": 0.03605,
+            "budget": 0.039234,
             "source": "baseline",
             "observations": [
-              0.03605,
-              0.035467,
-              0.035242
+              0.039234,
+              0.039234,
+              0.038193,
+              0.038968
             ]
           },
           "p95Ms": {
-            "budget": 0.0383,
-            "source": "session-1",
+            "budget": 0.061754,
+            "source": "session-3",
             "observations": [
-              0.03754,
-              0.0383,
-              0.036914
+              0.045199,
+              0.045199,
+              0.045081,
+              0.061754
             ]
           },
           "p99Ms": {
-            "budget": 0.038394,
-            "source": "session-1",
+            "budget": 0.076145,
+            "source": "session-3",
             "observations": [
-              0.037545,
-              0.038394,
-              0.036955
+              0.047036,
+              0.047036,
+              0.052052,
+              0.076145
             ]
           }
         }
@@ -1007,30 +1154,33 @@
         "id": "method-name-replacement",
         "metrics": {
           "p50Ms": {
-            "budget": 0.041443,
+            "budget": 0.042214,
             "source": "baseline",
             "observations": [
-              0.041443,
-              0.039645,
-              0.040923
+              0.042214,
+              0.042214,
+              0.041602,
+              0.042137
             ]
           },
           "p95Ms": {
-            "budget": 0.085707,
-            "source": "session-2",
+            "budget": 0.052674,
+            "source": "baseline",
             "observations": [
-              0.065419,
-              0.041079,
-              0.085707
+              0.052674,
+              0.052674,
+              0.047284,
+              0.045333
             ]
           },
           "p99Ms": {
-            "budget": 0.134772,
-            "source": "session-2",
+            "budget": 0.067502,
+            "source": "baseline",
             "observations": [
-              0.065468,
-              0.041212,
-              0.134772
+              0.067502,
+              0.067502,
+              0.049723,
+              0.046207
             ]
           }
         }
@@ -1040,30 +1190,33 @@
         "id": "nested-call-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.0484,
+            "budget": 0.049883,
             "source": "baseline",
             "observations": [
-              0.0484,
-              0.046585,
-              0.046337
+              0.049883,
+              0.049883,
+              0.049758,
+              0.04968
             ]
           },
           "p95Ms": {
-            "budget": 0.058507,
+            "budget": 0.056095,
             "source": "baseline",
             "observations": [
-              0.058507,
-              0.048476,
-              0.050932
+              0.056095,
+              0.056095,
+              0.052572,
+              0.054197
             ]
           },
           "p99Ms": {
-            "budget": 0.074289,
+            "budget": 0.056397,
             "source": "baseline",
             "observations": [
-              0.074289,
-              0.049601,
-              0.051295
+              0.056397,
+              0.056397,
+              0.054059,
+              0.054554
             ]
           }
         }
@@ -1073,30 +1226,33 @@
         "id": "nested-arrow-body-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.041853,
+            "budget": 0.044045,
             "source": "baseline",
             "observations": [
-              0.041853,
-              0.040464,
-              0.0411
+              0.044045,
+              0.044045,
+              0.042627,
+              0.043009
             ]
           },
           "p95Ms": {
-            "budget": 0.050031,
-            "source": "session-2",
+            "budget": 0.055362,
+            "source": "session-3",
             "observations": [
-              0.043096,
-              0.041567,
-              0.050031
+              0.048351,
+              0.048351,
+              0.04816,
+              0.055362
             ]
           },
           "p99Ms": {
-            "budget": 0.060744,
-            "source": "session-2",
+            "budget": 0.06896,
+            "source": "session-3",
             "observations": [
-              0.043568,
-              0.041944,
-              0.060744
+              0.049034,
+              0.049034,
+              0.049233,
+              0.06896
             ]
           }
         }
@@ -1106,30 +1262,33 @@
         "id": "object-brace-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.089536,
-            "source": "session-1",
+            "budget": 0.100406,
+            "source": "baseline",
             "observations": [
-              0.089159,
-              0.089536,
-              0.088849
+              0.100406,
+              0.100406,
+              0.099765,
+              0.100137
             ]
           },
           "p95Ms": {
-            "budget": 0.119526,
-            "source": "session-1",
+            "budget": 0.188002,
+            "source": "baseline",
             "observations": [
-              0.095171,
-              0.119526,
-              0.093603
+              0.188002,
+              0.188002,
+              0.11707,
+              0.176353
             ]
           },
           "p99Ms": {
-            "budget": 0.177656,
-            "source": "session-1",
+            "budget": 0.343931,
+            "source": "baseline",
             "observations": [
-              0.099824,
-              0.177656,
-              0.095345
+              0.343931,
+              0.343931,
+              0.118323,
+              0.295047
             ]
           }
         }
@@ -1139,30 +1298,33 @@
         "id": "string-quote-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.040679,
+            "budget": 0.044626,
             "source": "baseline",
             "observations": [
-              0.040679,
-              0.0378,
-              0.039016
+              0.044626,
+              0.044626,
+              0.042801,
+              0.043357
             ]
           },
           "p95Ms": {
-            "budget": 0.061537,
-            "source": "session-2",
+            "budget": 0.11819,
+            "source": "session-3",
             "observations": [
-              0.056924,
-              0.055136,
-              0.061537
+              0.115641,
+              0.115641,
+              0.062121,
+              0.11819
             ]
           },
           "p99Ms": {
-            "budget": 0.073599,
-            "source": "session-2",
+            "budget": 0.25051,
+            "source": "session-3",
             "observations": [
-              0.057533,
-              0.057959,
-              0.073599
+              0.244085,
+              0.244085,
+              0.073312,
+              0.25051
             ]
           }
         }
@@ -1172,30 +1334,33 @@
         "id": "array-bracket-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.103686,
-            "source": "session-2",
+            "budget": 0.114591,
+            "source": "baseline",
             "observations": [
-              0.10239,
-              0.1021,
-              0.103686
+              0.114591,
+              0.114591,
+              0.113013,
+              0.114305
             ]
           },
           "p95Ms": {
-            "budget": 0.145107,
-            "source": "session-2",
+            "budget": 0.130583,
+            "source": "session-3",
             "observations": [
-              0.116376,
-              0.124139,
-              0.145107
+              0.129078,
+              0.129078,
+              0.123552,
+              0.130583
             ]
           },
           "p99Ms": {
-            "budget": 0.225496,
+            "budget": 0.137794,
             "source": "session-2",
             "observations": [
-              0.128212,
-              0.124863,
-              0.225496
+              0.133428,
+              0.133428,
+              0.137794,
+              0.136414
             ]
           }
         }
@@ -1205,30 +1370,33 @@
         "id": "mini-token-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.015416,
-            "source": "session-1",
+            "budget": 0.016378,
+            "source": "session-2",
             "observations": [
-              0.015328,
-              0.015416,
-              0.015381
+              0.01614,
+              0.01614,
+              0.016378,
+              0.015685
             ]
           },
           "p95Ms": {
-            "budget": 0.017211,
-            "source": "baseline",
+            "budget": 0.034297,
+            "source": "session-2",
             "observations": [
-              0.017211,
-              0.016766,
-              0.016655
+              0.03424,
+              0.03424,
+              0.034297,
+              0.031981
             ]
           },
           "p99Ms": {
-            "budget": 0.017995,
-            "source": "baseline",
+            "budget": 0.037274,
+            "source": "session-2",
             "observations": [
-              0.017995,
-              0.016983,
-              0.016829
+              0.034521,
+              0.034521,
+              0.037274,
+              0.033195
             ]
           }
         }
@@ -1238,30 +1406,33 @@
         "id": "mini-delimiter-repair",
         "metrics": {
           "p50Ms": {
-            "budget": 0.052746,
+            "budget": 0.039935,
             "source": "baseline",
             "observations": [
-              0.052746,
-              0.051515,
-              0.052159
+              0.039935,
+              0.039935,
+              0.039779,
+              0.038917
             ]
           },
           "p95Ms": {
-            "budget": 0.079515,
-            "source": "baseline",
+            "budget": 0.061174,
+            "source": "session-3",
             "observations": [
-              0.079515,
-              0.054875,
-              0.054963
+              0.054566,
+              0.054566,
+              0.058322,
+              0.061174
             ]
           },
           "p99Ms": {
-            "budget": 0.081316,
-            "source": "baseline",
+            "budget": 0.061879,
+            "source": "session-2",
             "observations": [
-              0.081316,
-              0.055299,
-              0.055835
+              0.056625,
+              0.056625,
+              0.061879,
+              0.061744
             ]
           }
         }
@@ -1271,30 +1442,33 @@
         "id": "mini-operator-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.016115,
-            "source": "baseline",
+            "budget": 0.018663,
+            "source": "session-3",
             "observations": [
-              0.016115,
-              0.015508,
-              0.015996
+              0.0155,
+              0.0155,
+              0.015565,
+              0.018663
             ]
           },
           "p95Ms": {
-            "budget": 0.016818,
-            "source": "session-2",
+            "budget": 0.035606,
+            "source": "session-3",
             "observations": [
-              0.016792,
-              0.016349,
-              0.016818
+              0.027913,
+              0.027913,
+              0.029424,
+              0.035606
             ]
           },
           "p99Ms": {
-            "budget": 0.017522,
-            "source": "baseline",
+            "budget": 0.040951,
+            "source": "session-3",
             "observations": [
-              0.017522,
-              0.017166,
-              0.016931
+              0.032749,
+              0.032749,
+              0.031326,
+              0.040951
             ]
           }
         }
@@ -1304,30 +1478,33 @@
         "id": "mini-nested-group-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.016374,
-            "source": "baseline",
+            "budget": 0.029636,
+            "source": "session-2",
             "observations": [
-              0.016374,
-              0.01572,
-              0.016276
+              0.028163,
+              0.028163,
+              0.029636,
+              0.015019
             ]
           },
           "p95Ms": {
-            "budget": 0.034252,
+            "budget": 0.036934,
             "source": "baseline",
             "observations": [
-              0.034252,
-              0.028206,
-              0.019854
+              0.036934,
+              0.036934,
+              0.034353,
+              0.016358
             ]
           },
           "p99Ms": {
-            "budget": 0.048296,
+            "budget": 0.037588,
             "source": "baseline",
             "observations": [
-              0.048296,
-              0.031253,
-              0.026231
+              0.037588,
+              0.037588,
+              0.034928,
+              0.017421
             ]
           }
         }
@@ -1337,30 +1514,33 @@
         "id": "surrounding-js-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.02766,
-            "source": "baseline",
+            "budget": 0.017561,
+            "source": "session-2",
             "observations": [
-              0.02766,
-              0.027288,
-              0.027465
+              0.013438,
+              0.013438,
+              0.017561,
+              0.012647
             ]
           },
           "p95Ms": {
-            "budget": 0.031324,
-            "source": "baseline",
+            "budget": 0.042763,
+            "source": "session-2",
             "observations": [
-              0.031324,
-              0.030418,
-              0.029165
+              0.037744,
+              0.037744,
+              0.042763,
+              0.013266
             ]
           },
           "p99Ms": {
-            "budget": 0.033327,
-            "source": "baseline",
+            "budget": 0.047625,
+            "source": "session-2",
             "observations": [
-              0.033327,
-              0.030426,
-              0.029509
+              0.043809,
+              0.043809,
+              0.047625,
+              0.013609
             ]
           }
         }
@@ -1370,30 +1550,33 @@
         "id": "mini-malformed-intermediate",
         "metrics": {
           "p50Ms": {
-            "budget": 0.101342,
-            "source": "baseline",
+            "budget": 0.128772,
+            "source": "session-2",
             "observations": [
-              0.101342,
-              0.099551,
-              0.099753
+              0.115169,
+              0.115169,
+              0.128772,
+              0.109853
             ]
           },
           "p95Ms": {
-            "budget": 0.113929,
+            "budget": 0.182267,
             "source": "baseline",
             "observations": [
-              0.113929,
-              0.103057,
-              0.103989
+              0.182267,
+              0.182267,
+              0.138321,
+              0.116194
             ]
           },
           "p99Ms": {
-            "budget": 0.124566,
+            "budget": 0.309711,
             "source": "baseline",
             "observations": [
-              0.124566,
-              0.104694,
-              0.105606
+              0.309711,
+              0.309711,
+              0.144282,
+              0.117474
             ]
           }
         }
@@ -1403,30 +1586,33 @@
         "id": "mini-template-token-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.015072,
-            "source": "session-1",
+            "budget": 0.025949,
+            "source": "session-2",
             "observations": [
-              0.014629,
-              0.015072,
-              0.014568
+              0.013856,
+              0.013856,
+              0.025949,
+              0.014348
             ]
           },
           "p95Ms": {
-            "budget": 0.031649,
-            "source": "session-1",
+            "budget": 0.032267,
+            "source": "session-2",
             "observations": [
-              0.015688,
-              0.031649,
-              0.020629
+              0.015061,
+              0.015061,
+              0.032267,
+              0.016759
             ]
           },
           "p99Ms": {
-            "budget": 0.032161,
+            "budget": 0.03242,
             "source": "session-2",
             "observations": [
-              0.016588,
-              0.03207,
-              0.032161
+              0.016205,
+              0.016205,
+              0.03242,
+              0.017724
             ]
           }
         }
@@ -1436,30 +1622,213 @@
         "id": "mini-substitution-edit",
         "metrics": {
           "p50Ms": {
-            "budget": 0.014014,
-            "source": "session-1",
+            "budget": 0.012698,
+            "source": "session-2",
             "observations": [
-              0.013035,
-              0.014014,
-              0.01271
+              0.012561,
+              0.012561,
+              0.012698,
+              0.012685
             ]
           },
           "p95Ms": {
-            "budget": 0.029515,
-            "source": "session-1",
+            "budget": 0.030767,
+            "source": "session-2",
             "observations": [
-              0.01415,
-              0.029515,
-              0.012958
+              0.012949,
+              0.012949,
+              0.030767,
+              0.017761
             ]
           },
           "p99Ms": {
-            "budget": 0.029969,
-            "source": "session-1",
+            "budget": 0.031188,
+            "source": "session-2",
             "observations": [
-              0.01538,
-              0.029969,
-              0.012966
+              0.012994,
+              0.012994,
+              0.031188,
+              0.028738
+            ]
+          }
+        }
+      },
+      {
+        "fixture": "representative-host-operators",
+        "id": "host-operator-buildup",
+        "metrics": {
+          "p50Ms": {
+            "budget": 0.107995,
+            "source": "session-3",
+            "observations": [
+              0.107294,
+              0.107294,
+              0.105954,
+              0.107995
+            ]
+          },
+          "p95Ms": {
+            "budget": 0.117182,
+            "source": "session-3",
+            "observations": [
+              0.110752,
+              0.110752,
+              0.114981,
+              0.117182
+            ]
+          },
+          "p99Ms": {
+            "budget": 0.119826,
+            "source": "session-2",
+            "observations": [
+              0.113744,
+              0.113744,
+              0.119826,
+              0.117925
+            ]
+          }
+        }
+      },
+      {
+        "fixture": "representative-host-operators",
+        "id": "compound-assignment-repair",
+        "metrics": {
+          "p50Ms": {
+            "budget": 0.038943,
+            "source": "session-3",
+            "observations": [
+              0.038939,
+              0.038939,
+              0.038564,
+              0.038943
+            ]
+          },
+          "p95Ms": {
+            "budget": 0.055293,
+            "source": "session-2",
+            "observations": [
+              0.053829,
+              0.053829,
+              0.055293,
+              0.05402
+            ]
+          },
+          "p99Ms": {
+            "budget": 0.056378,
+            "source": "session-2",
+            "observations": [
+              0.054607,
+              0.054607,
+              0.056378,
+              0.055802
+            ]
+          }
+        }
+      },
+      {
+        "fixture": "representative-host-operators",
+        "id": "optional-call-chain-repair",
+        "metrics": {
+          "p50Ms": {
+            "budget": 0.034152,
+            "source": "session-3",
+            "observations": [
+              0.03406,
+              0.03406,
+              0.033604,
+              0.034152
+            ]
+          },
+          "p95Ms": {
+            "budget": 0.068254,
+            "source": "baseline",
+            "observations": [
+              0.068254,
+              0.068254,
+              0.053681,
+              0.058656
+            ]
+          },
+          "p99Ms": {
+            "budget": 0.080544,
+            "source": "baseline",
+            "observations": [
+              0.080544,
+              0.080544,
+              0.057901,
+              0.064691
+            ]
+          }
+        }
+      },
+      {
+        "fixture": "representative-host-operators",
+        "id": "unicode-identifier-edits",
+        "metrics": {
+          "p50Ms": {
+            "budget": 0.035529,
+            "source": "baseline",
+            "observations": [
+              0.035529,
+              0.035529,
+              0.034038,
+              0.033559
+            ]
+          },
+          "p95Ms": {
+            "budget": 0.122095,
+            "source": "session-3",
+            "observations": [
+              0.118415,
+              0.118415,
+              0.040117,
+              0.122095
+            ]
+          },
+          "p99Ms": {
+            "budget": 0.318768,
+            "source": "session-3",
+            "observations": [
+              0.305989,
+              0.305989,
+              0.041677,
+              0.318768
+            ]
+          }
+        }
+      },
+      {
+        "fixture": "representative-host-operators",
+        "id": "template-new-operator-edit",
+        "metrics": {
+          "p50Ms": {
+            "budget": 0.039205,
+            "source": "baseline",
+            "observations": [
+              0.039205,
+              0.039205,
+              0.036023,
+              0.036663
+            ]
+          },
+          "p95Ms": {
+            "budget": 0.059552,
+            "source": "baseline",
+            "observations": [
+              0.059552,
+              0.059552,
+              0.056603,
+              0.055336
+            ]
+          },
+          "p99Ms": {
+            "budget": 0.065963,
+            "source": "baseline",
+            "observations": [
+              0.065963,
+              0.065963,
+              0.056916,
+              0.055483
             ]
           }
         }
@@ -1473,37 +1842,41 @@
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 869.866667,
-              "source": "session-2",
+              "source": "session-3",
               "observations": [
+                856,
                 856,
                 856,
                 869.866667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 144179.2,
-              "source": "baseline",
+              "budget": 157286.4,
+              "source": "session-2",
               "observations": [
-                144179.2,
-                144179.2,
+                117964.8,
+                117964.8,
+                157286.4,
                 144179.2
               ]
             },
             "heapDeltaBytes": {
-              "budget": 43160,
+              "budget": 43144,
               "source": "baseline",
               "observations": [
-                43160,
-                43160,
-                43160
+                43144,
+                43144,
+                42696,
+                42696
               ]
             },
             "rssDeltaBytes": {
-              "budget": 2162688,
-              "source": "baseline",
+              "budget": 2359296,
+              "source": "session-2",
               "observations": [
-                2162688,
-                2162688,
+                1769472,
+                1769472,
+                2359296,
                 2162688
               ]
             }
@@ -1519,31 +1892,35 @@
               "observations": [
                 683.2,
                 683.2,
+                683.2,
                 683.2
               ]
             },
             "rssBytesPerTree": {
-              "budget": 0,
-              "source": "baseline",
+              "budget": 13107.2,
+              "source": "session-2",
               "observations": [
                 0,
                 0,
+                13107.2,
                 0
               ]
             },
             "heapDeltaBytes": {
-              "budget": 369088,
-              "source": "session-2",
+              "budget": 254160,
+              "source": "session-3",
               "observations": [
-                340504,
-                225424,
-                369088
+                218328,
+                218328,
+                217488,
+                254160
               ]
             },
             "rssDeltaBytes": {
               "budget": 0,
               "source": "baseline",
               "observations": [
+                0,
                 0,
                 0,
                 0
@@ -1561,34 +1938,84 @@
               "observations": [
                 198.4,
                 198.4,
+                198.4,
                 198.4
               ]
             },
             "rssBytesPerTree": {
-              "budget": 4574412.8,
+              "budget": 4587520,
               "source": "baseline",
               "observations": [
-                4574412.8,
-                4574412.8,
-                4574412.8
+                4587520,
+                4587520,
+                4587520,
+                4587520
               ]
             },
             "heapDeltaBytes": {
-              "budget": 24840,
+              "budget": 24856,
               "source": "baseline",
               "observations": [
-                24840,
-                24840,
-                24840
+                24856,
+                24856,
+                24376,
+                24376
               ]
             },
             "rssDeltaBytes": {
-              "budget": 68616192,
-              "source": "baseline",
+              "budget": 68812800,
+              "source": "session-2",
               "observations": [
                 68616192,
                 68616192,
+                68812800,
                 68616192
+              ]
+            }
+          }
+        },
+        {
+          "mode": "fresh",
+          "id": "representative-host-operators",
+          "metrics": {
+            "heapUsedBytesPerTree": {
+              "budget": 189.333333,
+              "source": "baseline",
+              "observations": [
+                189.333333,
+                189.333333,
+                189.333333,
+                189.333333
+              ]
+            },
+            "rssBytesPerTree": {
+              "budget": 13107.2,
+              "source": "baseline",
+              "observations": [
+                13107.2,
+                13107.2,
+                13107.2,
+                13107.2
+              ]
+            },
+            "heapDeltaBytes": {
+              "budget": 22904,
+              "source": "baseline",
+              "observations": [
+                22904,
+                22904,
+                22424,
+                22424
+              ]
+            },
+            "rssDeltaBytes": {
+              "budget": 196608,
+              "source": "baseline",
+              "observations": [
+                196608,
+                196608,
+                196608,
+                196608
               ]
             }
           }
@@ -1598,12 +2025,13 @@
           "id": "deeply-nested",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 189.333333,
+              "budget": 183.466667,
               "source": "baseline",
               "observations": [
-                189.333333,
-                189.333333,
-                189.333333
+                183.466667,
+                183.466667,
+                183.466667,
+                183.466667
               ]
             },
             "rssBytesPerTree": {
@@ -1611,26 +2039,29 @@
               "source": "baseline",
               "observations": [
                 183500.8,
+                183500.8,
                 170393.6,
-                170393.6
+                183500.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 22888,
+              "budget": 22816,
               "source": "baseline",
               "observations": [
-                22888,
-                22888,
-                22888
+                22816,
+                22816,
+                22336,
+                22336
               ]
             },
             "rssDeltaBytes": {
-              "budget": 2555904,
+              "budget": 2752512,
               "source": "baseline",
               "observations": [
+                2752512,
+                2752512,
                 2555904,
-                2555904,
-                2555904
+                2752512
               ]
             }
           }
@@ -1645,34 +2076,38 @@
               "observations": [
                 183.466667,
                 183.466667,
+                183.466667,
                 183.466667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 831214.933333,
+              "budget": 821111.466667,
               "source": "baseline",
               "observations": [
-                831214.933333,
-                807458.133333,
-                813738.666667
+                821111.466667,
+                821111.466667,
+                814557.866667,
+                799539.2
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1867176,
+              "budget": 1867192,
               "source": "baseline",
               "observations": [
-                1867176,
-                1867176,
-                1867176
+                1867192,
+                1867192,
+                1867072,
+                1867072
               ]
             },
             "rssDeltaBytes": {
-              "budget": 12468224,
+              "budget": 12316672,
               "source": "baseline",
               "observations": [
-                12468224,
-                12111872,
-                12206080
+                12316672,
+                12316672,
+                12218368,
+                11993088
               ]
             }
           }
@@ -1687,34 +2122,38 @@
               "observations": [
                 183.466667,
                 183.466667,
+                183.466667,
                 183.466667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 13107.2,
-              "source": "session-1",
+              "budget": 0,
+              "source": "baseline",
               "observations": [
                 0,
-                13107.2,
-                13107.2
+                0,
+                0,
+                0
               ]
             },
             "heapDeltaBytes": {
-              "budget": 22800,
+              "budget": 22816,
               "source": "baseline",
               "observations": [
-                22800,
-                22800,
-                22800
+                22816,
+                22816,
+                22336,
+                22336
               ]
             },
             "rssDeltaBytes": {
-              "budget": 196608,
-              "source": "session-1",
+              "budget": 0,
+              "source": "baseline",
               "observations": [
                 0,
-                196608,
-                196608
+                0,
+                0,
+                0
               ]
             }
           }
@@ -1729,6 +2168,7 @@
               "observations": [
                 183.466667,
                 183.466667,
+                183.466667,
                 183.466667
               ]
             },
@@ -1738,22 +2178,25 @@
               "observations": [
                 0,
                 0,
+                0,
                 0
               ]
             },
             "heapDeltaBytes": {
-              "budget": 22800,
+              "budget": 22816,
               "source": "baseline",
               "observations": [
-                22800,
-                22800,
-                22800
+                22816,
+                22816,
+                22336,
+                22336
               ]
             },
             "rssDeltaBytes": {
               "budget": 0,
               "source": "baseline",
               "observations": [
+                0,
                 0,
                 0,
                 0
@@ -1771,6 +2214,7 @@
               "observations": [
                 183.466667,
                 183.466667,
+                183.466667,
                 183.466667
               ]
             },
@@ -1779,26 +2223,29 @@
               "source": "baseline",
               "observations": [
                 91750.4,
-                78643.2,
-                78643.2
+                91750.4,
+                91750.4,
+                91750.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 22800,
+              "budget": 22816,
               "source": "baseline",
               "observations": [
-                22800,
-                22800,
-                22800
+                22816,
+                22816,
+                22336,
+                22336
               ]
             },
             "rssDeltaBytes": {
-              "budget": 1179648,
+              "budget": 1376256,
               "source": "baseline",
               "observations": [
+                1376256,
+                1376256,
                 1179648,
-                1179648,
-                1179648
+                1376256
               ]
             }
           }
@@ -1813,31 +2260,35 @@
               "observations": [
                 183.466667,
                 183.466667,
+                183.466667,
                 183.466667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 91750.4,
+              "budget": 78643.2,
               "source": "baseline",
               "observations": [
-                91750.4,
-                91750.4,
+                78643.2,
+                78643.2,
+                78643.2,
                 78643.2
               ]
             },
             "heapDeltaBytes": {
-              "budget": 22800,
+              "budget": 22816,
               "source": "baseline",
               "observations": [
-                22800,
-                22800,
-                22800
+                22816,
+                22816,
+                22336,
+                22336
               ]
             },
             "rssDeltaBytes": {
               "budget": 1179648,
               "source": "baseline",
               "observations": [
+                1179648,
                 1179648,
                 1179648,
                 1179648
@@ -1855,6 +2306,7 @@
               "observations": [
                 183.466667,
                 183.466667,
+                183.466667,
                 183.466667
               ]
             },
@@ -1864,22 +2316,25 @@
               "observations": [
                 26214.4,
                 26214.4,
+                26214.4,
                 26214.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 22800,
+              "budget": 22816,
               "source": "baseline",
               "observations": [
-                22800,
-                22800,
-                22800
+                22816,
+                22816,
+                22336,
+                22336
               ]
             },
             "rssDeltaBytes": {
               "budget": 393216,
               "source": "baseline",
               "observations": [
+                393216,
                 393216,
                 393216,
                 393216
@@ -1897,34 +2352,38 @@
               "observations": [
                 183.466667,
                 183.466667,
+                183.466667,
                 183.466667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 340787.2,
-              "source": "session-2",
+              "budget": 327680,
+              "source": "baseline",
               "observations": [
                 327680,
                 327680,
-                340787.2
+                327680,
+                327680
               ]
             },
             "heapDeltaBytes": {
-              "budget": 719688,
+              "budget": 718624,
               "source": "baseline",
               "observations": [
-                719688,
-                719688,
-                719688
+                718624,
+                718624,
+                718144,
+                718144
               ]
             },
             "rssDeltaBytes": {
-              "budget": 5111808,
-              "source": "session-2",
+              "budget": 4915200,
+              "source": "baseline",
               "observations": [
                 4915200,
                 4915200,
-                5111808
+                4915200,
+                4915200
               ]
             }
           }
@@ -1939,6 +2398,7 @@
               "observations": [
                 183.466667,
                 183.466667,
+                183.466667,
                 183.466667
               ]
             },
@@ -1948,22 +2408,25 @@
               "observations": [
                 720896,
                 720896,
+                720896,
                 720896
               ]
             },
             "heapDeltaBytes": {
-              "budget": 23880,
+              "budget": 22816,
               "source": "baseline",
               "observations": [
-                23880,
-                23880,
-                23880
+                22816,
+                22816,
+                22336,
+                22336
               ]
             },
             "rssDeltaBytes": {
               "budget": 10813440,
               "source": "baseline",
               "observations": [
+                10813440,
                 10813440,
                 10813440,
                 10813440
@@ -1978,37 +2441,41 @@
           "id": "method-chain-insertion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2157.333333,
+              "budget": 2070.4,
               "source": "baseline",
               "observations": [
-                2157.333333,
-                2157.333333,
-                2157.333333
+                2070.4,
+                2070.4,
+                2070.4,
+                2070.4
               ]
             },
             "rssBytesPerTree": {
               "budget": 163840,
-              "source": "session-1",
+              "source": "session-2",
               "observations": [
+                157286.4,
                 157286.4,
                 163840,
                 157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1096888,
+              "budget": 1093200,
               "source": "baseline",
               "observations": [
-                1096888,
-                1096888,
-                1096456
+                1093200,
+                1093200,
+                1093200,
+                1092768
               ]
             },
             "rssDeltaBytes": {
               "budget": 4718592,
-              "source": "session-2",
+              "source": "baseline",
               "observations": [
-                4521984,
+                4718592,
+                4718592,
                 4521984,
                 4718592
               ]
@@ -2025,31 +2492,35 @@
               "observations": [
                 2173.155556,
                 2173.155556,
+                2173.155556,
                 2173.155556
               ]
             },
             "rssBytesPerTree": {
               "budget": 161655.466667,
-              "source": "session-2",
+              "source": "baseline",
               "observations": [
-                157286.4,
+                161655.466667,
+                161655.466667,
                 157286.4,
                 161655.466667
               ]
             },
             "heapDeltaBytes": {
-              "budget": 2097456,
+              "budget": 2096296,
               "source": "baseline",
               "observations": [
-                2097456,
-                2097456,
-                2097456
+                2096296,
+                2096296,
+                2096040,
+                2096040
               ]
             },
             "rssDeltaBytes": {
               "budget": 7077888,
               "source": "baseline",
               "observations": [
+                7077888,
                 7077888,
                 7077888,
                 7077888
@@ -2062,36 +2533,40 @@
           "id": "declaration-deletion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1646.933333,
+              "budget": 1624,
               "source": "baseline",
               "observations": [
-                1646.933333,
-                1646.933333,
-                1646.933333
+                1624,
+                1624,
+                1624,
+                1624
               ]
             },
             "rssBytesPerTree": {
               "budget": 157286.4,
-              "source": "session-1",
+              "source": "session-2",
               "observations": [
+                150732.8,
                 150732.8,
                 157286.4,
                 150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1110112,
+              "budget": 1108416,
               "source": "baseline",
               "observations": [
-                1110112,
-                1110112,
-                1110112
+                1108416,
+                1108416,
+                1108384,
+                1108384
               ]
             },
             "rssDeltaBytes": {
               "budget": 4521984,
               "source": "baseline",
               "observations": [
+                4521984,
                 4521984,
                 4521984,
                 4521984
@@ -2104,37 +2579,41 @@
           "id": "nested-object-edits",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2146.488889,
-              "source": "baseline",
+              "budget": 2102.222222,
+              "source": "session-2",
               "observations": [
-                2146.488889,
-                2146.488889,
-                2146.488889
+                2097.6,
+                2097.6,
+                2102.222222,
+                2102.222222
               ]
             },
             "rssBytesPerTree": {
-              "budget": 152917.333333,
-              "source": "session-1",
+              "budget": 157286.4,
+              "source": "session-2",
               "observations": [
-                148548.266667,
                 152917.333333,
+                152917.333333,
+                157286.4,
                 152917.333333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1971896,
+              "budget": 1968856,
               "source": "baseline",
               "observations": [
-                1971896,
-                1971896,
-                1971896
+                1968856,
+                1968856,
+                1968416,
+                1968416
               ]
             },
             "rssDeltaBytes": {
               "budget": 6881280,
-              "source": "session-1",
+              "source": "baseline",
               "observations": [
-                6684672,
+                6881280,
+                6881280,
                 6881280,
                 6881280
               ]
@@ -2146,30 +2625,33 @@
           "id": "malformed-call-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2255.644444,
-              "source": "session-1",
+              "budget": 2223.466667,
+              "source": "session-2",
               "observations": [
-                2251.022222,
-                2255.644444,
-                2255.644444
+                2218.844444,
+                2218.844444,
+                2223.466667,
+                2223.466667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 152917.333333,
-              "source": "baseline",
+              "budget": 157286.4,
+              "source": "session-2",
               "observations": [
                 152917.333333,
                 152917.333333,
+                157286.4,
                 152917.333333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1971752,
+              "budget": 1969248,
               "source": "baseline",
               "observations": [
-                1971752,
-                1971544,
-                1971544
+                1969248,
+                1969248,
+                1968912,
+                1968912
               ]
             },
             "rssDeltaBytes": {
@@ -2178,7 +2660,8 @@
               "observations": [
                 6881280,
                 6881280,
-                6684672
+                6881280,
+                6881280
               ]
             }
           }
@@ -2189,10 +2672,11 @@
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 1670.4,
-              "source": "session-1",
+              "source": "session-3",
               "observations": [
                 1663.466667,
-                1670.4,
+                1663.466667,
+                1663.466667,
                 1670.4
               ]
             },
@@ -2202,16 +2686,18 @@
               "observations": [
                 157286.4,
                 157286.4,
+                157286.4,
                 157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1111400,
+              "budget": 1110544,
               "source": "baseline",
               "observations": [
-                1111400,
-                1111400,
-                1111400
+                1110544,
+                1110544,
+                1110304,
+                1110304
               ]
             },
             "rssDeltaBytes": {
@@ -2220,7 +2706,8 @@
               "observations": [
                 4718592,
                 4718592,
-                4521984
+                4521984,
+                4718592
               ]
             }
           }
@@ -2230,12 +2717,13 @@
           "id": "arrow-parameter-rename",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2159.466667,
-              "source": "session-2",
+              "budget": 2144.355556,
+              "source": "baseline",
               "observations": [
-                2154.844444,
-                2154.844444,
-                2159.466667
+                2144.355556,
+                2144.355556,
+                2144.355556,
+                2144.355556
               ]
             },
             "rssBytesPerTree": {
@@ -2244,22 +2732,25 @@
               "observations": [
                 152917.333333,
                 152917.333333,
-                157286.4
+                157286.4,
+                152917.333333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 2003056,
-              "source": "session-1",
+              "budget": 2001624,
+              "source": "baseline",
               "observations": [
-                2002848,
-                2003056,
-                2002848
+                2001624,
+                2001624,
+                2001464,
+                2001464
               ]
             },
             "rssDeltaBytes": {
               "budget": 6881280,
               "source": "baseline",
               "observations": [
+                6881280,
                 6881280,
                 6881280,
                 6881280
@@ -2277,6 +2768,7 @@
               "observations": [
                 1638.4,
                 1638.4,
+                1631.466667,
                 1638.4
               ]
             },
@@ -2285,26 +2777,29 @@
               "source": "baseline",
               "observations": [
                 157286.4,
+                157286.4,
                 150732.8,
-                144179.2
+                157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1080792,
+              "budget": 1079520,
               "source": "baseline",
               "observations": [
-                1080792,
-                1080584,
-                1080584
+                1079520,
+                1079520,
+                1079520,
+                1079520
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4521984,
+              "budget": 4718592,
               "source": "baseline",
               "observations": [
+                4718592,
+                4718592,
                 4521984,
-                4521984,
-                4325376
+                4718592
               ]
             }
           }
@@ -2315,9 +2810,10 @@
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 1654.4,
-              "source": "session-1",
+              "source": "baseline",
               "observations": [
-                1647.466667,
+                1654.4,
+                1654.4,
                 1654.4,
                 1654.4
               ]
@@ -2327,26 +2823,29 @@
               "source": "baseline",
               "observations": [
                 157286.4,
+                157286.4,
                 150732.8,
-                150732.8
+                157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1154976,
+              "budget": 1153880,
               "source": "baseline",
               "observations": [
-                1154976,
-                1154976,
-                1154976
+                1153880,
+                1153880,
+                1153784,
+                1153784
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4521984,
-              "source": "baseline",
+              "budget": 4718592,
+              "source": "session-3",
               "observations": [
                 4521984,
                 4521984,
-                4521984
+                4521984,
+                4718592
               ]
             }
           }
@@ -2357,37 +2856,41 @@
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 1646.4,
-              "source": "session-2",
+              "source": "baseline",
               "observations": [
-                1639.466667,
+                1646.4,
+                1646.4,
                 1639.466667,
                 1646.4
               ]
             },
             "rssBytesPerTree": {
               "budget": 157286.4,
-              "source": "session-1",
+              "source": "baseline",
               "observations": [
-                150732.8,
                 157286.4,
+                157286.4,
+                150732.8,
                 157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1110392,
+              "budget": 1109328,
               "source": "baseline",
               "observations": [
-                1110392,
-                1110392,
-                1110392
+                1109328,
+                1109328,
+                1109296,
+                1109296
               ]
             },
             "rssDeltaBytes": {
               "budget": 4718592,
-              "source": "session-1",
+              "source": "baseline",
               "observations": [
-                4521984,
                 4718592,
+                4718592,
+                4521984,
                 4718592
               ]
             }
@@ -2398,36 +2901,40 @@
           "id": "compact-set-cps",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 302.4,
+              "budget": 325.333333,
               "source": "baseline",
               "observations": [
-                302.4,
-                302.4,
-                295.466667
+                325.333333,
+                325.333333,
+                325.333333,
+                325.333333
               ]
             },
             "rssBytesPerTree": {
               "budget": 13107.2,
-              "source": "session-2",
+              "source": "baseline",
               "observations": [
+                13107.2,
+                13107.2,
                 6553.6,
-                6553.6,
-                13107.2
+                6553.6
               ]
             },
             "heapDeltaBytes": {
-              "budget": 114192,
+              "budget": 113336,
               "source": "baseline",
               "observations": [
-                114192,
-                114192,
-                114192
+                113336,
+                113336,
+                111896,
+                111896
               ]
             },
             "rssDeltaBytes": {
               "budget": 196608,
               "source": "baseline",
               "observations": [
+                196608,
                 196608,
                 196608,
                 196608
@@ -2440,12 +2947,13 @@
           "id": "compact-declaration-deletion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 305.333333,
+              "budget": 282.4,
               "source": "baseline",
               "observations": [
-                305.333333,
-                305.333333,
-                305.333333
+                282.4,
+                282.4,
+                282.4,
+                282.4
               ]
             },
             "rssBytesPerTree": {
@@ -2454,22 +2962,25 @@
               "observations": [
                 6553.6,
                 6553.6,
+                6553.6,
                 6553.6
               ]
             },
             "heapDeltaBytes": {
-              "budget": 104080,
+              "budget": 101848,
               "source": "baseline",
               "observations": [
-                104080,
-                104080,
-                104080
+                101848,
+                101848,
+                100664,
+                100408
               ]
             },
             "rssDeltaBytes": {
               "budget": 196608,
               "source": "baseline",
               "observations": [
+                196608,
                 196608,
                 196608,
                 196608
@@ -2482,37 +2993,41 @@
           "id": "compact-malformed-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 399.466667,
+              "budget": 401.244444,
               "source": "baseline",
               "observations": [
-                399.466667,
-                399.466667,
-                399.466667
+                401.244444,
+                401.244444,
+                401.244444,
+                401.244444
               ]
             },
             "rssBytesPerTree": {
-              "budget": 8738.133333,
+              "budget": 13107.2,
               "source": "baseline",
               "observations": [
-                8738.133333,
+                13107.2,
+                13107.2,
                 8738.133333,
                 8738.133333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 220400,
+              "budget": 218520,
               "source": "baseline",
               "observations": [
-                220400,
-                220400,
-                220400
+                218520,
+                218520,
+                216232,
+                216120
               ]
             },
             "rssDeltaBytes": {
-              "budget": 393216,
-              "source": "session-2",
+              "budget": 589824,
+              "source": "baseline",
               "observations": [
-                196608,
+                589824,
+                589824,
                 196608,
                 393216
               ]
@@ -2525,35 +3040,39 @@
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 1646.4,
-              "source": "session-1",
+              "source": "baseline",
               "observations": [
-                1639.466667,
                 1646.4,
-                1646.4
+                1646.4,
+                1646.4,
+                1639.466667
               ]
             },
             "rssBytesPerTree": {
-              "budget": 150732.8,
-              "source": "baseline",
+              "budget": 157286.4,
+              "source": "session-3",
               "observations": [
                 150732.8,
                 150732.8,
-                150732.8
+                150732.8,
+                157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1050176,
+              "budget": 1046128,
               "source": "baseline",
               "observations": [
-                1050176,
-                1050176,
-                1050176
+                1046128,
+                1046128,
+                1045552,
+                1045424
               ]
             },
             "rssDeltaBytes": {
               "budget": 4521984,
               "source": "baseline",
               "observations": [
+                4521984,
                 4521984,
                 4521984,
                 4521984
@@ -2566,12 +3085,13 @@
           "id": "object-property-deletion",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1644,
+              "budget": 1642.4,
               "source": "baseline",
               "observations": [
-                1644,
-                1637.066667,
-                1644
+                1642.4,
+                1642.4,
+                1642.4,
+                1642.4
               ]
             },
             "rssBytesPerTree": {
@@ -2579,25 +3099,28 @@
               "source": "baseline",
               "observations": [
                 157286.4,
-                150732.8,
+                157286.4,
+                157286.4,
                 150732.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1080664,
+              "budget": 1079600,
               "source": "baseline",
               "observations": [
-                1080664,
-                1080664,
-                1080664
+                1079600,
+                1079600,
+                1079600,
+                1079600
               ]
             },
             "rssDeltaBytes": {
-              "budget": 4521984,
-              "source": "baseline",
+              "budget": 4718592,
+              "source": "session-2",
               "observations": [
                 4521984,
                 4521984,
+                4718592,
                 4521984
               ]
             }
@@ -2609,10 +3132,11 @@
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 1646.4,
-              "source": "session-1",
+              "source": "baseline",
               "observations": [
-                1639.466667,
                 1646.4,
+                1646.4,
+                1639.466667,
                 1646.4
               ]
             },
@@ -2622,22 +3146,25 @@
               "observations": [
                 150732.8,
                 150732.8,
+                157286.4,
                 157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1080704,
+              "budget": 1079640,
               "source": "baseline",
               "observations": [
-                1080704,
-                1080704,
-                1080704
+                1079640,
+                1079640,
+                1079640,
+                1079640
               ]
             },
             "rssDeltaBytes": {
               "budget": 4718592,
-              "source": "session-2",
+              "source": "session-3",
               "observations": [
+                4521984,
                 4521984,
                 4521984,
                 4718592
@@ -2651,37 +3178,41 @@
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 1646.4,
-              "source": "session-2",
+              "source": "baseline",
               "observations": [
-                1639.466667,
-                1639.466667,
+                1646.4,
+                1646.4,
+                1646.4,
                 1646.4
               ]
             },
             "rssBytesPerTree": {
               "budget": 157286.4,
-              "source": "session-1",
+              "source": "session-2",
               "observations": [
+                150732.8,
                 150732.8,
                 157286.4,
                 157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1110392,
+              "budget": 1109328,
               "source": "baseline",
               "observations": [
-                1110392,
-                1110392,
-                1110392
+                1109328,
+                1109328,
+                1109328,
+                1109296
               ]
             },
             "rssDeltaBytes": {
               "budget": 4718592,
-              "source": "session-1",
+              "source": "session-3",
               "observations": [
                 4521984,
-                4718592,
+                4521984,
+                4521984,
                 4718592
               ]
             }
@@ -2692,12 +3223,13 @@
           "id": "nested-arrow-body-edit",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 1648.8,
+              "budget": 1819.466667,
               "source": "baseline",
               "observations": [
-                1648.8,
-                1641.866667,
-                1648.8
+                1819.466667,
+                1819.466667,
+                1819.466667,
+                1819.466667
               ]
             },
             "rssBytesPerTree": {
@@ -2706,16 +3238,18 @@
               "observations": [
                 157286.4,
                 157286.4,
+                144179.2,
                 157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1080704,
+              "budget": 1084008,
               "source": "baseline",
               "observations": [
-                1080704,
-                1080704,
-                1080704
+                1084008,
+                1084008,
+                1084008,
+                1084008
               ]
             },
             "rssDeltaBytes": {
@@ -2723,7 +3257,8 @@
               "source": "baseline",
               "observations": [
                 4718592,
-                4521984,
+                4718592,
+                4325376,
                 4521984
               ]
             }
@@ -2734,36 +3269,40 @@
           "id": "object-brace-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 2214.222222,
-              "source": "baseline",
+              "budget": 2120.533333,
+              "source": "session-2",
               "observations": [
-                2214.222222,
-                2214.222222,
-                2214.222222
+                2099.2,
+                2099.2,
+                2120.533333,
+                2120.533333
               ]
             },
             "rssBytesPerTree": {
               "budget": 166024.533333,
-              "source": "session-1",
+              "source": "session-3",
               "observations": [
                 161655.466667,
-                166024.533333,
+                161655.466667,
+                161655.466667,
                 166024.533333
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1973352,
-              "source": "baseline",
+              "budget": 2098504,
+              "source": "session-2",
               "observations": [
-                1973352,
-                1973352,
-                1973352
+                1967728,
+                1967728,
+                2098504,
+                2093528
               ]
             },
             "rssDeltaBytes": {
               "budget": 7471104,
-              "source": "session-2",
+              "source": "session-3",
               "observations": [
+                7274496,
                 7274496,
                 7274496,
                 7471104
@@ -2776,12 +3315,13 @@
           "id": "string-quote-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 321.955556,
+              "budget": 328.533333,
               "source": "baseline",
               "observations": [
-                321.955556,
-                321.955556,
-                321.955556
+                328.533333,
+                328.533333,
+                328.533333,
+                328.533333
               ]
             },
             "rssBytesPerTree": {
@@ -2789,25 +3329,28 @@
               "source": "baseline",
               "observations": [
                 13107.2,
-                8738.133333,
-                8738.133333
+                13107.2,
+                13107.2,
+                13107.2
               ]
             },
             "heapDeltaBytes": {
-              "budget": 216952,
-              "source": "baseline",
+              "budget": 214896,
+              "source": "session-2",
               "observations": [
-                216952,
-                216952,
-                216952
+                214720,
+                214720,
+                214896,
+                212320
               ]
             },
             "rssDeltaBytes": {
-              "budget": 393216,
+              "budget": 589824,
               "source": "baseline",
               "observations": [
-                393216,
-                393216,
+                589824,
+                589824,
+                589824,
                 393216
               ]
             }
@@ -2819,38 +3362,42 @@
           "metrics": {
             "heapUsedBytesPerTree": {
               "budget": 2100.622222,
-              "source": "session-1",
+              "source": "baseline",
               "observations": [
-                2096,
                 2100.622222,
+                2100.622222,
+                2096,
                 2100.622222
               ]
             },
             "rssBytesPerTree": {
               "budget": 157286.4,
-              "source": "baseline",
+              "source": "session-3",
               "observations": [
-                157286.4,
-                157286.4,
-                152917.333333
+                152917.333333,
+                152917.333333,
+                152917.333333,
+                157286.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 1969144,
-              "source": "baseline",
+              "budget": 1968200,
+              "source": "session-2",
               "observations": [
-                1969144,
-                1969144,
-                1969144
+                1967992,
+                1967992,
+                1968200,
+                1967744
               ]
             },
             "rssDeltaBytes": {
               "budget": 7077888,
-              "source": "baseline",
+              "source": "session-3",
               "observations": [
-                7077888,
                 6881280,
-                6881280
+                6881280,
+                6881280,
+                7077888
               ]
             }
           }
@@ -2860,30 +3407,33 @@
           "id": "mini-token-edit",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 366.4,
+              "budget": 421.333333,
               "source": "baseline",
               "observations": [
-                366.4,
-                366.4,
-                366.4
+                421.333333,
+                421.333333,
+                421.333333,
+                421.333333
               ]
             },
             "rssBytesPerTree": {
-              "budget": 26214.4,
+              "budget": 19660.8,
               "source": "baseline",
               "observations": [
-                26214.4,
+                19660.8,
+                19660.8,
                 19660.8,
                 19660.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 163032,
+              "budget": 161984,
               "source": "baseline",
               "observations": [
-                163032,
-                163032,
-                163032
+                161984,
+                161984,
+                161888,
+                160448
               ]
             },
             "rssDeltaBytes": {
@@ -2892,7 +3442,8 @@
               "observations": [
                 589824,
                 589824,
-                393216
+                589824,
+                589824
               ]
             }
           }
@@ -2902,39 +3453,43 @@
           "id": "mini-delimiter-repair",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 450.488889,
+              "budget": 413.866667,
               "source": "baseline",
               "observations": [
-                450.488889,
-                450.488889,
-                450.488889
+                413.866667,
+                413.866667,
+                413.866667,
+                413.866667
               ]
             },
             "rssBytesPerTree": {
               "budget": 21845.333333,
-              "source": "baseline",
+              "source": "session-2",
               "observations": [
+                17476.266667,
+                17476.266667,
                 21845.333333,
-                21845.333333,
-                21845.333333
+                17476.266667
               ]
             },
             "heapDeltaBytes": {
-              "budget": 311432,
+              "budget": 308608,
               "source": "baseline",
               "observations": [
-                311432,
-                311432,
-                311432
+                308608,
+                308608,
+                308608,
+                308288
               ]
             },
             "rssDeltaBytes": {
               "budget": 983040,
-              "source": "baseline",
+              "source": "session-2",
               "observations": [
-                983040,
                 786432,
-                983040
+                786432,
+                983040,
+                786432
               ]
             }
           }
@@ -2949,6 +3504,7 @@
               "observations": [
                 366.4,
                 366.4,
+                366.4,
                 366.4
               ]
             },
@@ -2958,16 +3514,18 @@
               "observations": [
                 19660.8,
                 19660.8,
+                19660.8,
                 19660.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 166728,
+              "budget": 165184,
               "source": "baseline",
               "observations": [
-                166728,
-                166728,
-                166728
+                165184,
+                165184,
+                165184,
+                163744
               ]
             },
             "rssDeltaBytes": {
@@ -2976,7 +3534,8 @@
               "observations": [
                 589824,
                 589824,
-                393216
+                589824,
+                589824
               ]
             }
           }
@@ -2986,12 +3545,13 @@
           "id": "mini-nested-group-edit",
           "metrics": {
             "heapUsedBytesPerTree": {
-              "budget": 366.4,
+              "budget": 425.6,
               "source": "baseline",
               "observations": [
-                366.4,
-                366.4,
-                366.4
+                425.6,
+                425.6,
+                425.6,
+                425.6
               ]
             },
             "rssBytesPerTree": {
@@ -2999,25 +3559,28 @@
               "source": "baseline",
               "observations": [
                 26214.4,
+                26214.4,
                 19660.8,
                 19660.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 164928,
+              "budget": 165216,
               "source": "baseline",
               "observations": [
-                164928,
-                164928,
-                164928
+                165216,
+                165216,
+                165184,
+                163776
               ]
             },
             "rssDeltaBytes": {
-              "budget": 786432,
+              "budget": 589824,
               "source": "baseline",
               "observations": [
-                786432,
-                393216,
+                589824,
+                589824,
+                589824,
                 589824
               ]
             }
@@ -3033,6 +3596,7 @@
               "observations": [
                 366.4,
                 366.4,
+                366.4,
                 366.4
               ]
             },
@@ -3042,16 +3606,18 @@
               "observations": [
                 19660.8,
                 19660.8,
+                19660.8,
                 19660.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 161688,
+              "budget": 160144,
               "source": "baseline",
               "observations": [
-                161688,
-                161688,
-                161688
+                160144,
+                160144,
+                160144,
+                158704
               ]
             },
             "rssDeltaBytes": {
@@ -3060,7 +3626,8 @@
               "observations": [
                 589824,
                 589824,
-                393216
+                589824,
+                589824
               ]
             }
           }
@@ -3075,6 +3642,7 @@
               "observations": [
                 413.866667,
                 413.866667,
+                413.866667,
                 413.866667
               ]
             },
@@ -3084,16 +3652,18 @@
               "observations": [
                 26214.4,
                 26214.4,
+                26214.4,
                 26214.4
               ]
             },
             "heapDeltaBytes": {
-              "budget": 313656,
+              "budget": 312464,
               "source": "baseline",
               "observations": [
-                313656,
-                313656,
-                313304
+                312464,
+                312464,
+                312464,
+                308480
               ]
             },
             "rssDeltaBytes": {
@@ -3102,7 +3672,8 @@
               "observations": [
                 1179648,
                 1179648,
-                1179648
+                1179648,
+                983040
               ]
             }
           }
@@ -3117,33 +3688,37 @@
               "observations": [
                 366.4,
                 366.4,
+                366.4,
                 366.4
               ]
             },
             "rssBytesPerTree": {
-              "budget": 19660.8,
+              "budget": 26214.4,
               "source": "baseline",
               "observations": [
-                19660.8,
+                26214.4,
+                26214.4,
                 19660.8,
                 19660.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 168528,
+              "budget": 166984,
               "source": "baseline",
               "observations": [
-                168528,
-                168528,
-                167088
+                166984,
+                166984,
+                166984,
+                165544
               ]
             },
             "rssDeltaBytes": {
               "budget": 589824,
-              "source": "session-1",
+              "source": "baseline",
               "observations": [
-                393216,
                 589824,
+                589824,
+                393216,
                 589824
               ]
             }
@@ -3159,6 +3734,7 @@
               "observations": [
                 366.4,
                 366.4,
+                366.4,
                 366.4
               ]
             },
@@ -3168,16 +3744,18 @@
               "observations": [
                 19660.8,
                 19660.8,
+                19660.8,
                 19660.8
               ]
             },
             "heapDeltaBytes": {
-              "budget": 170328,
+              "budget": 168784,
               "source": "baseline",
               "observations": [
-                170328,
-                170328,
-                168888
+                168784,
+                168784,
+                168784,
+                167344
               ]
             },
             "rssDeltaBytes": {
@@ -3185,8 +3763,239 @@
               "source": "baseline",
               "observations": [
                 589824,
-                393216,
+                589824,
+                589824,
+                393216
+              ]
+            }
+          }
+        },
+        {
+          "mode": "incremental",
+          "id": "host-operator-buildup",
+          "metrics": {
+            "heapUsedBytesPerTree": {
+              "budget": 762.56,
+              "source": "baseline",
+              "observations": [
+                762.56,
+                762.56,
+                762.56,
+                762.56
+              ]
+            },
+            "rssBytesPerTree": {
+              "budget": 18350.08,
+              "source": "session-2",
+              "observations": [
+                15728.64,
+                15728.64,
+                18350.08,
+                15728.64
+              ]
+            },
+            "heapDeltaBytes": {
+              "budget": 549312,
+              "source": "baseline",
+              "observations": [
+                549312,
+                549312,
+                549312,
+                543736
+              ]
+            },
+            "rssDeltaBytes": {
+              "budget": 1179648,
+              "source": "baseline",
+              "observations": [
+                1179648,
+                1179648,
+                1179648,
+                1179648
+              ]
+            }
+          }
+        },
+        {
+          "mode": "incremental",
+          "id": "compound-assignment-repair",
+          "metrics": {
+            "heapUsedBytesPerTree": {
+              "budget": 629.866667,
+              "source": "baseline",
+              "observations": [
+                629.866667,
+                629.866667,
+                629.866667,
+                629.866667
+              ]
+            },
+            "rssBytesPerTree": {
+              "budget": 17476.266667,
+              "source": "session-2",
+              "observations": [
+                13107.2,
+                13107.2,
+                17476.266667,
+                13107.2
+              ]
+            },
+            "heapDeltaBytes": {
+              "budget": 295792,
+              "source": "baseline",
+              "observations": [
+                295792,
+                295792,
+                295792,
+                292464
+              ]
+            },
+            "rssDeltaBytes": {
+              "budget": 786432,
+              "source": "session-2",
+              "observations": [
+                589824,
+                589824,
+                786432,
                 589824
+              ]
+            }
+          }
+        },
+        {
+          "mode": "incremental",
+          "id": "optional-call-chain-repair",
+          "metrics": {
+            "heapUsedBytesPerTree": {
+              "budget": 624.533333,
+              "source": "baseline",
+              "observations": [
+                624.533333,
+                624.533333,
+                624.533333,
+                624.533333
+              ]
+            },
+            "rssBytesPerTree": {
+              "budget": 17476.266667,
+              "source": "baseline",
+              "observations": [
+                17476.266667,
+                17476.266667,
+                17476.266667,
+                17476.266667
+              ]
+            },
+            "heapDeltaBytes": {
+              "budget": 312152,
+              "source": "baseline",
+              "observations": [
+                312152,
+                312152,
+                312152,
+                311040
+              ]
+            },
+            "rssDeltaBytes": {
+              "budget": 786432,
+              "source": "session-2",
+              "observations": [
+                589824,
+                589824,
+                786432,
+                786432
+              ]
+            }
+          }
+        },
+        {
+          "mode": "incremental",
+          "id": "unicode-identifier-edits",
+          "metrics": {
+            "heapUsedBytesPerTree": {
+              "budget": 676.4,
+              "source": "baseline",
+              "observations": [
+                676.4,
+                676.4,
+                676.4,
+                676.4
+              ]
+            },
+            "rssBytesPerTree": {
+              "budget": 16384,
+              "source": "baseline",
+              "observations": [
+                16384,
+                16384,
+                13107.2,
+                16384
+              ]
+            },
+            "heapDeltaBytes": {
+              "budget": 398464,
+              "source": "baseline",
+              "observations": [
+                398464,
+                398464,
+                398464,
+                393704
+              ]
+            },
+            "rssDeltaBytes": {
+              "budget": 983040,
+              "source": "baseline",
+              "observations": [
+                983040,
+                983040,
+                786432,
+                983040
+              ]
+            }
+          }
+        },
+        {
+          "mode": "incremental",
+          "id": "template-new-operator-edit",
+          "metrics": {
+            "heapUsedBytesPerTree": {
+              "budget": 624.533333,
+              "source": "baseline",
+              "observations": [
+                624.533333,
+                624.533333,
+                624.533333,
+                624.533333
+              ]
+            },
+            "rssBytesPerTree": {
+              "budget": 21845.333333,
+              "source": "session-3",
+              "observations": [
+                17476.266667,
+                17476.266667,
+                17476.266667,
+                21845.333333
+              ]
+            },
+            "heapDeltaBytes": {
+              "budget": 315256,
+              "source": "baseline",
+              "observations": [
+                315256,
+                315256,
+                315256,
+                312880
+              ]
+            },
+            "rssDeltaBytes": {
+              "budget": 786432,
+              "source": "session-2",
+              "observations": [
+                589824,
+                589824,
+                786432,
+                786432
               ]
             }
           }

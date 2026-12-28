@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REQUIRED_FILES = {
     "LICENSE",
     "README.md",
+    "THIRD-PARTY-NOTICES",
     "binding.gyp",
     "bindings/node/binding.cc",
     "bindings/node/index.d.ts",
@@ -43,6 +44,7 @@ FORBIDDEN_PATTERNS = (
     "*.pc",
     "*.so",
     "*.tgz",
+    "*.wasm",
     "build/*",
     "docs/*",
     "node_modules/*",

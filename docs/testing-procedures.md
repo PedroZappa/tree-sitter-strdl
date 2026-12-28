@@ -94,15 +94,15 @@ CI runs `make ci` on Node.js 22 and 24. `make verify` includes generated-artifac
 
 ## Interpret a clean run
 
-Current clean-tree results, recorded on 2026-12-04 with CLI 0.27.2:
+Current clean-tree results, recorded on 2026-12-28 with CLI 0.27.3:
 
 | Command                 | Clean result                                                                                                                                                                                                                                               |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `make test`             | 248/248 corpus cases; zero failed parses                                                                                                                                                                                                                   |
-| `make test-recovery`    | 95 recovery cases across 14 recovery corpus files                                                                                                                                                                                                          |
-| `make test-incremental` | 29/29 sequences, 39 steps, 7 malformed intermediate steps, and 29/29 final-source comparisons                                                                                                                                                              |
-| `make test-query`       | 2 official queries compiled; 2 compilation negative controls rejected; 33 capture assertions; 1,581 deterministic captures across 1,469 ranges with 112 priority-resolved overlaps; 45 call-identifier and 23 object-key ranges without locals definitions |
-| `make test-node`        | 7/7 Node.js binding tests                                                                                                                                                                                                                                  |
+| `make test`             | 283/283 corpus cases; zero failed parses                                                                                                                                                                                                                   |
+| `make test-recovery`    | 103 recovery cases across 15 recovery corpus files                                                                                                                                                                                                         |
+| `make test-incremental` | 34/34 sequences, 52 steps, 8 malformed intermediate steps, and 34/34 final-source comparisons                                                                                                                                                              |
+| `make test-query`       | 2 official queries compiled; 2 compilation negative controls rejected; 34 capture assertions; 1,713 deterministic captures across 1,600 ranges with 113 priority-resolved overlaps; 48 call-identifier and 23 object-key ranges without locals definitions |
+| `make test-node`        | 9/9 Node.js binding tests                                                                                                                                                                                                                                  |
 
 Counts are observations for this revision and can change when tests are added. Treat a nonzero exit status as failure even if most cases pass. The CLI may print slow-parse-rate warnings for small fixture inputs; those warnings do not fail the correctness gate. Performance comparisons are reported separately as [non-gating warnings](benchmarking.md#correctness-failures-versus-performance-warnings).
 

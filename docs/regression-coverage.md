@@ -18,7 +18,7 @@ The inventory is curated: adding a discovered bug to it is part of the fix workf
 - Text explicitly removed by a fix remains absent.
 - Exclusions remain documentation-only and do not claim regression artifacts.
 
-The checker validates artifact identity and wiring. The behaviors themselves are executed by the corpus, query, Node binding, incremental, package, and generated-artifact gates documented in the [test strategy](test-strategy.md).
+The checker validates artifact identity and wiring, including that referenced corpus cases have a `---` separator, an expected tree, and no ANSI escape artifacts. The behaviors themselves are executed by the corpus, query, Node binding, incremental, package, and generated-artifact gates documented in the [test strategy](test-strategy.md).
 
 ## Workflow
 

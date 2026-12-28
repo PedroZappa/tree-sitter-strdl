@@ -162,9 +162,11 @@ function matches(text, needle) {
   }
 }
 
+// The tree-sitter Node binding represents edit offsets and point columns in
+// UTF-16 code units, not UTF-8 bytes. JS string lengths match that units.
 function pointAt(source, index) {
   const lines = source.slice(0, index).split("\n");
-  return { row: lines.length - 1, column: Buffer.byteLength(lines.at(-1)) };
+  return { row: lines.length - 1, column: lines.at(-1).length };
 }
 
 function buildEdit(source, tree, edit, sequenceId, step) {
@@ -194,13 +196,13 @@ function buildEdit(source, tree, edit, sequenceId, step) {
   }
 
   const charIndex = positions[occurrence];
-  const startIndex = Buffer.byteLength(source.slice(0, charIndex));
+  const startIndex = charIndex;
   const oldCharEnd = charIndex + edit.old.length;
-  const oldEndIndex = startIndex + Buffer.byteLength(edit.old);
+  const oldEndIndex = oldCharEnd;
   const updated =
     source.slice(0, charIndex) + edit.new + source.slice(oldCharEnd);
   const newCharEnd = charIndex + edit.new.length;
-  const newEndIndex = startIndex + Buffer.byteLength(edit.new);
+  const newEndIndex = newCharEnd;
   tree.edit({
     startIndex,
     oldEndIndex,

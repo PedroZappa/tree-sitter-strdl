@@ -190,9 +190,16 @@ def copy_tracked_tree(destination: Path) -> None:
         check=True,
     )
     paths = [path for path in listed.stdout.decode().split("\0") if path]
+    if not paths:
+        raise RuntimeError("git ls-files returned no tracked paths")
     for relative in paths:
-        source = ROOT / relative
-        target = destination / relative
+        path = Path(relative)
+        if path.is_absolute() or ".." in path.parts:
+            raise RuntimeError(f"tracked path escapes the repository: {relative}")
+        source = ROOT / path
+        if source.is_symlink() or not source.is_file():
+            raise RuntimeError(f"tracked source is not a regular file: {relative}")
+        target = destination / path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
 

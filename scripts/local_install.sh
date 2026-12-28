@@ -30,14 +30,14 @@ STRUDEL_LOCAL_DIR="$HOME/.local/share/nvim/lazy/nvim-treesitter/queries/strudel"
 
 echo 'Installing tree-sitter-strudel locally'
 if [ ! -d "${STRUDEL_LOCAL_DIR}" ]; then
-	mkdir -p ${STRUDEL_LOCAL_DIR}
+	mkdir -p "${STRUDEL_LOCAL_DIR}"
 	success "Created ${STRUDEL_LOCAL_DIR}"
 else
 	info "${STRUDEL_LOCAL_DIR} exists"
 fi
 
-info "Copying queries/*scm to ${STRUDEL_LOCAL_DIR}"
-cp queries/*scm ${STRUDEL_LOCAL_DIR}
+info "Copying queries/*.scm to ${STRUDEL_LOCAL_DIR}"
+cp -- queries/*.scm "${STRUDEL_LOCAL_DIR}/"
 
 # Added ls command to show files in the directory
 info "Printing files in ${STRUDEL_LOCAL_DIR}"

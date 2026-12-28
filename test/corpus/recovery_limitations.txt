@@ -199,20 +199,24 @@ known limitation: unclosed string consumes rest of file
 ==================
 const a = 1
 s("bd)
-const b = 2---
+const b = 2
+---
 
-[31m    (ERROR
-[0m      (variable_declaration
-        declarator: (variable_declarator
-          name: (identifier)
-          value: (number)))
-[31m      (identifier)
-[0m[31m      (mini_pattern
-[0m[31m        body: (mini_sequence
-[0m[31m          element: (mini_step)
-[0m[31m          element: (mini_step)
-[0m[31m          element: (mini_step)
-[0m[31m          element: (mini_step)
-[0m[31m          element: (mini_step))))
-[0m
-Total parses: 1; successful parses: 0; failed parses: 1; success percentage: 0.00%; average speed: 666 bytes/ms
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (string
+          pattern: (mini_pattern
+            body: (mini_sequence
+              element: (mini_step)))
+          (MISSING """)))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))

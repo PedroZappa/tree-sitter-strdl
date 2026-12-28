@@ -12,13 +12,13 @@ function parse(source) {
 
 function pointAt(source, index) {
   const lines = source.slice(0, index).split("\n");
-  return { row: lines.length - 1, column: Buffer.byteLength(lines.at(-1)) };
+  return { row: lines.length - 1, column: lines.at(-1).length };
 }
 
 function replaceRange(tree, source, startIndex, oldEndIndex, replacement) {
   const updated =
     source.slice(0, startIndex) + replacement + source.slice(oldEndIndex);
-  const newEndIndex = startIndex + Buffer.byteLength(replacement);
+  const newEndIndex = startIndex + replacement.length;
   tree.edit({
     startIndex,
     oldEndIndex,
@@ -77,6 +77,32 @@ test("exposes representative CST fields through the binding", () => {
   assert.equal(strings[0].text, '"bd sd"');
 });
 
+test("exposes host operator tokens through operator fields", () => {
+  const source =
+    "let x = 7 % 3; x &&= 1; x ||= 2; x ??= 3; x %= 4; x += 5;\n" +
+    "const y = a && b || c ?? d;\n";
+  const { rootNode } = parse(source);
+
+  assert.equal(rootNode.hasError, false);
+  assert.deepEqual(
+    rootNode
+      .descendantsOfType("assignment_expression")
+      .map((node) => node.childForFieldName("operator").text),
+    ["&&=", "||=", "??=", "%=", "+="],
+  );
+  assert.deepEqual(
+    rootNode
+      .descendantsOfType("binary_expression")
+      .map((node) => node.childForFieldName("operator").text)
+      .sort(),
+    ["%", "&&", "??", "||"],
+  );
+  assert.match(
+    rootNode.toString(),
+    /\(binary_expression left: \(binary_expression left: \(binary_expression/,
+  );
+});
+
 test("recovers from an incomplete call through the binding", () => {
   const { rootNode } = parse('s("bd sd"\n');
   const calls = rootNode.descendantsOfType("call_expression");
@@ -105,6 +131,27 @@ test("matches a fresh parse after an incremental edit", () => {
     startIndex,
     startIndex + 3,
     "1.2",
+  );
+
+  const incremental = parser.parse(updated, oldTree);
+  const fresh = parser.parse(updated);
+
+  assert.equal(fresh.rootNode.hasError, false);
+  assert.equal(incremental.rootNode.toString(), fresh.rootNode.toString());
+});
+
+test("matches a fresh parse after a Unicode identifier edit", () => {
+  const source = "const café = 1;\nconst z = fn(1)\n";
+  const parser = new Parser();
+  parser.setLanguage(Language);
+  const oldTree = parser.parse(source);
+  const startIndex = source.indexOf("café");
+  const updated = replaceRange(
+    oldTree,
+    source,
+    startIndex,
+    startIndex + "café".length,
+    "a\u200cb",
   );
 
   const incremental = parser.parse(updated, oldTree);

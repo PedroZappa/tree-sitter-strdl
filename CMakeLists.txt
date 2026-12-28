@@ -8,6 +8,7 @@ project(tree-sitter-strudel
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)
 option(TREE_SITTER_REUSE_ALLOCATOR "Reuse the library allocator" OFF)
+option(TREE_SITTER_GENERATE "Regenerate parser artifacts during CMake build" OFF)
 
 set(TREE_SITTER_ABI_VERSION 15 CACHE STRING "Tree-sitter ABI version")
 if(NOT ${TREE_SITTER_ABI_VERSION} MATCHES "^[0-9]+$")
@@ -17,14 +18,17 @@ endif()
 
 include(GNUInstallDirs)
 
-find_program(TREE_SITTER_CLI tree-sitter DOC "Tree-sitter CLI")
-
-add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c"
-                   DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
-                   COMMAND "${TREE_SITTER_CLI}" generate src/grammar.json
-                            --abi=${TREE_SITTER_ABI_VERSION}
-                   WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-                   COMMENT "Generating parser.c")
+# Committed parser artifacts are authoritative for normal builds. Regeneration
+# is opt-in so an arbitrary CLI on PATH cannot rewrite the source tree.
+if(TREE_SITTER_GENERATE)
+  find_program(TREE_SITTER_CLI tree-sitter REQUIRED DOC "Tree-sitter CLI")
+  add_custom_command(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}/src/parser.c"
+                     DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/grammar.json"
+                     COMMAND "${TREE_SITTER_CLI}" generate src/grammar.json
+                              --abi=${TREE_SITTER_ABI_VERSION}
+                     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+                     COMMENT "Generating parser.c")
+endif()
 
 add_library(tree-sitter-strudel src/parser.c)
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/scanner.c)
@@ -54,6 +58,9 @@ install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bindings/c/tree_sitter"
         FILES_MATCHING PATTERN "*.h")
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/tree-sitter-strudel.pc"
         DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
+install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+              "${CMAKE_CURRENT_SOURCE_DIR}/THIRD-PARTY-NOTICES"
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/tree-sitter-strudel")
 install(TARGETS tree-sitter-strudel
         LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}")
 
@@ -61,6 +68,8 @@ file(GLOB QUERIES queries/*.scm)
 install(FILES ${QUERIES}
         DESTINATION "${CMAKE_INSTALL_DATADIR}/tree-sitter/queries/strudel")
 
-add_custom_target(ts-test "${TREE_SITTER_CLI}" test
-                  WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-                  COMMENT "tree-sitter test")
+if(TREE_SITTER_CLI)
+  add_custom_target(ts-test "${TREE_SITTER_CLI}" test
+                    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+                    COMMENT "tree-sitter test")
+endif()

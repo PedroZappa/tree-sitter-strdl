@@ -3,7 +3,8 @@
   "fixtures": {
     "representative": "test/fixtures/test.strdl",
     "compact": "test/fixtures/test-local.strdl",
-    "mini": "test/fixtures/mini-notation.strdl"
+    "mini": "test/fixtures/mini-notation.strdl",
+    "host-operators": "test/fixtures/host_expression_operators.strdl"
   },
   "editFormat": {
     "op": "replace",
@@ -475,6 +476,111 @@
           "old": "voice",
           "new": "sample",
           "occurrence": 0
+        }
+      ]
+    },
+    {
+      "id": "host-operator-buildup",
+      "fixture": "host-operators",
+      "description": "Build up modulo, logical AND and nullish coalescing in an incrementally edited expression.",
+      "categories": ["insertion", "operators"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "7 % 3;",
+          "new": "7 % 3 && ready;"
+        },
+        {
+          "op": "replace",
+          "old": "7 % 3 && ready;",
+          "new": "7 % 3 && ready ?? 0.5;"
+        },
+        {
+          "op": "replace",
+          "old": "7 % 3 && ready ?? 0.5;",
+          "new": "7 % 3 & ready ?? 0.5;"
+        },
+        {
+          "op": "replace",
+          "old": "7 % 3 & ready ?? 0.5;",
+          "new": "7 % 3 && ready ?? 0.5;"
+        }
+      ]
+    },
+    {
+      "id": "compound-assignment-repair",
+      "fixture": "host-operators",
+      "description": "Pass through a malformed compound assignment and repair its operator.",
+      "categories": ["replacement", "malformed-intermediate", "assignment"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "x %= 2;",
+          "new": "x %= ;"
+        },
+        {
+          "op": "replace",
+          "old": "x %= ;",
+          "new": "x ||= 2;"
+        }
+      ]
+    },
+    {
+      "id": "optional-call-chain-repair",
+      "fixture": "host-operators",
+      "description": "Delete and restore an optional call and subscript chain element.",
+      "categories": ["deletion", "repair", "optional-chain"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "fn?.(x)?.prop?.[0]",
+          "new": "fn?.(x)?.prop"
+        },
+        {
+          "op": "replace",
+          "old": "fn?.(x)?.prop",
+          "new": "fn?.(x)?.prop?.[0]"
+        }
+      ]
+    },
+    {
+      "id": "unicode-identifier-edits",
+      "fixture": "host-operators",
+      "description": "Replace an identifier with combining-mark, ZWNJ and astral-plane Unicode forms.",
+      "categories": ["replacement", "unicode"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "café",
+          "new": "café"
+        },
+        {
+          "op": "replace",
+          "old": "café",
+          "new": "a‌b"
+        },
+        {
+          "op": "replace",
+          "old": "a‌b",
+          "new": "𝔘𝔫𝔦"
+        }
+      ]
+    },
+    {
+      "id": "template-new-operator-edit",
+      "fixture": "host-operators",
+      "description": "Change a host operator inside a template substitution beside mini-pattern text.",
+      "categories": ["replacement", "substitution", "operators"],
+      "edits": [
+        {
+          "op": "replace",
+          "old": "${fn?.() ?? \"bd\"}",
+          "new": "${fn?.() % 2}"
+        },
+        {
+          "op": "replace",
+          "old": "${fn?.() % 2}",
+          "new": "${fn?.() ?? \"bd\"}"
         }
       ]
     }

@@ -147,7 +147,7 @@ def check_packaging(files: list[str], check: Checker) -> None:
 
     local_install = read_text("scripts/local_install.sh")
     check.require(
-        "cp queries/*scm" in local_install,
+        "cp -- queries/*.scm" in local_install,
         "local_install.sh does not copy query files",
     )
 

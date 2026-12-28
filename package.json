@@ -19,6 +19,7 @@
     "strudel"
   ],
   "files": [
+    "THIRD-PARTY-NOTICES",
     "grammar.js",
     "tree-sitter.json",
     "binding.gyp",

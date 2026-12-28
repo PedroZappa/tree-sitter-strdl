@@ -327,3 +327,395 @@ new Foo?.(1);
         constructor: (identifier))
       arguments: (arguments
         argument: (number)))))
+==================
+nullish and logical or mix permissive
+==================
+a ?? b || c; a || b ?? c; a && b ?? c; a ?? b && c;
+
+
+(source_file (expression_statement (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (identifier))) (expression_statement (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (identifier))) (expression_statement (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (identifier))) (expression_statement (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))
+
+==================
+compound assignment chaining and right associativity
+==================
+x %= y &&= z ||= a ??= b;
+
+
+(source_file (expression_statement (assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (assignment_expression left: (identifier) right: (identifier)))))))
+
+==================
+modulo with unary and comparison
+==================
+-a % b <= c % -d ? e : f;
+
+
+(source_file (expression_statement (conditional_expression condition: (binary_expression left: (binary_expression left: (unary_expression argument: (identifier)) right: (identifier)) right: (binary_expression left: (identifier) right: (unary_expression argument: (identifier)))) consequence: (identifier) alternative: (identifier))))
+
+==================
+optional call in logical and nullish expression
+==================
+fn?.(a % 2) ?? 0 ? s("bd") : s("hh");
+
+
+(source_file (expression_statement (conditional_expression condition: (binary_expression left: (call_expression function: (identifier) arguments: (arguments argument: (binary_expression left: (identifier) right: (number)))) right: (number)) consequence: (call_expression function: (identifier) arguments: (arguments argument: (string pattern: (mini_pattern body: (mini_sequence element: (mini_step)))))) alternative: (call_expression function: (identifier) arguments: (arguments argument: (string pattern: (mini_pattern body: (mini_sequence element: (mini_step)))))))))
+
+==================
+chained optional calls and subscripts
+==================
+fn?.()?.(1); a?.[0]?.(1)?.b; obj?.fn?.(); fn?.(1,);
+
+
+(source_file (expression_statement (call_expression function: (call_expression function: (identifier) arguments: (arguments)) arguments: (arguments argument: (number)))) (expression_statement (member_expression object: (call_expression function: (subscript_expression object: (identifier) index: (number)) arguments: (arguments argument: (number))) property: (identifier))) (expression_statement (call_expression function: (member_expression object: (identifier) property: (identifier)) arguments: (arguments))) (expression_statement (call_expression function: (identifier) arguments: (arguments argument: (number)))))
+
+==================
+modulo beside mini polymeter and host modulo
+==================
+s("{bd sd}%4") % 2;
+
+
+(source_file (expression_statement (binary_expression left: (call_expression function: (identifier) arguments: (arguments argument: (string pattern: (mini_pattern body: (mini_sequence element: (mini_polymeter body: (mini_sequence element: (mini_step) element: (mini_step)) steps: (mini_step))))))) right: (number))))
+
+==================
+host operators around mini patterns
+==================
+s("bd sd") && s("hh") || s("cp") ?? "bd";
+
+
+(source_file (expression_statement (binary_expression left: (binary_expression left: (binary_expression left: (call_expression function: (identifier) arguments: (arguments argument: (string pattern: (mini_pattern body: (mini_sequence element: (mini_step) element: (mini_step)))))) right: (call_expression function: (identifier) arguments: (arguments argument: (string pattern: (mini_pattern body: (mini_sequence element: (mini_step))))))) right: (call_expression function: (identifier) arguments: (arguments argument: (string pattern: (mini_pattern body: (mini_sequence element: (mini_step))))))) right: (string pattern: (mini_pattern body: (mini_sequence element: (mini_step)))))))
+
+==================
+combining marks in identifiers
+==================
+const é = 1; const café = é + 1;
+
+
+(source_file (variable_declaration declarator: (variable_declarator name: (identifier) value: (number))) (variable_declaration declarator: (variable_declarator name: (identifier) value: (binary_expression left: (identifier) right: (number)))))
+
+==================
+ZWNJ and ZWJ in identifiers
+==================
+const a‌b = 1; const c‍d = a‌b; const e‌ = 2;
+
+
+(source_file (variable_declaration declarator: (variable_declarator name: (identifier) value: (number))) (variable_declaration declarator: (variable_declarator name: (identifier) value: (identifier))) (variable_declaration declarator: (variable_declarator name: (identifier) value: (number))))
+
+==================
+astral plane identifiers
+==================
+const 𝔘𝔫𝔦 = 1; const 𐐀 = 𝔘𝔫𝔦 + 2;
+
+
+(source_file (variable_declaration declarator: (variable_declarator name: (identifier) value: (number))) (variable_declaration declarator: (variable_declarator name: (identifier) value: (binary_expression left: (identifier) right: (number)))))
+
+==================
+template substitution with new operators
+==================
+const t = `${fn?.() ?? "bd"}`; const u = `${obj?.a ??= 1} ${x % 4} ${a && b || c}`;
+
+
+(source_file (variable_declaration declarator: (variable_declarator name: (identifier) value: (template_string substitution: (template_substitution expression: (binary_expression left: (call_expression function: (identifier) arguments: (arguments)) right: (string pattern: (mini_pattern body: (mini_sequence element: (mini_step))))))))) (variable_declaration declarator: (variable_declarator name: (identifier) value: (template_string substitution: (template_substitution expression: (assignment_expression left: (member_expression object: (identifier) property: (identifier)) right: (number))) substitution: (template_substitution expression: (binary_expression left: (identifier) right: (number))) substitution: (template_substitution expression: (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (identifier)))))))
+==================
+nullish and logical or mix permissive
+==================
+a ?? b || c; a || b ?? c; a && b ?? c; a ?? b && c;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (identifier)
+        right: (identifier))
+      right: (identifier)))
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (identifier)
+        right: (identifier))
+      right: (identifier)))
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (identifier)
+        right: (identifier))
+      right: (identifier)))
+  (expression_statement
+    (binary_expression
+      left: (identifier)
+      right: (binary_expression
+        left: (identifier)
+        right: (identifier)))))
+
+==================
+compound assignment chaining and right associativity
+==================
+x %= y &&= z ||= a ??= b;
+
+---
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (assignment_expression
+        left: (identifier)
+        right: (assignment_expression
+          left: (identifier)
+          right: (assignment_expression
+            left: (identifier)
+            right: (identifier)))))))
+
+==================
+modulo with unary and comparison
+==================
+-a % b <= c % -d ? e : f;
+
+---
+
+(source_file
+  (expression_statement
+    (conditional_expression
+      condition: (binary_expression
+        left: (binary_expression
+          left: (unary_expression
+            argument: (identifier))
+          right: (identifier))
+        right: (binary_expression
+          left: (identifier)
+          right: (unary_expression
+            argument: (identifier))))
+      consequence: (identifier)
+      alternative: (identifier))))
+
+==================
+optional call in logical and nullish expression
+==================
+fn?.(a % 2) ?? 0 ? s("bd") : s("hh");
+
+---
+
+(source_file
+  (expression_statement
+    (conditional_expression
+      condition: (binary_expression
+        left: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (binary_expression
+              left: (identifier)
+              right: (number))))
+        right: (number))
+      consequence: (call_expression
+        function: (identifier)
+        arguments: (arguments
+          argument: (string
+            pattern: (mini_pattern
+              body: (mini_sequence
+                element: (mini_step))))))
+      alternative: (call_expression
+        function: (identifier)
+        arguments: (arguments
+          argument: (string
+            pattern: (mini_pattern
+              body: (mini_sequence
+                element: (mini_step)))))))))
+
+==================
+chained optional calls and subscripts
+==================
+fn?.()?.(1); a?.[0]?.(1)?.b; obj?.fn?.(); fn?.(1,);
+
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (call_expression
+        function: (identifier)
+        arguments: (arguments))
+      arguments: (arguments
+        argument: (number))))
+  (expression_statement
+    (member_expression
+      object: (call_expression
+        function: (subscript_expression
+          object: (identifier)
+          index: (number))
+        arguments: (arguments
+          argument: (number)))
+      property: (identifier)))
+  (expression_statement
+    (call_expression
+      function: (member_expression
+        object: (identifier)
+        property: (identifier))
+      arguments: (arguments)))
+  (expression_statement
+    (call_expression
+      function: (identifier)
+      arguments: (arguments
+        argument: (number)))))
+
+==================
+modulo beside mini polymeter and host modulo
+==================
+s("{bd sd}%4") % 2;
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (call_expression
+        function: (identifier)
+        arguments: (arguments
+          argument: (string
+            pattern: (mini_pattern
+              body: (mini_sequence
+                element: (mini_polymeter
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step))
+                  steps: (mini_step)))))))
+      right: (number))))
+
+==================
+host operators around mini patterns
+==================
+s("bd sd") && s("hh") || s("cp") ?? "bd";
+
+---
+
+(source_file
+  (expression_statement
+    (binary_expression
+      left: (binary_expression
+        left: (binary_expression
+          left: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)
+                    element: (mini_step))))))
+          right: (call_expression
+            function: (identifier)
+            arguments: (arguments
+              argument: (string
+                pattern: (mini_pattern
+                  body: (mini_sequence
+                    element: (mini_step)))))))
+        right: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            argument: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step)))))))
+      right: (string
+        pattern: (mini_pattern
+          body: (mini_sequence
+            element: (mini_step)))))))
+
+==================
+combining marks in identifiers
+==================
+const é = 1; const café = é + 1;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (identifier)
+        right: (number)))))
+
+==================
+ZWNJ and ZWJ in identifiers
+==================
+const a‌b = 1; const c‍d = a‌b; const e‌ = 2;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (identifier)))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number))))
+
+==================
+astral plane identifiers
+==================
+const 𝔘𝔫𝔦 = 1; const 𐐀 = 𝔘𝔫𝔦 + 2;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (number)))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (identifier)
+        right: (number)))))
+
+==================
+template substitution with new operators
+==================
+const t = `${fn?.() ?? "bd"}`; const u = `${obj?.a ??= 1} ${x % 4} ${a && b || c}`;
+
+---
+
+(source_file
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (template_string
+        substitution: (template_substitution
+          expression: (binary_expression
+            left: (call_expression
+              function: (identifier)
+              arguments: (arguments))
+            right: (string
+              pattern: (mini_pattern
+                body: (mini_sequence
+                  element: (mini_step)))))))))
+  (variable_declaration
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (template_string
+        substitution: (template_substitution
+          expression: (assignment_expression
+            left: (member_expression
+              object: (identifier)
+              property: (identifier))
+            right: (number)))
+        substitution: (template_substitution
+          expression: (binary_expression
+            left: (identifier)
+            right: (number)))
+        substitution: (template_substitution
+          expression: (binary_expression
+            left: (binary_expression
+              left: (identifier)
+              right: (identifier))
+            right: (identifier)))))))
