@@ -311,3 +311,19 @@ a && b ? c?.d : e;
         object: (identifier)
         property: (identifier))
       alternative: (identifier))))
+
+==================
+permissive optional call after new expression
+==================
+
+new Foo?.(1);
+
+---
+
+(source_file
+  (expression_statement
+    (call_expression
+      function: (new_expression
+        constructor: (identifier))
+      arguments: (arguments
+        argument: (number)))))

@@ -24,7 +24,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 ```
 
-`make install-dev` performs both dependency installs. Parser generation specifically requires Tree-sitter CLI `0.27.2` from `devDependencies`; the Makefile prefers `node_modules/.bin/tree-sitter` over an arbitrary system CLI. Other toolchain requirements and platform caveats are documented in the [development environment](development-environment.md).
+`make install-dev` performs both dependency installs. Parser generation specifically requires Tree-sitter CLI `0.27.3` from `devDependencies`; the Makefile prefers `node_modules/.bin/tree-sitter` over an arbitrary system CLI. Other toolchain requirements and platform caveats are documented in the [development environment](development-environment.md).
 
 ## Regenerate parser artifacts
 

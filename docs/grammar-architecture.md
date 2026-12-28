@@ -1,6 +1,6 @@
 # Grammar architecture
 
-This document records the current grammar architecture introduced by the Phase 3 structured refactor and corrected by the Phase 6 precedence fix. [grammar.js](../grammar.js) remains the authoritative grammar definition; generated files under `src/` are build artifacts. The node and field names described here are the public syntax-tree API verified against the committed generated artifacts on 2026-11-26.
+This document records the current grammar architecture introduced by the Phase 3 structured refactor and corrected by the Phase 6 precedence fix. [grammar.js](../grammar.js) remains the authoritative grammar definition; generated files under `src/` are build artifacts. The node and field names described here are the public syntax-tree API verified against the committed generated artifacts on 2026-12-28.
 
 ## Scope
 
@@ -41,7 +41,7 @@ The table below is the complete node-to-field inventory. A trailing `?` marks an
 | `array`                      | `element*`                                |
 | `array_pattern`              | `element*`                                |
 | `arrow_function`             | `parameters`, `body`                      |
-| `assignment_expression`      | `left`, `right`                           |
+| `assignment_expression`      | `left`, `operator`, `right`               |
 | `assignment_pattern`         | `left`, `right`                           |
 | `await_expression`           | `argument`                                |
 | `binary_expression`          | `left`, `operator`, `right`               |
@@ -139,7 +139,7 @@ Four fields contain anonymous tokens rather than named nodes:
 | Field                            | Allowed tokens                                                                              |
 | -------------------------------- | ------------------------------------------------------------------------------------------- |
 | `variable_declaration.kind`      | `var`, `let`, `const`                                                                       |
-| `assignment_expression.operator` | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `                                                 |     | =`, `??=` |
+| `assignment_expression.operator` | `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `\|\|=`, `??=`                                    |
 | `binary_expression.operator`     | `!=`, `!==`, `%`, `&&`, `*`, `+`, `-`, `/`, `<`, `<=`, `==`, `===`, `>`, `>=`, `??`, `\|\|` |
 | `unary_expression.operator`      | `!`, `-`                                                                                    |
 
@@ -180,7 +180,7 @@ The complete inventory is above. The entries below explain the nodes downstream 
 | `member_expression`                    | `s("bd").gain`, `pattern?.gain` | `object` is the receiver and `property` is an `identifier`. The `.` or `?.` token is anonymous. Method chains appear as nested `call_expression` and `member_expression` nodes.                                              |
 | `subscript_expression`                 | `items[0]`, `pattern?.["gain"]` | `object` is the receiver and `index` is an expression. Optional subscript access uses the anonymous `?.` token before `[`.                                                                                                   |
 | `new_expression`                       | `new Synth(1)`                  | `constructor` is restricted to identifiers, member/subscript expressions, and nested `new_expression` nodes; `arguments` is optional.                                                                                        |
-| `assignment_expression`                | `pattern = s("hh")`             | `left` may be an `identifier`, `member_expression`, or `subscript_expression`; `right` is any expression.                                                                                                                    |
+| `assignment_expression`                | `pattern = s("hh")`, `x %= 2`   | `left` may be an `identifier`, `member_expression`, or `subscript_expression`; `operator` is the anonymous assignment token; `right` is any expression.                                                                      |
 | `binary_expression`                    | `a + b * 2`, `x ?? y`           | `left`, `operator`, and `right` fields expose arithmetic, comparison, equality, logical, and nullish operators. Precedence and associativity are described in [Precedence and associativity](#precedence-and-associativity). |
 | `unary_expression`, `await_expression` | `!ready`, `-1`, `await pattern` | `operator` applies to an `argument` for unary expressions; `await_expression` has only `argument`.                                                                                                                           |
 | `conditional_expression`               | `enabled ? pattern : silence`   | Exposes `condition`, `consequence`, and `alternative` as expression fields.                                                                                                                                                  |
@@ -277,7 +277,7 @@ An earlier declaration used ascending order, which inverted mixed-operator trees
 | `ternary`        | `conditional_expression`                                  | Right-associative.                                                             |
 | `assignment`     | `assignment_expression`                                   | Right-associative and lowest named level.                                      |
 
-The grammar assigns `??` and `||` the same `logical_or` level and does not enforce ECMAScript's requirement to parenthesize unparenthesized `??`/`||` or `??`/`&&` mixtures; such mixtures parse as nested `binary_expression` nodes rather than producing a syntax error, keeping error recovery permissive for editor input.
+The grammar assigns `??` and `||` the same `logical_or` level and does not enforce ECMAScript's requirement to parenthesize unparenthesized `??`/`||` or `??`/`&&` mixtures; such mixtures parse as nested `binary_expression` nodes rather than producing a syntax error, keeping error recovery permissive for editor input. Similarly, optional chaining is scoped to `call_expression`, but ECMAScript's early error forbidding an optional chain directly after `new Foo` is not enforced: `new Foo?.(1)` parses as `(new Foo)?.(1)`.
 
 Two numeric precedence values are separate from the named levels. `prec.right(-1, ...)` on `expression_statement`, `return_statement`, `variable_declarator`, `export default`, and `_arrow_body` prefers postfix continuation over reducing a surrounding statement or body. `prec(1, ...)` on `block` prefers a block over an empty object literal in statement position. `prec.right("new", ...)` is included in the named-level table because it participates in the declared ordering.
 
@@ -320,7 +320,7 @@ Any future conflict must include parse evidence, the intended tree for each inte
 
 ### Model and compatibility scope
 
-Tree-sitter's standard error recovery applies; the grammar uses no custom external scanner and no error-specific rules. Comments are `extras`, so they may appear between any tokens and remain named `comment` nodes inside malformed regions.
+Tree-sitter's standard error recovery applies; the grammar uses one small external scanner token (`_interpolated_template_start` in `src/scanner.c`) for interpolated-template disambiguation and no error-specific rules. Comments are `extras`, so they may appear between any tokens and remain named `comment` nodes inside malformed regions.
 
 Incomplete constructs surface as synthesized `MISSING` terminals; unexpected or unrecoverable input surfaces as `ERROR` nodes. Consumers should check `hasError` (or the equivalent binding API) before relying on a tree. Recovery is best effort, not part of the stable public-tree contract: valid source is the compatibility surface, while malformed-input trees may improve or change without a breaking release. See [syntax coverage compatibility](compatibility.md#syntax-coverage-compatibility) and the [breaking-change policy](compatibility.md#breaking-change-policy-for-cst-and-queries).
 
@@ -359,7 +359,7 @@ Incremental/fresh equivalence is a tree-identity guarantee, not a recovery-quali
 
 ### Validation and change policy
 
-- `make test` runs the full corpus, including all recovery cases (263 cases at the time of writing). `make test-comments` reruns `comments.txt` as a focused local subset. `make test-recovery` reruns 14 corpus files matched by `RECOVERY_FILES`, including `valid_syntax_expansions.txt`, as a local subset (95 cases). `make verify` and `make ci` run the full corpus and the incremental harness; Node.js binding recovery assertions also run through `make test-node`.
+- `make test` runs the full corpus, including all recovery cases (264 cases at the time of writing). `make test-comments` reruns `comments.txt` as a focused local subset. `make test-recovery` reruns 14 corpus files matched by `RECOVERY_FILES`, including `valid_syntax_expansions.txt`, as a local subset (95 cases). `make verify` and `make ci` run the full corpus and the incremental harness; Node.js binding recovery assertions also run through `make test-node`.
 - Every discovered recovery bug or weakness gets a permanent corpus case. Expected trees containing `ERROR` or `MISSING` may need to be derived from parse probes because `tree-sitter test --update` refuses to auto-accept them.
 - Never promote a root-`ERROR` collapse into an expected-good tree; add it to the limitation fixture instead.
 - After any grammar change, regenerate with the pinned CLI, review `src/node-types.json`, run corpus and incremental tests, and update this section when recovery behavior changes.
@@ -368,7 +368,7 @@ Incremental/fresh equivalence is a tree-identity guarantee, not a recovery-quali
 
 After every grammar change:
 
-1. regenerate with the pinned Tree-sitter CLI (`0.27.2`);
+1. regenerate with the pinned Tree-sitter CLI (`0.27.3`);
 2. review the `src/node-types.json` diff;
 3. run corpus tests;
 4. compile and execute both official queries;

@@ -6,14 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-28
+
 ### Added
 
 - Host JavaScript expressions now support `%` modulo, `&&` logical AND, `||` logical OR, `??` nullish coalescing, compound assignment operators (`=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&&=`, `||=`, `??=`), optional calls (`fn?.(...)`), and Unicode identifiers (`ID_Start`/`ID_Continue`, including `$`, `_`, ZWNJ and ZWJ). Operator precedence follows ECMAScript (`* / %` > `+ -` > comparison > `&&` > `||`/`??` > ternary > assignment), with left associativity.
+- Official highlight queries capture the new operators with `@operator`.
 
 ### Changed
 
-- Public syntax-tree API change in `src/node-types.json`: `assignment_expression` now exposes an `operator` field; `binary_expression.operator` adds `%`, `&&`, `??` and `||`; and the anonymous token list adds the logical, nullish, modulo and compound-assignment operators. No named node types were added.
-- Official highlight queries capture the new operators with `@operator`.
+- **Breaking public syntax-tree API change:** `assignment_expression` now exposes a required anonymous `operator` field on every assignment node, including previously valid `x = y` forms. `binary_expression.operator` adds `%`, `&&`, `??` and `||`, and the anonymous token list adds the logical, nullish, modulo and compound-assignment operators. No named node types or other field names changed.
+- **Migration:** consumers that construct or compare assignment trees must account for the `operator` field, and consumers that enumerate operator tokens or highlight captures must include the new tokens. Match assignment nodes by fields rather than fixed child positions. Per [compatibility policy](docs/compatibility.md#breaking-change-policy-for-cst-and-queries), adding a field to previously valid trees is a major change; downstream pins must be bumped deliberately with parser, corpus, query and compatibility revalidation.
+- Optional `?.` is scoped to `call_expression` rather than shared `arguments`, so `new_expression.arguments` never contains `?.`. ECMAScript early errors for unparenthesized `??`/`||` or `??`/`&&` mixtures and optional chaining directly after `new Foo` are not enforced; the grammar accepts these permissively for editor recovery.
+- Release workflows now pin `tree-sitter/workflows` reusable workflows to commit `ae8b0ffd` with `generate: false`, validate `vMAJOR.MINOR.PATCH` tag/version equality and the full CI gate before publication, and narrow job permissions. Local generator checks assert Tree-sitter CLI `0.27.3`.
 
 ## [2.2.1] - 2026-12-22
 

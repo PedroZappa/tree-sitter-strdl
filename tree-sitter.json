@@ -14,7 +14,7 @@
     }
   ],
   "metadata": {
-    "version": "2.2.1",
+    "version": "3.0.0",
     "license": "AGPL-3.0-or-later",
     "description": "Parser for Strudel, a Tidal Cycles based live coding tool",
     "authors": [

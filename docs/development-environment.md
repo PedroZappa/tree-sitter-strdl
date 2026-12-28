@@ -16,7 +16,7 @@ These tools are needed for the full `make ci` gate. Versions come from `package-
 | Tool                  | Pin or requirement                                      | Used for                                                             |
 | --------------------- | ------------------------------------------------------- | -------------------------------------------------------------------- |
 | Node.js and npm       | CI matrix 22 and 24; no `engines` pin in `package.json` | `npm ci`, native addon, CLI tooling, Node.js binding tests           |
-| Tree-sitter CLI       | `0.27.2`, pinned in `devDependencies`                   | Parser generation, corpus tests, query and incremental checks        |
+| Tree-sitter CLI       | `0.27.3`, pinned in `devDependencies`                   | Parser generation, corpus tests, query and incremental checks        |
 | tree-sitter runtime   | `0.25.1` in `package-lock.json`; peer range `^0.25.0`   | Node.js binding tests and installed-package parsing                  |
 | Prettier              | `3.10.1`, pinned in `devDependencies`                   | Formatting gate for non-generated sources                            |
 | Python 3 with `venv`  | locally validated with 3.14 and 3.15                    | Incremental harness, query/package checks, Python binding build      |
@@ -54,7 +54,7 @@ python3 -m venv .venv
 
 ```sh
 node --version
-node_modules/.bin/tree-sitter --version   # 0.27.2
+node_modules/.bin/tree-sitter --version   # 0.27.3
 node_modules/.bin/prettier --version      # 3.10.1
 .venv/bin/python --version
 .venv/bin/ruff --version                  # 0.17.6

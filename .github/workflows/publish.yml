@@ -2,16 +2,14 @@ name: Publish packages
 
 on:
   push:
-    tags: ["*"]
+    tags: ["v*"]
 
 permissions:
-  contents: write
-  id-token: write
-  attestations: write
+  contents: read
 
 jobs:
-  verify-generated:
-    name: Verify generated artifacts
+  verify-tag:
+    name: Verify release tag and generated artifacts
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -19,6 +17,19 @@ jobs:
     steps:
       - name: Check out release tag
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Assert vMAJOR.MINOR.PATCH tag matches package.json
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Release tags must have the form vMAJOR.MINOR.PATCH: $tag" >&2
+            exit 1
+          fi
+          pkg_version="$(node -p "require('./package.json').version")"
+          if [ "$tag" != "v${pkg_version}" ]; then
+            echo "Tag $tag does not match package.json version $pkg_version" >&2
+            exit 1
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -29,61 +40,57 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check generated artifacts
-        run: make check-generated
+      - name: Verify version alignment and generated artifacts
+        run: |
+          make check-version
+          make check-generated
 
-  verify-package:
-    name: Verify package contents
-    needs: verify-generated
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+  verify-release:
+    name: Full CI gate on release tag
+    uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
-    steps:
-      - name: Check out release tag
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
-      - name: Set up Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Check npm package contents
-        run: make test-package
-
-      - name: Verify installed npm tarball
-        run: make test-tarball-install
-
+  # Pinned to tree-sitter/workflows commit ae8b0ffd (2026-12-13). generate is
+  # false so publication uses the exact committed, preflight-verified parser
+  # artifacts rather than regenerating with an unpinned upstream CLI.
   github:
-    needs: [verify-generated, verify-package]
-    uses: tree-sitter/workflows/.github/workflows/release.yml@main
+    needs: [verify-tag, verify-release]
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    uses: tree-sitter/workflows/.github/workflows/release.yml@ae8b0ffd17af9af54cbdbc38c6950822e6bb350d
     with:
-      generate: true
+      generate: false
   npm:
-    needs: [verify-generated, verify-package]
-    uses: tree-sitter/workflows/.github/workflows/package-npm.yml@main
+    needs: [verify-tag, verify-release]
+    permissions:
+      contents: read
+      id-token: write
+    uses: tree-sitter/workflows/.github/workflows/package-npm.yml@ae8b0ffd17af9af54cbdbc38c6950822e6bb350d
     secrets:
       NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
     with:
       package-name: tree-sitter-strudel
-      generate: true
+      generate: false
   crates:
-    needs: [verify-generated, verify-package]
-    uses: tree-sitter/workflows/.github/workflows/package-crates.yml@main
+    needs: [verify-tag, verify-release]
+    permissions:
+      contents: read
+    uses: tree-sitter/workflows/.github/workflows/package-crates.yml@ae8b0ffd17af9af54cbdbc38c6950822e6bb350d
     secrets:
       CARGO_REGISTRY_TOKEN: ${{secrets.CARGO_REGISTRY_TOKEN}}
     with:
       package-name: tree-sitter-strudel
-      generate: true
+      generate: false
   pypi:
-    needs: [verify-generated, verify-package]
-    uses: tree-sitter/workflows/.github/workflows/package-pypi.yml@main
+    needs: [verify-tag, verify-release]
+    permissions:
+      contents: read
+    uses: tree-sitter/workflows/.github/workflows/package-pypi.yml@ae8b0ffd17af9af54cbdbc38c6950822e6bb350d
     secrets:
       PYPI_API_TOKEN: ${{secrets.PYPI_API_TOKEN}}
     with:
       package-name: tree-sitter-strudel
-      generate: true
+      generate: false

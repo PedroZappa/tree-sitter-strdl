@@ -17,7 +17,7 @@ endif
 # Project metadata
 LANGUAGE_NAME := tree-sitter-strudel
 HOMEPAGE_URL := https://github.com/pedrozappa/tree-sitter-strdl
-VERSION := 2.2.1
+VERSION := 3.0.0
 DESCRIPTION := Parser for Strudel, a Tidal Cycles based live coding tool
 
 # Directories
@@ -401,6 +401,12 @@ check-static:	## Run Ruff static analysis and shell syntax checks
 
 check-generated:	## Verify committed parser artifacts match grammar.js
 	@echo "$(YEL)Checking generated artifacts...$(D)"
+	@expected_cli=$$($(NODE) -p "require('./package.json').devDependencies['tree-sitter-cli']"); \
+	actual_cli=$$($(TS) --version | sed -n 's/^tree-sitter \([0-9][0-9.]*\).*/\1/p'); \
+	if [ "$$actual_cli" != "$$expected_cli" ]; then \
+		echo "$(RED)Tree-sitter CLI mismatch: expected $$expected_cli, got $$actual_cli. Run 'npm ci' or override TS.$(D)"; \
+		exit 1; \
+	fi
 	@$(TS) generate
 	@git diff --exit-code HEAD -- $(PARSER) $(SRC_DIR)/grammar.json $(SRC_DIR)/node-types.json $(SRC_DIR)/tree_sitter || { \
 		echo "$(RED)Generated artifacts are out of sync; run 'make generate'.$(D)"; \

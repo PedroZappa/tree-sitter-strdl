@@ -177,8 +177,8 @@ def check_distribution(check: Checker) -> None:
         check.require("package-crates.yml" in crates.group(1), "crates job has no package workflow")
         check.require("CARGO_REGISTRY_TOKEN" in crates.group(1), "crates job has no registry token")
         check.require(
-            re.search(r"^\s+generate:\s*true\s*$", crates.group(1), re.MULTILINE) is not None,
-            "crates job does not enable parser generation",
+            re.search(r"^\s+generate:\s*false\s*$", crates.group(1), re.MULTILINE) is not None,
+            "crates job does not publish committed, preflight-verified parser artifacts",
         )
 
 

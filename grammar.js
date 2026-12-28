@@ -321,15 +321,15 @@ module.exports = grammar({
     call_expression: ($) =>
       prec(
         "call",
-        seq(field("function", $._expression), field("arguments", $.arguments)),
+        seq(
+          field("function", $._expression),
+          optional("?."),
+          field("arguments", $.arguments),
+        ),
       ),
 
     arguments: ($) =>
-      seq(
-        choice("(", seq("?.", "(")),
-        commaSepTrailing(field("argument", $._expression)),
-        ")",
-      ),
+      seq("(", commaSepTrailing(field("argument", $._expression)), ")"),
 
     member_expression: ($) =>
       prec(
