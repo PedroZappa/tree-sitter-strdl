@@ -35,7 +35,7 @@ Pinned upstream reference: `uzu/strudel` `main`, commit `5ae98ffd7643cfd28148e47
 - Recognition/transpilation: `packages/transpiler/plugin-mini.mjs` and `packages/transpiler/test/transpiler.test.mjs`.
 - Core string-parser hook: `packages/core/pattern.mjs`.
 - `@strudel/mini` version at the pinned commit: `1.2.6`.
-- Local tooling baseline: Tree-sitter CLI `0.27.3` (pinned for `2.2.1`),
+- Local tooling baseline: Tree-sitter CLI `0.27.3` (pinned for `3.0.2`),
   runtime `tree-sitter@^0.25.0`, parser ABI 15.
 
 All upstream URLs are rooted at:

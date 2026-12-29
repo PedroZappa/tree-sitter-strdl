@@ -12,7 +12,7 @@ The parser is syntax-only. It recognizes mini-notation structure inside double-q
 npm install tree-sitter-strdl tree-sitter@^0.25.0
 ```
 
-The generated parser is committed under `src/`, so consumers do not need to run the generator. A Tree-sitter runtime 0.25 or newer is required because the parser uses ABI 15. See [compatibility](docs/compatibility.md#parser-abi).
+The current published version is `3.0.2` on npm, crates.io (`tree-sitter-strdl`) and PyPI. The npm tarball ships prebuilt native bindings for common platforms and falls back to a source build when no matching prebuild is available; `--ignore-scripts` installs require a matching prebuild. The generated parser is committed under `src/`, so consumers do not need to run the generator. A Tree-sitter runtime 0.25 or newer is required because the parser uses ABI 15. See [compatibility](docs/compatibility.md#parser-abi).
 
 Node.js is the primary distribution target. Python, Rust, C, Swift, and Go bindings are retained with different support tiers; see the [binding support policy](docs/compatibility.md#binding-support-policy).
 
@@ -56,7 +56,7 @@ make ci
 - [Contributing](CONTRIBUTING.md) — change workflow, validation, commits, and release boundaries
 - [Syntax evidence](docs/syntax-evidence.md) and [coverage matrix](docs/syntax-coverage-matrix.md)
 - [Grammar architecture](docs/grammar-architecture.md), [mini-notation](docs/mini-notation.md), [queries](docs/queries.md), and [compatibility](docs/compatibility.md)
-- [Build and generation](docs/build-and-generation.md), [testing procedures](docs/testing-procedures.md), and [benchmarking](docs/benchmarking.md)
+- [Build and generation](docs/build-and-generation.md), [testing procedures](docs/testing-procedures.md), [benchmarking](docs/benchmarking.md), and the [pathological fixture decision](docs/pathological-fixture-decision.md)
 - [Development roadmap](docs/roadmap.md)
 
 ## License
