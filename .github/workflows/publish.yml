@@ -3,7 +3,6 @@ name: Publish packages
 on:
   push:
     tags: ["v*"]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,14 +21,14 @@ jobs:
       - name: Assert vMAJOR.MINOR.PATCH tag matches package.json
         run: |
           pkg_version="$(node -p "require('./package.json').version")"
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            tag="${GITHUB_REF_NAME}"
-            if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-              echo "Release tags must have the form vMAJOR.MINOR.PATCH: $tag" >&2
-              exit 1
-            fi
-          else
-            tag="v${pkg_version}"
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then
+            echo "Publishing requires an immutable vMAJOR.MINOR.PATCH tag ref" >&2
+            exit 1
+          fi
+          tag="${GITHUB_REF_NAME}"
+          if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Release tags must have the form vMAJOR.MINOR.PATCH: $tag" >&2
+            exit 1
           fi
           if [ "$tag" != "v${pkg_version}" ]; then
             echo "Tag $tag does not match package.json version $pkg_version" >&2
@@ -56,11 +55,32 @@ jobs:
     permissions:
       contents: read
 
+  verify-package:
+    name: Verify package surface and installed tarball
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies and verify package
+        run: |
+          npm ci
+          make test-package test-tarball-install
+
   # Pinned to tree-sitter/workflows commit ae8b0ffd (2026-12-13). generate is
   # false so publication uses the exact committed, preflight-verified parser
   # artifacts rather than regenerating with an unpinned upstream CLI.
   github:
-    needs: [verify-tag, verify-release]
+    needs: [verify-tag, verify-release, verify-package]
     permissions:
       contents: write
       id-token: write
@@ -69,10 +89,12 @@ jobs:
     with:
       generate: false
   npm:
-    needs: [verify-tag, verify-release]
+    needs: [verify-tag, verify-release, verify-package]
     permissions:
       contents: read
       id-token: write
+    environment:
+      name: npm
     uses: tree-sitter/workflows/.github/workflows/package-npm.yml@ae8b0ffd17af9af54cbdbc38c6950822e6bb350d
     secrets:
       NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
@@ -80,7 +102,7 @@ jobs:
       package-name: tree-sitter-strudel
       generate: false
   crates:
-    needs: [verify-tag, verify-release]
+    needs: [verify-tag, verify-release, verify-package]
     permissions:
       contents: read
     uses: tree-sitter/workflows/.github/workflows/package-crates.yml@ae8b0ffd17af9af54cbdbc38c6950822e6bb350d
@@ -90,9 +112,11 @@ jobs:
       package-name: tree-sitter-strudel
       generate: false
   pypi:
-    needs: [verify-tag, verify-release]
+    needs: [verify-tag, verify-release, verify-package]
     permissions:
       contents: read
+    environment:
+      name: pypi
     uses: tree-sitter/workflows/.github/workflows/package-pypi.yml@ae8b0ffd17af9af54cbdbc38c6950822e6bb350d
     secrets:
       PYPI_API_TOKEN: ${{secrets.PYPI_API_TOKEN}}
@@ -105,8 +129,8 @@ jobs:
   # check so it is a no-op when the upstream publish jobs succeeded.
   publish-npm-direct:
     name: Publish npm package directly (fallback)
-    needs: [verify-tag, verify-release]
-    if: always() && needs.verify-tag.result == 'success' && needs.verify-release.result == 'success'
+    needs: [verify-tag, verify-release, verify-package]
+    if: always() && needs.verify-tag.result == 'success' && needs.verify-release.result == 'success' && needs.verify-package.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -122,7 +146,8 @@ jobs:
         id: registry
         run: |
           version="$(node -p "require('./package.json').version")"
-          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/tree-sitter-strudel/${version}")"
+          code="$(curl -fsS --max-time 30 -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/tree-sitter-strudel/${version}" || true)"
+          if [ "$code" != '200' ] && [ "$code" != '404' ]; then echo "unexpected npm registry status: $code" >&2; exit 1; fi
           echo "status=$code" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js
@@ -146,7 +171,7 @@ jobs:
         run: |
           mkdir -p prebuilds
           gh run download "${{github.run_id}}" --repo "${{github.repository}}" \
-            --dir /tmp/npm-prebuilds --pattern 'prebuilds-*' || true
+            --dir /tmp/npm-prebuilds --pattern 'prebuilds-*'
           if [ -d /tmp/npm-prebuilds ]; then
             for entry in /tmp/npm-prebuilds/prebuilds-*/*; do
               if [ -d "$entry" ]; then
@@ -156,9 +181,12 @@ jobs:
               fi
             done
           fi
-          if [ ! -f prebuilds/linux-x64/tree-sitter-strudel.node ]; then
-            npx prebuildify --napi
-          fi
+          for platform in linux-x64 linux-arm64 darwin-arm64 darwin-x64 win32-x64; do
+            if [ ! -f "prebuilds/$platform/tree-sitter-strudel.node" ]; then
+              echo "missing required $platform native prebuild; refusing partial npm publication" >&2
+              exit 1
+            fi
+          done
           find prebuilds -type f | sort
 
       - name: Publish to npm
@@ -169,8 +197,8 @@ jobs:
 
   publish-pypi-direct:
     name: Publish PyPI package directly (fallback)
-    needs: [verify-tag, verify-release]
-    if: always() && needs.verify-tag.result == 'success' && needs.verify-release.result == 'success'
+    needs: [verify-tag, verify-release, verify-package]
+    if: always() && needs.verify-tag.result == 'success' && needs.verify-release.result == 'success' && needs.verify-package.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -186,7 +214,8 @@ jobs:
         id: registry
         run: |
           version="$(node -p "require('./package.json').version")"
-          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/tree-sitter-strudel/${version}/json")"
+          code="$(curl -fsS --max-time 30 -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/tree-sitter-strudel/${version}/json" || true)"
+          if [ "$code" != '200' ] && [ "$code" != '404' ]; then echo "unexpected PyPI status: $code" >&2; exit 1; fi
           echo "status=$code" >> "$GITHUB_OUTPUT"
 
       - name: Build source distribution

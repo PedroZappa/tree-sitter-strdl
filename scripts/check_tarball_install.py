@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -51,7 +52,7 @@ FORBIDDEN_INSTALLED_PATHS = (
     "test",
 )
 
-FORBIDDEN_PACKED_PREFIXES = FORBIDDEN_INSTALLED_PATHS + ("build", "prebuilds")
+FORBIDDEN_PACKED_PREFIXES = FORBIDDEN_INSTALLED_PATHS + ("build",)
 FORBIDDEN_PACKED_FILES = ("package-lock.json",)
 FORBIDDEN_PACKED_SUFFIXES = (".node", ".tgz", ".wasm")
 
@@ -272,12 +273,20 @@ def check_layout(root: Path, entry: dict[str, Any], check: Checker) -> list[str]
                 not packed_path.is_absolute() and ".." not in packed_path.parts,
                 f"unsafe packed path: {relative}",
             )
-            check.require(
-                not path_is_forbidden(relative, FORBIDDEN_PACKED_PREFIXES)
-                and relative not in FORBIDDEN_PACKED_FILES
-                and not relative.endswith(FORBIDDEN_PACKED_SUFFIXES),
-                f"forbidden artifact packed: {relative}",
-            )
+            is_prebuild = relative.startswith("prebuilds/") and relative.endswith(".node")
+            if is_prebuild:
+                check.require(
+                    len(Path(relative).parts) == 3
+                    and Path(relative).name == "tree-sitter-strudel.node",
+                    f"unexpected prebuild layout: {relative}",
+                )
+            else:
+                check.require(
+                    not path_is_forbidden(relative, FORBIDDEN_PACKED_PREFIXES)
+                    and relative not in FORBIDDEN_PACKED_FILES
+                    and not relative.endswith(FORBIDDEN_PACKED_SUFFIXES),
+                    f"forbidden artifact packed: {relative}",
+                )
             paths.append(relative)
             if relative == "package.json":
                 continue
@@ -291,7 +300,26 @@ def check_layout(root: Path, entry: dict[str, Any], check: Checker) -> list[str]
     return paths
 
 
-def binding_artifact(root: Path, check: Checker) -> Path:
+def host_prebuild() -> str:
+    system = platform.system().lower()
+    if system == "windows":
+        system = "win32"
+    machine = platform.machine().lower()
+    if machine in ("x86_64", "amd64"):
+        arch = "x64"
+    elif machine in ("aarch64", "arm64"):
+        arch = "arm64"
+    else:
+        arch = machine
+    return f"prebuilds/{system}-{arch}/tree-sitter-strudel.node"
+
+
+def binding_artifact(root: Path, packed_paths: list[str], check: Checker) -> Path:
+    prebuild = host_prebuild()
+    if prebuild in packed_paths:
+        candidate = root / prebuild
+        check.require(candidate.is_file(), f"packed prebuild missing after install: {prebuild}")
+        return candidate
     build = root / "build"
     check.require(build.is_dir(), "install script did not create a build directory")
     candidates = sorted(
@@ -343,7 +371,7 @@ def main(argv: list[str]) -> int:
             installed = installed_package(consumer, entry.get("name"), check)
             paths = check_layout(installed, entry, check)
             values = hashes(installed, check)
-            artifact = binding_artifact(installed, check)
+            artifact = binding_artifact(installed, paths, check)
             run(
                 [node, "-e", LOAD_SCRIPT, str(installed)],
                 consumer,
